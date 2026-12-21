@@ -1,0 +1,43 @@
+
+Name: generate/src/Adc_PBcfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421063066624161841672285996657869653286627801496241
+ 9415655004140406851843401369090613771891513869526624
+
+Name: generate_swcd/swcd/Adc_Bswmd.arxml
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594746342393693281473265668313212463984178944260758109
+ 943766377094245717674421981792530005684216508995576461
+
+Name: autosar/Adc.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425529237656768741718634531016454001391569509653443
+ 9335024551635291746681719530235031308768897594027876
+
+Name: generate/src/Adc_Cfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424015046690926235279877388705571881618573201833134
+ 0949325467503468280472063774414622075574407180072244
+
+Name: config/Adc.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420797973169232280357061384825772627343336002608125
+ 9281736325996655520082078891201492791270532097755086
+
+Name: generate/include/Adc_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420622171249153202755016555829322659981724271980268
+ 5181375844362204987039251166581721586509817194255705
+

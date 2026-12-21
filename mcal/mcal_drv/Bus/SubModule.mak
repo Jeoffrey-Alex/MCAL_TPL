@@ -1,0 +1,15 @@
+MCAL_DRV_BUS_PATH	:= $(CUR_HOME_PATH)/mcal/mcal_drv/Bus
+
+#BUS
+CPPFLAGS += -DSUPPORT_CDD_DRV_BUS
+CPPFLAGS += -I $(MCAL_DRV_BUS_PATH)/inc
+
+OBJS += $(MCAL_DRV_BUS_PATH)/src/Bus.o
+
+#BUS_STL
+CONFIG_SAFETY_BUS_AXERA_STL = $(shell grep 'CONFIG_SAFETY_BUS_AXERA_STL' $(MCAL_CONFIG_PATH)/include/Diag_Cfg.h | cut -d' ' -f3)
+ifeq ($(CONFIG_SAFETY_BUS_AXERA_STL), STD_ON)
+
+OBJS += $(MCAL_DRV_BUS_PATH)/src/Bus_stl.o
+
+endif

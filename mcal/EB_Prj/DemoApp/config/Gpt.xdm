@@ -1,0 +1,470 @@
+<?xml version='1.0'?>
+<datamodel version="8.0" 
+           xmlns="http://www.tresos.de/_projects/DataModel2/18/root.xsd" 
+           xmlns:a="http://www.tresos.de/_projects/DataModel2/18/attribute.xsd" 
+           xmlns:v="http://www.tresos.de/_projects/DataModel2/06/schema.xsd" 
+           xmlns:d="http://www.tresos.de/_projects/DataModel2/06/data.xsd">
+
+  <d:ctr type="AUTOSAR" factory="autosar" 
+         xmlns:ad="http://www.tresos.de/_projects/DataModel2/08/admindata.xsd" 
+         xmlns:ce="http://www.tresos.de/_projects/DataModel2/18/childenable.xsd" 
+         xmlns:cd="http://www.tresos.de/_projects/DataModel2/08/customdata.xsd" 
+         xmlns:f="http://www.tresos.de/_projects/DataModel2/14/formulaexpr.xsd" 
+         xmlns:icc="http://www.tresos.de/_projects/DataModel2/08/implconfigclass.xsd" 
+         xmlns:mt="http://www.tresos.de/_projects/DataModel2/11/multitest.xsd"  
+         xmlns:variant="http://www.tresos.de/_projects/DataModel2/11/variant.xsd">
+    <d:lst type="TOP-LEVEL-PACKAGES">
+      <d:ctr name="Gpt" type="AR-PACKAGE">
+        <d:lst type="ELEMENTS">
+          <d:chc name="Gpt" type="AR-ELEMENT" value="MODULE-CONFIGURATION">
+            <d:ctr type="MODULE-CONFIGURATION">
+              <a:a name="DEF" value="ASPath:/EcucDefs/Gpt"/>
+              <d:var name="IMPLEMENTATION_CONFIG_VARIANT" type="ENUMERATION" 
+                     value="VariantPostBuild">
+                <a:a name="IMPORTER_INFO" value="@DEF"/>
+              </d:var>
+              <d:ctr name="GptChannelConfigSet" type="IDENTIFIABLE">
+                <d:lst name="GptChannelConfiguration" type="MAP">
+                  <d:ctr name="GPT_WAKEUP" type="IDENTIFIABLE">
+                    <a:a name="INDEX" value="0"/>
+                    <d:var name="GptChannelId" type="INTEGER" value="0"/>
+                    <d:var name="GptHwChannel" type="ENUMERATION" 
+                           value="TMR32_4_CH_0"/>
+                    <d:var name="GptChannelMode" type="ENUMERATION" 
+                           value="GPT_CH_MODE_ONESHOT"/>
+                    <d:ref name="GptChannelClkSrcRef" type="REFERENCE" 
+                           value="ASPath:/Gpt/Gpt/GptDriverConfiguration/GptClockReferencePoint_Tmr0"/>
+                    <d:var name="GptChannelTickFrequency" type="FLOAT" 
+                           value="2.4E7">
+                      <a:a name="IMPORTER_INFO">
+                        <a:v>@CALC</a:v>
+                        <a:v>@DEF</a:v>
+                      </a:a>
+                    </d:var>
+                    <d:var name="GptChannelTickValueMax" type="INTEGER" 
+                           value="4294967295">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptFreezeEnable" type="BOOLEAN" value="true">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptEnableWakeup" type="BOOLEAN" value="true"/>
+                    <d:var name="GptNotification" type="FUNCTION-NAME" 
+                           value="NULL_PTR">
+                      <a:a name="ENABLE" value="false"/>
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:ctr name="GptWakeupConfiguration" type="IDENTIFIABLE">
+                      <a:a name="ENABLE" value="true"/>
+                      <d:ref name="GptWakeupSourceRef" type="REFERENCE" 
+                             value="ASPath:/EcuM/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource_TMR32_4"/>
+                    </d:ctr>
+                  </d:ctr>
+                  <d:ctr name="GPT_McalDelay" type="IDENTIFIABLE">
+                    <a:a name="INDEX" value="1"/>
+                    <d:var name="GptChannelId" type="INTEGER" value="1"/>
+                    <d:var name="GptHwChannel" type="ENUMERATION" 
+                           value="TMR32_5_CH_0"/>
+                    <d:var name="GptChannelMode" type="ENUMERATION" 
+                           value="GPT_CH_MODE_CONTINUOUS"/>
+                    <d:ref name="GptChannelClkSrcRef" type="REFERENCE" 
+                           value="ASPath:/Gpt/Gpt/GptDriverConfiguration/GptClockReferencePoint_Tmr0"/>
+                    <d:var name="GptChannelTickFrequency" type="FLOAT" 
+                           value="2.4E7">
+                      <a:a name="IMPORTER_INFO">
+                        <a:v>@DEF</a:v>
+                        <a:v>@CALC</a:v>
+                      </a:a>
+                    </d:var>
+                    <d:var name="GptChannelTickValueMax" type="INTEGER" 
+                           value="4294967295">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptFreezeEnable" type="BOOLEAN" value="false"/>
+                    <d:var name="GptEnableWakeup" type="BOOLEAN" value="false">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptNotification" type="FUNCTION-NAME" 
+                           value="Mcal_DelayTimerOverFlw_Cbk">
+                      <a:a name="ENABLE" value="true"/>
+                    </d:var>
+                    <d:ctr name="GptWakeupConfiguration" type="IDENTIFIABLE">
+                      <a:a name="ENABLE" value="false"/>
+                      <d:ref name="GptWakeupSourceRef" type="REFERENCE" >
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:ref>
+                    </d:ctr>
+                  </d:ctr>
+                  <d:ctr name="Os_Tick" type="IDENTIFIABLE">
+                    <a:a name="INDEX" value="2"/>
+                    <d:var name="GptChannelId" type="INTEGER" value="2"/>
+                    <d:var name="GptHwChannel" type="ENUMERATION" 
+                           value="TMR32_6_CH_0"/>
+                    <d:var name="GptChannelMode" type="ENUMERATION" 
+                           value="GPT_CH_MODE_CONTINUOUS"/>
+                    <d:ref name="GptChannelClkSrcRef" type="REFERENCE" 
+                           value="ASPath:/Gpt/Gpt/GptDriverConfiguration/GptClockReferencePoint_Tmr0"/>
+                    <d:var name="GptChannelTickFrequency" type="FLOAT" 
+                           value="2.4E7">
+                      <a:a name="IMPORTER_INFO">
+                        <a:v>@DEF</a:v>
+                        <a:v>@CALC</a:v>
+                      </a:a>
+                    </d:var>
+                    <d:var name="GptChannelTickValueMax" type="INTEGER" 
+                           value="4294967295">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptFreezeEnable" type="BOOLEAN" value="true">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptEnableWakeup" type="BOOLEAN" value="false"/>
+                    <d:var name="GptNotification" type="FUNCTION-NAME" 
+                           value="Gpt_Cbk_1ms">
+                      <a:a name="ENABLE" value="true"/>
+                    </d:var>
+                    <d:ctr name="GptWakeupConfiguration" type="IDENTIFIABLE">
+                      <a:a name="ENABLE" value="false"/>
+                      <d:ref name="GptWakeupSourceRef" type="REFERENCE" value=""/>
+                    </d:ctr>
+                  </d:ctr>
+                  <d:ctr name="GPT_WDG_Trigger0" type="IDENTIFIABLE">
+                    <a:a name="INDEX" value="3"/>
+                    <d:var name="GptChannelId" type="INTEGER" value="3"/>
+                    <d:var name="GptHwChannel" type="ENUMERATION" 
+                           value="TMR32_7_CH_0"/>
+                    <d:var name="GptChannelMode" type="ENUMERATION" 
+                           value="GPT_CH_MODE_CONTINUOUS"/>
+                    <d:ref name="GptChannelClkSrcRef" type="REFERENCE" 
+                           value="ASPath:/Gpt/Gpt/GptDriverConfiguration/GptClockReferencePoint_Tmr0"/>
+                    <d:var name="GptChannelTickFrequency" type="FLOAT" 
+                           value="2.4E7">
+                      <a:a name="IMPORTER_INFO">
+                        <a:v>@DEF</a:v>
+                        <a:v>@CALC</a:v>
+                      </a:a>
+                    </d:var>
+                    <d:var name="GptChannelTickValueMax" type="INTEGER" 
+                           value="4294967295">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptFreezeEnable" type="BOOLEAN" value="true">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptEnableWakeup" type="BOOLEAN" value="false">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptNotification" type="FUNCTION-NAME" 
+                           value="Wdg_Cbk_GptNotification0">
+                      <a:a name="ENABLE" value="true"/>
+                    </d:var>
+                    <d:ctr name="GptWakeupConfiguration" type="IDENTIFIABLE">
+                      <a:a name="ENABLE" value="false"/>
+                      <d:ref name="GptWakeupSourceRef" type="REFERENCE" >
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:ref>
+                    </d:ctr>
+                  </d:ctr>
+                  <d:ctr name="GPT_WDG_Trigger1" type="IDENTIFIABLE">
+                    <a:a name="INDEX" value="4"/>
+                    <d:var name="GptChannelId" type="INTEGER" value="4"/>
+                    <d:var name="GptHwChannel" type="ENUMERATION" 
+                           value="TMR32_8_CH_0"/>
+                    <d:var name="GptChannelMode" type="ENUMERATION" 
+                           value="GPT_CH_MODE_CONTINUOUS"/>
+                    <d:ref name="GptChannelClkSrcRef" type="REFERENCE" 
+                           value="ASPath:/Gpt/Gpt/GptDriverConfiguration/GptClockReferencePoint_Tmr1"/>
+                    <d:var name="GptChannelTickFrequency" type="FLOAT" 
+                           value="2.4E7">
+                      <a:a name="IMPORTER_INFO">
+                        <a:v>@DEF</a:v>
+                        <a:v>@CALC</a:v>
+                      </a:a>
+                    </d:var>
+                    <d:var name="GptChannelTickValueMax" type="INTEGER" 
+                           value="4294967295">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptFreezeEnable" type="BOOLEAN" value="true">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptEnableWakeup" type="BOOLEAN" value="false">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptNotification" type="FUNCTION-NAME" 
+                           value="Wdg_Cbk_GptNotification1">
+                      <a:a name="ENABLE" value="true"/>
+                    </d:var>
+                    <d:ctr name="GptWakeupConfiguration" type="IDENTIFIABLE">
+                      <a:a name="ENABLE" value="false"/>
+                      <d:ref name="GptWakeupSourceRef" type="REFERENCE" >
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:ref>
+                    </d:ctr>
+                  </d:ctr>
+                  <d:ctr name="GPT_Test" type="IDENTIFIABLE">
+                    <a:a name="INDEX" value="5"/>
+                    <d:var name="GptChannelId" type="INTEGER" value="5">
+                      <a:a name="IMPORTER_INFO">
+                        <a:v>@DEF</a:v>
+                        <a:v>@CALC</a:v>
+                      </a:a>
+                    </d:var>
+                    <d:var name="GptHwChannel" type="ENUMERATION" 
+                           value="TMR32_9_CH_0">
+                      <a:a name="IMPORTER_INFO">
+                        <a:v>@DEF</a:v>
+                        <a:v>@CALC</a:v>
+                      </a:a>
+                    </d:var>
+                    <d:var name="GptChannelMode" type="ENUMERATION" 
+                           value="GPT_CH_MODE_CONTINUOUS"/>
+                    <d:ref name="GptChannelClkSrcRef" type="REFERENCE" 
+                           value="ASPath:/Gpt/Gpt/GptDriverConfiguration/GptClockReferencePoint_Tmr1"/>
+                    <d:var name="GptChannelTickFrequency" type="FLOAT" 
+                           value="2.4E7">
+                      <a:a name="IMPORTER_INFO">
+                        <a:v>@DEF</a:v>
+                        <a:v>@CALC</a:v>
+                      </a:a>
+                    </d:var>
+                    <d:var name="GptChannelTickValueMax" type="INTEGER" 
+                           value="4294967295">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptFreezeEnable" type="BOOLEAN" value="true">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptEnableWakeup" type="BOOLEAN" value="false">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptNotification" type="FUNCTION-NAME" 
+                           value="Gpt_Cbk1_GptNotification">
+                      <a:a name="ENABLE" value="true"/>
+                    </d:var>
+                    <d:ctr name="GptWakeupConfiguration" type="IDENTIFIABLE">
+                      <a:a name="ENABLE" value="false"/>
+                      <d:ref name="GptWakeupSourceRef" type="REFERENCE" >
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:ref>
+                    </d:ctr>
+                  </d:ctr>
+                  <d:ctr name="Os_Tick_Core1" type="IDENTIFIABLE">
+                    <a:a name="INDEX" value="6"/>
+                    <d:var name="GptChannelId" type="INTEGER" value="6">
+                      <a:a name="IMPORTER_INFO">
+                        <a:v>@DEF</a:v>
+                        <a:v>@CALC</a:v>
+                      </a:a>
+                    </d:var>
+                    <d:var name="GptHwChannel" type="ENUMERATION" 
+                           value="TMR32_10_CH_0">
+                      <a:a name="IMPORTER_INFO">
+                        <a:v>@DEF</a:v>
+                        <a:v>@CALC</a:v>
+                      </a:a>
+                    </d:var>
+                    <d:var name="GptChannelMode" type="ENUMERATION" 
+                           value="GPT_CH_MODE_CONTINUOUS"/>
+                    <d:ref name="GptChannelClkSrcRef" type="REFERENCE" 
+                           value="ASPath:/Gpt/Gpt/GptDriverConfiguration/GptClockReferencePoint_Tmr1"/>
+                    <d:var name="GptChannelTickFrequency" type="FLOAT" 
+                           value="2.4E7">
+                      <a:a name="IMPORTER_INFO">
+                        <a:v>@DEF</a:v>
+                        <a:v>@CALC</a:v>
+                      </a:a>
+                    </d:var>
+                    <d:var name="GptChannelTickValueMax" type="INTEGER" 
+                           value="4294967295">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptFreezeEnable" type="BOOLEAN" value="true">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptEnableWakeup" type="BOOLEAN" value="false">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="GptNotification" type="FUNCTION-NAME" 
+                           value="Gpt_Cbk_1ms_Core1">
+                      <a:a name="ENABLE" value="true"/>
+                    </d:var>
+                    <d:ctr name="GptWakeupConfiguration" type="IDENTIFIABLE">
+                      <a:a name="ENABLE" value="false"/>
+                      <d:ref name="GptWakeupSourceRef" type="REFERENCE" >
+                        <a:a name="IMPORTER_INFO" value="@DEF"/>
+                      </d:ref>
+                    </d:ctr>
+                  </d:ctr>
+                </d:lst>
+              </d:ctr>
+              <d:lst name="GptHwConfiguration" type="MAP">
+                <d:ctr name="GptHwConfiguration_0" type="IDENTIFIABLE">
+                  <a:a name="INDEX" value="0"/>
+                  <d:var name="GptIsrHwId" type="ENUMERATION" 
+                         value="TMR32_4_CH_0">
+                    <a:a name="IMPORTER_INFO">
+                      <a:v>@DEF</a:v>
+                      <a:v>@CALC</a:v>
+                    </a:a>
+                  </d:var>
+                  <d:var name="GptIsrEnable" type="BOOLEAN" value="true"/>
+                  <d:var name="GptChannelIsUsed" type="BOOLEAN" value="true"/>
+                </d:ctr>
+                <d:ctr name="GptHwConfiguration_1" type="IDENTIFIABLE">
+                  <a:a name="INDEX" value="1"/>
+                  <d:var name="GptIsrHwId" type="ENUMERATION" 
+                         value="TMR32_5_CH_0">
+                    <a:a name="IMPORTER_INFO">
+                      <a:v>@DEF</a:v>
+                      <a:v>@CALC</a:v>
+                    </a:a>
+                  </d:var>
+                  <d:var name="GptIsrEnable" type="BOOLEAN" value="true"/>
+                  <d:var name="GptChannelIsUsed" type="BOOLEAN" value="true"/>
+                </d:ctr>
+                <d:ctr name="GptHwConfiguration_2" type="IDENTIFIABLE">
+                  <a:a name="INDEX" value="2"/>
+                  <d:var name="GptIsrHwId" type="ENUMERATION" 
+                         value="TMR32_6_CH_0">
+                    <a:a name="IMPORTER_INFO">
+                      <a:v>@DEF</a:v>
+                      <a:v>@CALC</a:v>
+                    </a:a>
+                  </d:var>
+                  <d:var name="GptIsrEnable" type="BOOLEAN" value="true"/>
+                  <d:var name="GptChannelIsUsed" type="BOOLEAN" value="true"/>
+                </d:ctr>
+                <d:ctr name="GptHwConfiguration_3" type="IDENTIFIABLE">
+                  <a:a name="INDEX" value="3"/>
+                  <d:var name="GptIsrHwId" type="ENUMERATION" 
+                         value="TMR32_7_CH_0">
+                    <a:a name="IMPORTER_INFO">
+                      <a:v>@DEF</a:v>
+                      <a:v>@CALC</a:v>
+                    </a:a>
+                  </d:var>
+                  <d:var name="GptIsrEnable" type="BOOLEAN" value="true"/>
+                  <d:var name="GptChannelIsUsed" type="BOOLEAN" value="true"/>
+                </d:ctr>
+                <d:ctr name="GptHwConfiguration_4" type="IDENTIFIABLE">
+                  <a:a name="INDEX" value="4"/>
+                  <d:var name="GptIsrHwId" type="ENUMERATION" 
+                         value="TMR32_8_CH_0">
+                    <a:a name="IMPORTER_INFO">
+                      <a:v>@DEF</a:v>
+                      <a:v>@CALC</a:v>
+                    </a:a>
+                  </d:var>
+                  <d:var name="GptIsrEnable" type="BOOLEAN" value="true"/>
+                  <d:var name="GptChannelIsUsed" type="BOOLEAN" value="true"/>
+                </d:ctr>
+                <d:ctr name="GptHwConfiguration_5" type="IDENTIFIABLE">
+                  <a:a name="INDEX" value="5"/>
+                  <d:var name="GptIsrHwId" type="ENUMERATION" 
+                         value="TMR32_9_CH_0">
+                    <a:a name="IMPORTER_INFO">
+                      <a:v>@DEF</a:v>
+                      <a:v>@CALC</a:v>
+                    </a:a>
+                  </d:var>
+                  <d:var name="GptIsrEnable" type="BOOLEAN" value="true"/>
+                  <d:var name="GptChannelIsUsed" type="BOOLEAN" value="true"/>
+                </d:ctr>
+                <d:ctr name="GptHwConfiguration_6" type="IDENTIFIABLE">
+                  <a:a name="INDEX" value="6"/>
+                  <d:var name="GptIsrHwId" type="ENUMERATION" 
+                         value="TMR32_10_CH_0">
+                    <a:a name="IMPORTER_INFO">
+                      <a:v>@DEF</a:v>
+                      <a:v>@CALC</a:v>
+                    </a:a>
+                  </d:var>
+                  <d:var name="GptIsrEnable" type="BOOLEAN" value="true"/>
+                  <d:var name="GptChannelIsUsed" type="BOOLEAN" value="true"/>
+                </d:ctr>
+                <d:ctr name="GptHwConfiguration_7" type="IDENTIFIABLE">
+                  <a:a name="INDEX" value="7"/>
+                  <d:var name="GptIsrHwId" type="ENUMERATION" 
+                         value="TMR32_11_CH_0">
+                    <a:a name="IMPORTER_INFO">
+                      <a:v>@DEF</a:v>
+                      <a:v>@CALC</a:v>
+                    </a:a>
+                  </d:var>
+                  <d:var name="GptIsrEnable" type="BOOLEAN" value="false">
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:var>
+                  <d:var name="GptChannelIsUsed" type="BOOLEAN" value="false">
+                    <a:a name="IMPORTER_INFO" value="@DEF"/>
+                  </d:var>
+                </d:ctr>
+              </d:lst>
+              <d:ctr name="GptConfigurationOfOptApiServices" 
+                     type="IDENTIFIABLE">
+                <d:var name="GptDeinitApi" type="BOOLEAN" value="false"/>
+                <d:var name="GptEnableDisableNotificationApi" type="BOOLEAN" 
+                       value="true">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="GptTimeElapsedApi" type="BOOLEAN" value="true"/>
+                <d:var name="GptTimeRemainingApi" type="BOOLEAN" value="true"/>
+                <d:var name="GptVersionInfoApi" type="BOOLEAN" value="false"/>
+                <d:var name="GptWakeupFunctionalityApi" type="BOOLEAN" 
+                       value="true"/>
+                <d:var name="GptPredefTimerFunctionalityApi" type="BOOLEAN" 
+                       value="false"/>
+              </d:ctr>
+              <d:ctr name="GptDriverConfiguration" type="IDENTIFIABLE">
+                <d:var name="GptDevErrorDetect" type="BOOLEAN" value="false"/>
+                <d:var name="GptReportWakeupSource" type="BOOLEAN" value="true"/>
+                <d:lst name="GptClockReferencePoint" type="MAP">
+                  <d:ctr name="GptClockReferencePoint_Tmr0" type="IDENTIFIABLE">
+                    <a:a name="INDEX" value="0"/>
+                    <d:ref name="GptClockReference" type="REFERENCE" 
+                           value="ASPath:/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/ClkRefPnt_SafeTmr0_Clk"/>
+                  </d:ctr>
+                  <d:ctr name="GptClockReferencePoint_Tmr1" type="IDENTIFIABLE">
+                    <a:a name="INDEX" value="1"/>
+                    <d:ref name="GptClockReference" type="REFERENCE" 
+                           value="ASPath:/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/ClkRefPnt_SafeTmr1_Clk"/>
+                  </d:ctr>
+                </d:lst>
+              </d:ctr>
+              <d:ctr name="CommonPublishedInformation" type="IDENTIFIABLE">
+                <d:var name="ArReleaseMajorVersion" type="INTEGER" value="4">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="ArReleaseMinorVersion" type="INTEGER" value="4">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="ArReleaseRevisionVersion" type="INTEGER" value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="ModuleId" type="INTEGER" value="100">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="SwMajorVersion" type="INTEGER" value="1">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="SwMinorVersion" type="INTEGER" value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="SwPatchVersion" type="INTEGER" value="0">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="VendorApiInfix" type="STRING" value="">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="VendorId" type="INTEGER" value="212">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+              </d:ctr>
+            </d:ctr>
+          </d:chc>
+        </d:lst>
+      </d:ctr>
+    </d:lst>
+  </d:ctr>
+
+</datamodel>

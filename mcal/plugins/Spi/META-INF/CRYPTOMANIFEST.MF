@@ -1,0 +1,50 @@
+
+Name: generate/src/Spi_Cfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423259354438164944598878526917367882600755079214493
+ 1020792452791056192504239475082336092145334983542345
+
+Name: autosar/Spi.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422287972628590699724650733141187220054299519554263
+ 6445213808895629888143899864764810259235871103134006
+
+Name: generate/Spi.m
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594753160954380152922152451486406318047732587377291443
+ 535088051170454031836551612139284726780691787787615100
+
+Name: generate_swcd/swcd/Spi_Bswmd.arxml
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420543185685921319973853674304082367617414711654732
+ 6487645125276026944776108433014293612550355398831883
+
+Name: config/Spi.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773969671097739737944449951699781018473995986153096
+ 031417715410113371314250126771487190812399099189332659
+
+Name: generate/include/Spi_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425864341891185478920372130141054100976699134091442
+ 1664611105108120559270426910946490703371962549480616
+
+Name: generate/src/Spi_PBcfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425056308734912837945474540869906009184058071291299
+ 6984582430303469546720619863221662757794053707420165
+

@@ -1,0 +1,43 @@
+
+Name: config/Eep.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420351131062529726146216430378283741740043010244648
+ 0420851577379165326268129271640689311192604770028011
+
+Name: generate/src/Eep_Cfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773966459312001223218064222409782071129152160223748
+ 299687966614330384043591664209140215032551908584597718
+
+Name: generate_swcd/swcd/Eep_Bswmd.arxml
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425254738271803084421417058368493876583374527934480
+ 1563082391567854548758617520091435495852246750548165
+
+Name: generate/include/Eep_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594742774860838665273591342093715814506070726884623800
+ 289273437640358313439949320799688967524316737458436192
+
+Name: generate/src/Eep_PBcfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425952299858963461626063985498695953611690590619356
+ 6784900405429558902519444153845132251633016104134175
+
+Name: autosar/Eep.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425879779646494069066364738514710150500470998912967
+ 2086414099799951904879357819495290212930668815797031
+

@@ -1,0 +1,57 @@
+
+Name: autosar/Wdg.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424066640473905983390476268429882482530793893391681
+ 4616367082499768600840876408594582744099399327657077
+
+Name: generate/src/Wdg_PBcfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422831269997654992866469351164226676113489320030819
+ 8449851012647850696565576687129671963854212439703791
+
+Name: generate/include/Wdg_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425619918213925147367517460823284389853774739887402
+ 6955387069652673431566074812142756400674006933700196
+
+Name: generate/src/Wdg_CfgExt.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421027948944408867450357117570395674174992789133071
+ 8222363119739465500914428331869777242304136306670575
+
+Name: generate/Wdg.m
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773974385246872373305620406169111543809618007212837
+ 067164093471088734056362204003131763532406703929892736
+
+Name: generate_swcd/swcd/Wdg_Bswmd.arxml
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423643917053253421048106823813253422929251089541549
+ 6123423091687177600093071468435696764629707829967680
+
+Name: generate/src/Wdg_Cfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 74155374890363727995067329188394377191886166156280469496657
+ 72964715670215449492627231319970653218118686569231544520
+
+Name: config/Wdg.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773973306095793134078252219586091832560225930137962
+ 669327025309432177583663366853877755016018151681458556
+

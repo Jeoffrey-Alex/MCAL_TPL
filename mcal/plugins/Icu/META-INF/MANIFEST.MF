@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Icu
+Bundle-SymbolicName: Icu;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: Axera
+Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Require-Bundle: dreisoft.tresos.autosar2.api.plugin;bundle-version="29.3.3",
+ dreisoft.tresos.autosar2.plugin;bundle-version="29.3.3",
+ dreisoft.tresos.datamodel2.plugin;bundle-version="29.3.3",
+ dreisoft.tresos.generator.api.plugin;bundle-version="29.3.3",
+ dreisoft.tresos.generator.ng.api.plugin;bundle-version="29.3.3",
+ dreisoft.tresos.launcher2.plugin;bundle-version="29.3.3",
+ dreisoft.tresos.lib2.plugin;bundle-version="29.3.3",
+ Resource;bundle-version="1.0.0"

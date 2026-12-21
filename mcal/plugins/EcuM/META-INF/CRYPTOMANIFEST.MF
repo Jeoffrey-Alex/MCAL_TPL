@@ -1,0 +1,15 @@
+
+Name: autosar/EcuM.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422078344584912358341538026730306565667242416064606
+ 6819244098643233099261889156282966950245451549771823
+
+Name: config/EcuM.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422528442686416899038026562145448673360291921314039
+ 1553327999744082246721491982612028116882810621523639
+

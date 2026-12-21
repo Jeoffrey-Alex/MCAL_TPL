@@ -1,0 +1,22 @@
+
+Name: config/Resource.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773971636941596556183887915452432746216959879859775
+ 551983437586814917218233364824900090231826167934771384
+
+Name: autosar/Resource.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423466947463924155770612146782260301292015470842419
+ 2694420267707443150013396834485484978876092740902474
+
+Name: resources/M57.properties
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422024661086109722780318682641084380838897299644803
+ 2408379145120191198309627262052839716612405266621648
+

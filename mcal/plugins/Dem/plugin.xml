@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension
+         point="dreisoft.tresos.launcher2.plugin.module">
+      <module
+            allowMultiple="false"
+            categoryCategory="ECU Firmware"
+            categoryComponent="ECUC"
+            categoryLayer="MCAL"
+            categoryType="Dem"
+            copyright="(c) 2024 Axera Semiconductor"
+            description="BSW DEM"
+            id="Dem"
+            mandatory="false"
+            relVersionMajor="4"
+            relVersionMinor="4"
+            relVersionPatch="0"
+            specVersionMajor="1"
+            specVersionMinor="0"
+            specVersionPatch="0"
+            swVersionMajor="1"
+            swVersionMinor="0"
+            swVersionPatch="0">
+         <ecuType
+               derivate="M57"
+               target="ARM">
+         </ecuType>
+      </module>
+   </extension>
+   <extension
+         point="dreisoft.tresos.launcher2.plugin.configuration">
+      <configuration
+            moduleId="Dem">
+         <schema>
+            <manager
+                  class="dreisoft.tresos.autosar2.resourcehandling.AutosarSchemaManager">
+            </manager>
+            <resource
+                  type="xdm"
+                  value="config/Dem.xdm">
+            </resource>
+         </schema>
+         <data>
+            <manager
+                  class="dreisoft.tresos.autosar2.resourcehandling.AutosarConfigManager">
+            </manager>
+            <schemaNode
+                  path="ASPath:/EcucDefs/Dem">
+            </schemaNode>
+         </data>
+         <editor
+               id="Dem"
+               label="Dem">
+            <class
+                  class="dreisoft.tresos.launcher2.editor.GenericConfigEditor">
+               <parameter
+                     name="schema"
+                     value="ASPath:/EcucDefs/Dem">
+               </parameter>
+            </class>
+         </editor>
+      </configuration>
+   </extension>
+   <extension
+         id="Dem"
+         point="dreisoft.tresos.launcher2.plugin.generator">
+      <generator
+            class="dreisoft.tresos.launcher2.generator.TemplateBasedCodeGenerator"
+            id="DemGenerator"
+            moduleId="Dem">
+         <parameter
+               mode="generate,verify"
+               name="templates"
+               value="generate">
+         </parameter>
+      </generator>
+   </extension>
+
+</plugin>

@@ -1,0 +1,15 @@
+
+Name: config/Dem.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421088226832273408889880861945592646408823863988193
+ 7306992797438059560799377515707584263606349282010481
+
+Name: autosar/Dem.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773962892908047958024261392626590288191717803301042
+ 003551683199015993582567873792082996514064143564833055
+

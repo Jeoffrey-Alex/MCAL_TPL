@@ -1,0 +1,1680 @@
+<?xml version='1.0'?>
+<datamodel version="8.0"
+           xmlns="http://www.tresos.de/_projects/DataModel2/18/root.xsd"
+           xmlns:a="http://www.tresos.de/_projects/DataModel2/18/attribute.xsd"
+           xmlns:v="http://www.tresos.de/_projects/DataModel2/06/schema.xsd"
+           xmlns:d="http://www.tresos.de/_projects/DataModel2/06/data.xsd">
+
+  <d:ctr type="AUTOSAR" factory="autosar"
+         xmlns:ad="http://www.tresos.de/_projects/DataModel2/08/admindata.xsd"
+         xmlns:ce="http://www.tresos.de/_projects/DataModel2/18/childenable.xsd"
+         xmlns:cd="http://www.tresos.de/_projects/DataModel2/08/customdata.xsd"
+         xmlns:f="http://www.tresos.de/_projects/DataModel2/14/formulaexpr.xsd"
+         xmlns:icc="http://www.tresos.de/_projects/DataModel2/08/implconfigclass.xsd"
+         xmlns:mt="http://www.tresos.de/_projects/DataModel2/11/multitest.xsd"
+         xmlns:variant="http://www.tresos.de/_projects/DataModel2/11/variant.xsd">
+    <d:lst type="TOP-LEVEL-PACKAGES">
+      <d:ctr name="EcucDefs" type="AR-PACKAGE">
+        <d:lst type="ELEMENTS">
+          <d:chc name="Fls" type="AR-ELEMENT" value="MODULE-DEF">
+            <v:ctr type="MODULE-DEF">
+              <a:a name="ADMIN-DATA" type="ADMIN-DATA">
+                <ad:ADMIN-DATA>
+                  <ad:DOC-REVISIONS>
+                    <ad:DOC-REVISION>
+                      <ad:REVISION-LABEL>4.4.0</ad:REVISION-LABEL>
+                      <ad:ISSUED-BY>AUTOSAR</ad:ISSUED-BY>
+                    </ad:DOC-REVISION>
+                  </ad:DOC-REVISIONS>
+                </ad:ADMIN-DATA>
+              </a:a>
+              <a:a name="DESC"
+                   value="EN: Configuration of the Fls (internal or external flash driver) module."/>
+              <a:a name="LOWER-MULTIPLICITY" value="1"/>
+              <a:a name="POSTBUILDVARIANTSUPPORT" value="true"/>
+              <a:a name="RELEASE" value="asc:4.4.0"/>
+              <a:a name="UPPER-MULTIPLICITY" value="*"/>
+              <a:a name="UUID" value="ce224c5f-cd2a-45d6-adb5-a6986882b0b7"/>
+              <v:var name="POST_BUILD_VARIANT_USED" type="BOOLEAN">
+                <a:a name="DESC"
+                     value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+                <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                     type="IMPLEMENTATIONCONFIGCLASS">
+                  <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                  <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                </a:a>
+                <a:a name="LABEL" value="Post Build Variant Used"/>
+                <a:a name="ORIGIN" value="EB"/>
+                <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                <a:a name="UUID" value="d5c952a6-3794-4f0f-8fdc-4759508375bd"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="false"/>
+                <a:da name="READONLY" value="FALSE"/>
+                <a:da name="TOOLTIP"
+                      value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+              </v:var>
+              <v:var name="IMPLEMENTATION_CONFIG_VARIANT" type="ENUMERATION">
+                <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                     type="IMPLEMENTATIONCONFIGCLASS">
+                  <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                  <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                </a:a>
+                <a:a name="LABEL" value="Config Variant"/>
+                <a:a name="UUID" value="23e56dca-80cb-497e-94a2-aab84fb62199"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="VariantPostBuild"/>
+                <a:da name="RANGE">
+                  <a:v>VariantPostBuild</a:v>
+                  <a:v>VariantPreCompile</a:v>
+                </a:da>
+              </v:var>
+              <v:ctr name="FlsConfigSet" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: Container for runtime configuration parameters of the flash driver."/>
+                <a:a name="UUID" value="577bccc9-c851-4831-985f-f9245c994a1b"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:var name="FlsAcErase" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: Address offset in RAM to which the erase flash access code shall be loaded. Currenly, Flash Access code Erase/Write functionality is not supported."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="68c34309-8cfc-4d4a-a276-01216fb03a96"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="EDITABLE" value="false"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsAcWrite" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: Address offset in RAM to which the write flash access code shall be loaded. Currenly, Flash Access code Erase/Write functionality is not supported."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c7e8d70e-53ac-4ba4-a49e-cbd5f1bd2d4f"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+		          <a:a name="EDITABLE" value="false"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsCallCycle" type="FLOAT">
+                  <a:a name="DESC"
+                       value="EN: Cycle time of calls of the flash driver&apos;s main function (in seconds). Currently, timeout supervision is not supported, and this parameter is not relevant."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="06ab2887-2ae6-4331-9d99-ea93e5790e30"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+		          <a:a name="EDITABLE" value="true"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;Infinity"/>
+                    <a:tst expr="&gt;0.0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsDefaultMode" type="ENUMERATION">
+                  <a:a name="DESC"
+                       value="EN: This parameter is the default FLS device mode after initialization."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="2175d1ee-9eeb-48a1-811e-a74e87e497d3"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="MEMIF_MODE_SLOW"/>
+                  <a:da name="RANGE">
+                    <a:v>MEMIF_MODE_FAST</a:v>
+                    <a:v>MEMIF_MODE_SLOW</a:v>
+                  </a:da>
+                </v:var>
+                <v:lst name="FlsJobEndNotification">
+                  <a:da name="MAX" value="1"/>
+                  <v:var name="FlsJobEndNotification" type="FUNCTION-NAME">
+                    <a:a name="DESC"
+                         value="EN: Mapped to the job end notification routine provided by some upper layer module, typically the Fee module."/>
+                    <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                         type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v mclass="PostBuild">VariantPostBuild</icc:v>
+                      <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                      <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                      <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                    </a:a>
+                    <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                    <a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/>
+                    <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                    <a:a name="SCOPE" value="LOCAL"/>
+                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                    <a:a name="UUID"
+                         value="9ff2eddf-e2a4-4cc5-a1e3-0a6a0167a64e"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="Fee_JobEndNotification"/>
+                  </v:var>
+                </v:lst>
+                <v:lst name="FlsJobErrorNotification">
+                  <a:da name="MAX" value="1"/>
+                  <v:var name="FlsJobErrorNotification" type="FUNCTION-NAME">
+                    <a:a name="DESC"
+                         value="EN: Mapped to the job error notification routine provided by some upper layer module, typically the Fee module."/>
+                    <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                         type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v mclass="PostBuild">VariantPostBuild</icc:v>
+                      <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                      <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                      <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                    </a:a>
+                    <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                    <a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/>
+                    <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                    <a:a name="SCOPE" value="LOCAL"/>
+                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                    <a:a name="UUID"
+                         value="9618eb3b-4e84-4ac3-b85d-020e76c134f0"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="Fee_JobErrorNotification"/>
+                  </v:var>
+                </v:lst>
+                <v:var name="FlsMaxReadFastMode" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: The maximum number of bytes to read or compare in one cycle of the flash driver&apos;s job processing function in fast mode."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="0a10f2a8-8bb6-4172-a779-a05a4b22dfeb"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+                <v:var name="FlsMaxReadNormalMode" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: The maximum number of bytes to read or compare in one cycle of the flash driver&apos;s job processing function in normal mode."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="d289137b-73b4-4e4c-a52d-455f8b20ee28"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+                <v:var name="FlsMaxWriteFastMode" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: The maximum number of bytes to write in one cycle of the flash driver&apos;s job processing function in fast mode."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="ca4cb058-5311-48fa-a02e-72cb7e565027"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+                <v:var name="FlsMaxWriteNormalMode" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: The maximum number of bytes to write in one cycle of the flash driver&apos;s job processing function in normal mode."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c96276f4-71b5-4d80-97ee-deb56ad61d01"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+                <v:var name="FlsProtection" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: Erase/write protection settings. Only relevant if supported by hardware. Currently, not supported by Hardware."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="fe928261-b506-46e6-843c-ab130b47505c"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="EDITABLE" value="false"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="1"/>
+                </v:var>
+		        <v:var name="FlsClkSpeed" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: The driver shall specify the OSPI/QSPI/EMMC Clk speed to be used."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="ECUC:622bd1f2-a9e0-4043-9b1a-8baa38771911"/>
+		          <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="100000000"/>
+                </v:var>
+                <v:var name="FlsXferLines" type="ENUMERATION">
+                  <a:a name="DESC"
+                       value="EN: OSPI/QSPI/EMMC read/write transaction enable line"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="ECUC:7aa61340-e385-4037-b899-40ce3e595755"/>
+		          <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="RANGE">
+                    <a:v>FLS_XFER_LINES_SINGLE</a:v>
+                    <a:v>FLS_XFER_LINES_DUAL</a:v>
+                    <a:v>FLS_XFER_LINES_QUAD</a:v>
+                    <a:v>FLS_XFER_LINES_OCTAL</a:v>
+                  </a:da>
+		          <a:da name="DEFAULT" value="FLS_XFER_LINES_SINGLE"/>
+                </v:var>
+                <v:var name="FlsTypeSelect" type="ENUMERATION">
+                  <a:a name="DESC"
+                       value="EN: Choosing an Flash Type."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="ECUC:7aa61340-e385-4037-b899-40ce3e595755"/>
+		          <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="RANGE">
+                    <a:v>FLS_FLASH_SAFETY_NOR</a:v>
+                    <a:v>FLS_FLASH_SAFETY_NAND_4K</a:v>
+                    <a:v>FLS_FLASH_NOR</a:v>
+                    <a:v>FLS_FLASH_NAND_2K</a:v>
+                    <a:v>FLS_FLASH_NAND_4K</a:v>
+					<a:v>FLS_FLASH_EMMC</a:v>
+                  </a:da>
+		          <a:da name="DEFAULT" value="FLS_FLASH_SAFETY_NOR"/>
+                </v:var>
+                <v:var name="FlsChipSelect" type="ENUMERATION">
+                  <a:a name="DESC"
+                       value="EN: Choosing an External Flash Chip."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="ECUC:7aa61340-e385-4037-b899-40ce3e595755"/>
+		          <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="RANGE">
+                    <a:v>W25Q128_NORFLASH_CHIP</a:v>
+                    <a:v>GD25F64F_NORFLASH_CHIP</a:v>
+                    <a:v>GD25LQ64_NORFLASH_CHIP</a:v>
+                    <a:v>EN25QH32_NORFLASH_CHIP</a:v>
+                    <a:v>W25Q64JV_NORFLASH_CHIP</a:v>
+                    <a:v>W35N01JW_NANDRFLASH_CHIP</a:v>
+                    <a:v>W35N04JW_NANDRFLASH_CHIP</a:v>
+                    <a:v>W25N02KW_NANDRFLASH_CHIP</a:v>
+                    <a:v>GD5F4G_NANDRFLASH_CHIP</a:v>
+                    <a:v>GD5F2GQ5RE_NANDRFLASH_CHIP</a:v>
+                    <a:v>DS35M4GB_NANDRFLASH_CHIP</a:v>
+					<a:v>F35UQB004G_NANDRFLASH_CHIP</a:v>
+                  </a:da>
+		          <a:da name="DEFAULT" value="W25Q128_NORFLASH_CHIP"/>
+                </v:var>
+                <v:ref name="QspiClkSrcRef" type="REFERENCE">
+                  <a:a name="DESC"
+                       value="EN: qspi hardware module clk source(defined in module MCU). Please select ClkRefPnt_SafeSer_Clk, Such as /Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/ClkRefPnt_SafeSer_Clk"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="Link">VariantLinkTime</icc:v>
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID"
+                       value="fccbd023-68e8-4788-9a63-55736b3fe3f2"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="REF"
+                        value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="XPath">
+                     <a:tst expr="node:refvalid(.)" false="Invalid or empty reference."/>
+                  </a:da>
+                </v:ref>
+                  <v:var name="FlsOspiClkSrc" type="ENUMERATION">
+                  <a:a name="DESC"
+                       value="EN: Choosing an Ospi Clock Source."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="ECUC:7aa61340-e385-4037-b899-40ce3e595755"/>
+		          <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="RANGE">
+                    <a:v>CLK_FLASH_OSPI_SEL_PLL_24M</a:v>
+                    <a:v>CLK_FLASH_OSPI_SEL_PLL_400M</a:v>
+                    <a:v>CLK_FLASH_OSPI_SEL_PLL_600M</a:v>
+                    <a:v>CLK_FLASH_OSPI_SEL_PLL_800M</a:v>
+                  </a:da>
+		          <a:da name="DEFAULT" value="CLK_FLASH_OSPI_SEL_PLL_800M"/>
+                </v:var>
+                <v:var name="FlsCsGpioGroup" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: The Group of gpio which used for CS, Group1~3. Must config the pin as gpio in MCAL-PORT which pin used as qspi-cs!"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="0a10f2a8-8bb6-4172-a779-a05a4b22dfeb"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=3"/>
+                    <a:tst expr="&gt;=1"/>
+                  </a:da>
+                  <a:a name="DEFAULT" value="1"/>
+                </v:var>
+                <v:var name="FlsCsGpioOffset" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: The offset of gpio which used for CS, Offset0~31. Must config the pin as gpio in MCAL-PORT which pin used as qspi-cs!"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="0a10f2a8-8bb6-4172-a779-a05a4b22dfeb"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=31"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:a name="DEFAULT" value="1"/>
+                </v:var>
+                <v:var name="FlsSampleEdge" type="ENUMERATION">
+                  <a:a name="DESC"
+                       value="EN: OSPI receive data (rxd) sampling edge."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="ECUC:7aa61340-e385-4037-b899-40ce3e595755"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="RANGE">
+                    <a:v>OSPI_SAMPLE_EDGE_POSITIVE</a:v>
+                    <a:v>OSPI_SAMPLE_EDGE_NEGATIVE</a:v>
+                  </a:da>
+		          <a:da name="DEFAULT" value="OSPI_SAMPLE_EDGE_POSITIVE"/>
+                </v:var>
+                <v:var name="FlsSampleDelay" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: OSPI receive data (rxd) sample delay."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c96276f4-71b5-4d80-97ee-deb56ad61d01"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=255"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsSkipBadBlock" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: The driver shall support bad block skipping during NAND Flash operations."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="ECUC:622bd1f2-a9e0-4043-9b1a-8baa38771911"/>
+	          <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="DEFAULT" value="true"/>
+                </v:var>
+                <v:var name="FlsSingleFlashMode" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: The driver shall enable single nand mode."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="ECUC:622bd1f2-a9e0-4043-9b1a-8baa38771911"/>
+	          <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsRxDsEnable" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: The driver shall enable Rx dqs sample."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="ECUC:622bd1f2-a9e0-4043-9b1a-8baa38771911"/>
+	          <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsRxDsRevertEnable" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: The driver shall enable Rx dqs revert sample."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="ECUC:622bd1f2-a9e0-4043-9b1a-8baa38771911"/>
+	          <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsRxDsSampleDelay" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: OSPI receive data rxdqs sample delay."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c96276f4-71b5-4d80-97ee-deb56ad61d01"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=127"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsCustomBlockEraseEnable" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Enable/disable FLS custom block erase command select (STD_ON: enable custom, STD_OFF: use default, only support norflash)."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="ECUC:622bd1f2-a9e0-4043-9b1a-8baa38771911"/>
+	          <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsCustomBlockEraseCmd" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: Custom block erase command code."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c96276f4-71b5-4d80-97ee-deb56ad61d01"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=255"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="0xd8"/>
+                </v:var>
+               <v:var name="FlsCustomBlockEraseSize" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: Custom block erase size in bytes."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c96276f4-71b5-4d80-97ee-deb56ad61d01"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=65536"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="65536"/>
+                </v:var>
+                <v:var name="FlsEmmcTiming" type="ENUMERATION">
+                  <a:a name="DESC"
+                       value="EN: emmc timing."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="ECUC:7aa61340-e385-4037-b899-40ce3e595755"/>
+	          <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect = 'FLS_FLASH_EMMC'"/>
+                  <a:da name="RANGE">
+                    <a:v>MMC_TIMING_LEGACY</a:v>
+                    <a:v>MMC_TIMING_MMC_HS</a:v>
+                    <a:v>MMC_TIMING_MMC_DDR52</a:v>
+                    <a:v>MMC_TIMING_MMC_HS200</a:v>
+                    <a:v>MMC_TIMING_MMC_HS400</a:v>
+                    <a:v>MMC_TIMING_MMC_HS400ES</a:v>
+                  </a:da>
+	          <a:da name="DEFAULT" value="MMC_TIMING_LEGACY"/>
+                </v:var>
+                <v:var name="FlsEmmcDllDelay" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: emmc dll delay."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c96276f4-71b5-4d80-97ee-deb56ad61d01"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+	          <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect = 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=127"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsEmmcDllDelayHS" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: emmc dll delay hs."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c96276f4-71b5-4d80-97ee-deb56ad61d01"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+	          <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect = 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=127"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsEmmcDllDelayStrobe" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: emmc dll delay strobe."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c96276f4-71b5-4d80-97ee-deb56ad61d01"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+				  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect = 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=127"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsEmmcLegacyInputDelay" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: emmc legacy input delay."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c96276f4-71b5-4d80-97ee-deb56ad61d01"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+				  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect = 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=127"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsEmmcSDRInputDelay" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: emmc SDR input delay."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c96276f4-71b5-4d80-97ee-deb56ad61d01"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+				  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect = 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=127"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsEmmcDDRInputDelay" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: emmc DDR input delay."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c96276f4-71b5-4d80-97ee-deb56ad61d01"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+				  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect = 'FLS_FLASH_EMMC'"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=127"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:lst name="FlsExternalDriver" type="MAP">
+                  <a:da name="MAX" value="1"/>
+                  <v:ctr name="FlsExternalDriver" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: This container is present for external Flash drivers only. Internal Flash drivers do not use the parameter listed in this container, hence its multiplicity is 0 for internal drivers."/>
+                    <a:a name="UUID"
+                         value="3406f83c-54a9-4e4b-a5f2-55fdbfdbd7f9"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:lst name="FlsSpiReference">
+                      <a:da name="MIN" value="0"/>
+                      <v:ref name="FlsSpiReference" type="REFERENCE">
+                        <a:a name="DESC"
+                             value="EN: Reference to SPI sequence (required for external Flash drivers)."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v mclass="PreCompile">VariantPostBuild</icc:v>
+                          <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                          <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="REQUIRES-SYMBOLIC-NAME-VALUE" value="true"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="UUID"
+                             value="a38cb105-de1e-4ce6-ab54-5332870b9692"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="REF"
+                              value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiSequence"/>
+                      </v:ref>
+                    </v:lst>
+                  </v:ctr>
+                </v:lst>
+                <v:ctr name="FlsSectorList" type="IDENTIFIABLE">
+                  <a:a name="DESC"
+                       value="EN: List of flashable sectors and pages."/>
+                  <a:a name="UUID" value="41ffe371-6d74-4bd3-84ce-ffabade71fb3"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <v:lst name="FlsSector" type="MAP">
+                    <a:da name="MIN" value="1"/>
+                    <v:ctr name="FlsSector" type="IDENTIFIABLE">
+                      <a:a name="DESC"
+                           value="EN: Configuration description of a flashable sector"/>
+                      <a:a name="UUID"
+                           value="0342ce3a-682b-4ed8-825f-5ca3ad1727bf"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <v:var name="FlsNumberOfSectors" type="INTEGER">
+                        <a:a name="DESC"
+                             value="EN: Number of continuous sectors with identical values for FlsSectorSize and"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="3bcbaa8e-da70-4d43-857d-0a07b49aab0d"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="INVALID" type="Range">
+                          <a:tst expr="&lt;=65535"/>
+                          <a:tst expr="&gt;=0"/>
+                        </a:da>
+			            <a:da name="DEFAULT" value="16384"/>
+                      </v:var>
+                      <v:var name="FlsSpareSectors" type="INTEGER">
+                        <a:a name="DESC"
+                             value="EN: For bad block replacement, so the flash driver will use a total number of sectors as the sum of spare sectors (FlsSpareSectors) and normal sectors (FlsNumberOfSectors)"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="3bcbaa8e-da70-4d43-857d-0a07b49aab0d"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                        <a:da name="INVALID" type="Range">
+                          <a:tst expr="&lt;=65535"/>
+                          <a:tst expr="&gt;=0"/>
+                        </a:da>
+			            <a:da name="DEFAULT" value="0"/>
+                      </v:var>
+                      <v:var name="FlsPageSize" type="INTEGER">
+                        <a:a name="DESC"
+                             value="EN: Size of one page of this sector."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="5b6c424f-63eb-4bd8-a656-81f27474e1d9"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="INVALID" type="Range">
+                          <a:tst expr="&lt;=4294967295"/>
+                          <a:tst expr="&gt;=0"/>
+                        </a:da>
+			            <a:da name="DEFAULT" value="256"/>
+                      </v:var>
+                      <v:var name="FlsSectorSize" type="INTEGER">
+                        <a:a name="DESC" value="EN: Size of this sector."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="e715ae23-d15c-4412-a010-cf1a8abb8bf6"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="INVALID" type="Range">
+                          <a:tst expr="&lt;=4294967295"/>
+                          <a:tst expr="&gt;=0"/>
+                        </a:da>
+			            <a:da name="DEFAULT" value="4096"/>
+                      </v:var>
+                      <v:var name="FlsSectorStartaddress" type="INTEGER">
+                        <a:a name="DESC"
+                             value="EN: Start address of this sector."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="bc509a9d-bb8e-4cbd-8ca5-e0ba1ce4cab4"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="INVALID" type="Range">
+                          <a:tst expr="&lt;=4294967295"/>
+                          <a:tst expr="&gt;=0"/>
+                        </a:da>
+			            <a:da name="DEFAULT" value="0"/>
+                      </v:var>
+                    </v:ctr>
+                  </v:lst>
+                </v:ctr>
+              </v:ctr>
+              <v:ctr name="FlsGeneral" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: Container for general parameters of the flash driver. These parameters are always pre-compile."/>
+                <a:a name="UUID" value="5012083a-d18c-44c5-ae4f-f977f6f9949e"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:var name="FlsAcLoadOnJobStart" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: The flash driver shall load the flash access code to RAM whenever an erase or write job is started and unload (overwrite) it after that job has been finished or canceled."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="703984cc-32cd-45dd-ab4f-43edf7826d25"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsBaseAddress" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: The flash memory start address (see also SWS_Fls_00208 and SWS_Fls_00209)."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="b6dbb11b-a9f2-4053-9973-4b9dbf68917c"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+                <v:var name="FlsBlankCheckApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Compile switch to enable/disable the Fls_BlankCheck function."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="8b6c9dd0-38ea-4af5-b243-4a45c64758a6"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsCancelApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Compile switch to enable and disable the Fls_Cancel function."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="ddb34e00-6021-4ef2-bc2d-39680a2e0f7e"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                </v:var>
+                <v:var name="FlsCompareApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Compile switch to enable and disable the Fls_Compare function."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="53322ae8-5326-4e94-9efd-ae6c847aa1a0"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                </v:var>
+                <v:var name="FlsDevErrorDetect" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Switches the development error detection and notification on or off."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="ec9f423d-8ded-4630-bbe5-7e0226b5dc99"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsDriverIndex" type="INTEGER">
+                  <a:a name="DESC" value="EN: Index of the driver, used by FEE."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="ECU"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                  <a:a name="UUID" value="057c866f-c0a4-4355-adeb-4e3ad4c894c0"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=254"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+                <v:var name="FlsEraseVerificationEnabled" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Compile switch to enable erase verification."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="7832b34b-da7b-4102-966f-2e638eff51ea"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsGetJobResultApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Compile switch to enable and disable the Fls_GetJobResult function."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="4f8124d4-29a1-4249-8e8c-66d93749f41b"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                </v:var>
+                <v:var name="FlsGetStatusApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Compile switch to enable and disable the Fls_GetStatus function."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="77d05b65-6737-4114-a585-f839d4ff137f"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                </v:var>
+                <v:var name="FlsSetModeApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Compile switch to enable and disable the Fls_SetMode function."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="d52ecbb8-96e2-4f71-bea6-04140e497179"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                </v:var>
+                <v:var name="FlsTimeoutSupervisionEnabled" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Compile switch to enable timeout supervision."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="37d0b346-9993-4e9c-aec3-cbf09819e837"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsTotalSize" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: The total amount of flash memory in bytes (see also SWS_Fls_00208 and SWS_Fls_00209)."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="2c0c1617-f53b-4adf-b7dc-e9ce4fbd6b43"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+                <v:var name="FlsUseDma" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Use DMA to transfer data."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="59eefd3c-bf01-4fa8-ae0d-1d27f3de7742"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="VISIBLE" type="XPath" expr="as:modconf('Fls')[1]/FlsConfigSet/FlsTypeSelect != 'FLS_FLASH_EMMC'"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsVersionInfoApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Pre-processor switch to enable / disable the API to read out the modules version information."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="5e4aef67-08ff-4017-b2b3-1a09b6990bb5"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsWriteVerificationEnabled" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Compile switch to enable write verification."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="48a72f4c-3571-41eb-88b5-4879e7017d0a"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsWriteAsync" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Enable/disable FLS asynchronous write operations."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="ec9f423d-8ded-4630-bbe5-7e0226b5dc99"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="FlsEraseAsync" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Enable/disable FLS asynchronous erase operations."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="ec9f423d-8ded-4630-bbe5-7e0226b5dc99"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+              </v:ctr>
+              <v:ctr name="FlsPublishedInformation" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: Additional published parameters not covered by CommonPublishedInformation container."/>
+                <a:a name="UUID" value="d35490dc-929a-4f6c-9790-c31bf8aaabc7"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:var name="FlsAcLocationErase" type="INTEGER_LABEL">
+                  <a:a name="DESC"
+                       value="EN: Position in RAM, to which the erase flash access code has to be loaded."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                    <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="3600306c-1d65-4910-aa5c-73bdfb69673e"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="EDITABLE" value="false"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+		          <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsAcLocationWrite" type="INTEGER_LABEL">
+                  <a:a name="DESC"
+                       value="EN: Position in RAM, to which the write flash access code has to be loaded."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                    <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="d28de2dd-d113-4fda-9e53-98cce2147ce9"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="EDITABLE" value="false"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+		          <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsAcSizeErase" type="INTEGER_LABEL">
+                  <a:a name="DESC"
+                       value="EN: Number of bytes in RAM needed for the erase flash access code."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                    <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="28ab59d6-4b14-4423-9db0-5f97cd2de29d"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="EDITABLE" value="false"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+		          <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsAcSizeWrite" type="INTEGER_LABEL">
+                  <a:a name="DESC"
+                       value="EN: Number of bytes in RAM needed for the write flash access code."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                    <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="94fec478-8d21-41b4-8f31-e71c6505eb08"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="EDITABLE" value="false"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+		          <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsErasedValue" type="INTEGER_LABEL">
+                  <a:a name="DESC"
+                       value="EN: The contents of an erased flash memory cell."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                    <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="070bd0c5-e30a-4868-bdb1-01af645a05da"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="EDITABLE" value="false"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:da name="DEFAULT" value="255"/>
+                </v:var>
+                <v:var name="FlsEraseTime" type="FLOAT_LABEL">
+                  <a:a name="DESC"
+                       value="EN: Maximum time to erase one complete flash sector."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                    <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="9f108f76-5ffc-4f9d-8ea7-a9b4b5907482"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=Infinity"/>
+                    <a:tst expr="&gt;=0.0"/>
+                  </a:da>
+		          <a:da name="DEFAULT" value="0.0"/>
+                </v:var>
+                <v:var name="FlsExpectedHwId" type="STRING_LABEL">
+                  <a:a name="DESC"
+                       value="EN: Unique identifier of the hardware device that is expected by this driver (the device for which this driver has been implemented)."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                    <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="8386c4d8-9ea5-4ac3-a38c-24402c44d204"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+		          <a:da name="DEFAULT" value="23322"/>
+                </v:var>
+                <v:var name="FlsSpecifiedEraseCycles" type="INTEGER_LABEL">
+                  <a:a name="DESC"
+                       value="EN: Number of erase cycles specified for the flash device (usually given in the device data sheet)."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                    <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="e1e24381-ddaa-4211-a8a5-97510c1a2baf"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+		          <a:da name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="FlsWriteTime" type="FLOAT_LABEL">
+                  <a:a name="DESC"
+                       value="EN: Maximum time to program one complete flash page."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                    <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="8f865d78-0aab-4e53-9f46-2fd514ac0534"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=Infinity"/>
+                    <a:tst expr="&gt;=0.0"/>
+                  </a:da>
+		          <a:da name="DEFAULT" value="0.0"/>
+                </v:var>
+              </v:ctr>
+                        <!-- /** @implements CommonPublishedInformation_Object */ -->
+          <v:ctr name="CommonPublishedInformation" type="IDENTIFIABLE">
+              <a:a name="DESC">
+                  <a:v>
+                      <![CDATA[EN:<html>
+                          Common container, aggregated by all modules.
+                          It contains published information about vendor and versions.
+                      </html>]]>
+                  </a:v>
+              </a:a>
+              <a:a name="UUID" value="ECUC:7ce530a5-c167-4b47-bf15-e7c9ea78565b"/>
+
+              <!-- /** @implements ArReleaseMajorVersion_Object */ -->
+              <v:var name="ArReleaseMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Major Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c1f007ac-a12d-49fd-80c2-eb8328b59357"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ArReleaseMinorVersion_Object */ -->
+              <v:var name="ArReleaseMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Minor Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e698d771-96d1-41e8-ba9c-0f4341dd8f64"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+
+              <!-- /** @implements ArReleaseRevisionVersion_Object */ -->
+              <v:var name="ArReleaseRevisionVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Revision Version" />
+                  <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                              Revision version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:0892af18-ceff-45c9-a5fb-7999b22f52de"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ModuleId_Object */ -->
+              <v:var name="ModuleId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Module ID of this module from Module List.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:81cd2ad7-7c67-4262-be5f-517ce13c8516"/>
+                  <a:da name="DEFAULT" value="92"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=92"/>
+                      <a:tst expr="&lt;=92"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwMajorVersion_Object */ -->
+              <v:var name="SwMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c14bc4bf-ebe3-4489-9108-91e28380b5b1"/>
+                  <a:da name="DEFAULT" value="1"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=1"/>
+                      <a:tst expr="&lt;=1"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwMinorVersion_Object */ -->
+              <v:var name="SwMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:eb2c4547-d471-4378-b998-6cc14ffcf3ec"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwPatchVersion_Object */ -->
+              <v:var name="SwPatchVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Patch level version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e31d8850-337e-40cb-8008-f452d065ab45"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements VendorApiInfix_Object */ -->
+              <v:var name="VendorApiInfix" type="STRING_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                            In driver modules which can be instantiated several times on a single ECU, BSW00347 requires that the name of APIs is extended by the VendorId and a vendor specific name.
+                              This parameter is used to specify the vendor specific name. In total, the Implementation specific name is generated as follows:
+                              &lt;ModuleName&gt;_&gt;VendorId&gt;_&lt;VendorApiInfix&gt;&lt;Api name from SWS&gt;.
+                              E.g. assuming that the VendorId of the implementor is 123 and the implementer chose a VendorApiInfix of "v11r456" a api name
+                              Can_Write defined in the SWS will translate to Can_123_v11r456Write.
+                              This parameter is mandatory for all modules with upper multiplicity &gt;
+                              1. It shall not be used for modules with upper multiplicity =1.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:5ee47667-23be-4e7e-af43-68392fc22b7f"/>
+                  <a:da name="DEFAULT" value=""/>
+              </v:var>
+              <!-- /** @implements VendorId_Object */ -->
+              <v:var name="VendorId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Vendor ID of the dedicated implementation of this module according to the AUTOSAR vendor list.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:f83f88e6-bee6-4d6e-8589-6c3de27564de"/>
+                  <a:da name="DEFAULT" value="212"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=212"/>
+                      <a:tst expr="&lt;=212"/>
+                  </a:da>
+              </v:var>
+          </v:ctr>
+              <d:ref type="REFINED_MODULE_DEF"
+                     value="ASPath:/AUTOSAR/EcucDefs/Fls"/>
+            </v:ctr>
+          </d:chc>
+          <d:chc name="myEcuParameterDefinition" type="AR-ELEMENT"
+                 value="ECU_PARAMETER_DEFINITION">
+            <d:ctr type="AR-ELEMENT">
+              <a:a name="DEF"
+                   value="ASPath:/AR_PACKAGE_SCHEMA/ECU_PARAMETER_DEFINITION"/>
+              <d:lst name="MODULE_REF">
+                <d:ref type="MODULE_REF" value="ASPath:/EcucDefs/Fls"/>
+              </d:lst>
+            </d:ctr>
+          </d:chc>
+        </d:lst>
+      </d:ctr>
+    </d:lst>
+  </d:ctr>
+
+</datamodel>

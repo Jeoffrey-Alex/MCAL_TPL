@@ -1,0 +1,7 @@
+MCAL_DRV_ETHTRCV_PATH	:= $(CUR_HOME_PATH)/mcal/mcal_drv/EthTrcv
+
+CPPFLAGS += -I $(MCAL_DRV_ETHTRCV_PATH)/inc
+
+OBJS += $(MCAL_DRV_ETHTRCV_PATH)/src/EthTrcv.o
+OBJS += $(MCAL_DRV_ETHTRCV_PATH)/src/RTL8211F_Phy.o
+OBJS += $(MCAL_DRV_ETHTRCV_PATH)/src/Phy_Device.o

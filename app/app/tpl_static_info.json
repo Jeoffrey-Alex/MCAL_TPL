@@ -1,0 +1,60 @@
+
+{
+  "alarm" : [],
+  "event" : 
+  [
+    
+    {
+      "MASK" : 1,
+      "NAME" : "NovCam_RxSem",
+      "REF" : 1
+    }
+  ],
+  "ioc" : [],
+  "isr" : 
+  [
+    
+    {
+      "CATEGORY" : 2,
+      "KIND" : "ISR",
+      "NAME" : "NovCam_SemPostIsr",
+      "PRIORITY" : 6,
+      "SOURCE" : "MAILBOX_CORE0",
+      "STACKSIZE" : 2048
+    }
+  ],
+  "message" : [],
+  "resource" : [],
+  "task" : 
+  [
+    
+    {
+      "ACTIVATION" : 1,
+      "AUTOSTART" : "true",
+      "AUTOSTART_S" : 
+      {
+        "APPMODE" : 
+        [
+          
+          {
+            "VALUE" : "std"
+          }
+        ]
+      },
+      "EVENT" : 
+      [
+        
+        {
+          "VALUE" : "NovCam_RxSem"
+        }
+      ],
+      "KIND" : "Task",
+      "NAME" : "NovCam_SemPendTask",
+      "NONPREEMPTABLE" : "false",
+      "PRIORITY" : 1,
+      "SCHEDULE" : "FULL",
+      "STACKSIZE" : 2048,
+      "USEINTERNALRESOURCE" : "false"
+    }
+  ]
+}
