@@ -1,0 +1,87 @@
+<?xml version='1.0'?>
+<datamodel version="8.0" 
+           xmlns="http://www.tresos.de/_projects/DataModel2/18/root.xsd" 
+           xmlns:a="http://www.tresos.de/_projects/DataModel2/18/attribute.xsd" 
+           xmlns:v="http://www.tresos.de/_projects/DataModel2/06/schema.xsd" 
+           xmlns:d="http://www.tresos.de/_projects/DataModel2/06/data.xsd">
+
+  <d:ctr type="AUTOSAR" factory="autosar" 
+         xmlns:ad="http://www.tresos.de/_projects/DataModel2/08/admindata.xsd" 
+         xmlns:ce="http://www.tresos.de/_projects/DataModel2/18/childenable.xsd" 
+         xmlns:cd="http://www.tresos.de/_projects/DataModel2/08/customdata.xsd" 
+         xmlns:f="http://www.tresos.de/_projects/DataModel2/14/formulaexpr.xsd" 
+         xmlns:icc="http://www.tresos.de/_projects/DataModel2/08/implconfigclass.xsd" 
+         xmlns:mt="http://www.tresos.de/_projects/DataModel2/11/multitest.xsd"  
+         xmlns:variant="http://www.tresos.de/_projects/DataModel2/11/variant.xsd">
+    <d:lst type="TOP-LEVEL-PACKAGES">
+      <d:ctr name="Eep" type="AR-PACKAGE">
+        <d:lst type="ELEMENTS">
+          <d:chc name="Eep" type="AR-ELEMENT" value="MODULE-CONFIGURATION">
+            <d:ctr type="MODULE-CONFIGURATION">
+              <a:a name="DEF" value="ASPath:/EcucDefs/Eep"/>
+              <d:var name="POST_BUILD_VARIANT_USED" type="BOOLEAN" value="false">
+                <a:a name="IMPORTER_INFO" value="@DEF"/>
+              </d:var>
+              <d:var name="IMPLEMENTATION_CONFIG_VARIANT" type="ENUMERATION" 
+                     value="VariantPostBuild">
+                <a:a name="IMPORTER_INFO" value="@DEF"/>
+              </d:var>
+              <d:ctr name="EepGeneral" type="IDENTIFIABLE">
+                <d:var name="EepDevErrorDetect" type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EepDriverIndex" type="INTEGER" value="1"/>
+                <d:var name="EepVersionInfoApi" type="BOOLEAN" value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EepWriteCycleReduction" type="BOOLEAN" 
+                       value="false">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+              </d:ctr>
+              <d:ctr name="EepInitConfiguration" type="IDENTIFIABLE">
+                <d:var name="EepBaseAddress" type="INTEGER" value="0"/>
+                <d:var name="EepDefaultMode" type="ENUMERATION" 
+                       value="MEMIF_MODE_SLOW">
+                  <a:a name="IMPORTER_INFO" value="@DEF"/>
+                </d:var>
+                <d:var name="EepFastReadBlockSize" type="INTEGER" value="128"/>
+                <d:var name="EepFastWriteBlockSize" type="INTEGER" value="128"/>
+                <d:lst name="EepJobCallCycle">
+                  <d:var type="FLOAT" value="5.0"/>
+                </d:lst>
+                <d:lst name="EepJobEndNotification"/>
+                <d:lst name="EepJobErrorNotification"/>
+                <d:var name="EepNormalReadBlockSize" type="INTEGER" value="128"/>
+                <d:var name="EepNormalWriteBlockSize" type="INTEGER" value="128"/>
+                <d:var name="EepSize" type="INTEGER" value="65536"/>
+                <d:lst name="EepDemEventParameterRefs" type="MAP"/>
+                <d:lst name="EepExternalDriver" type="MAP">
+                  <d:ctr name="EepExternalDriver_0" type="IDENTIFIABLE">
+                    <d:var name="EepBusType" type="ENUMERATION" 
+                           value="EEP_BUS_TYPE_I2C"/>
+                    <d:var name="EepI2cChannelIndex" type="ENUMERATION" 
+                           value="AXERA_I2C_2">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:var name="EepStatusPollLimit" type="INTEGER" value="1000"/>
+                    <d:var name="EepI2cDeviceAddress" type="INTEGER" value="3"/>
+                    <d:var name="EepOnceI2cRwDataByteNum" type="INTEGER" 
+                           value="8">
+                      <a:a name="IMPORTER_INFO" value="@DEF"/>
+                    </d:var>
+                    <d:lst name="EepSpiReference">
+                      <d:ref type="REFERENCE" 
+                             value="ASPath:/Spi/Spi/SpiDriver/SpiExternalDevice_EEPROM"/>
+                    </d:lst>
+                  </d:ctr>
+                </d:lst>
+              </d:ctr>
+            </d:ctr>
+          </d:chc>
+        </d:lst>
+      </d:ctr>
+    </d:lst>
+  </d:ctr>
+
+</datamodel>

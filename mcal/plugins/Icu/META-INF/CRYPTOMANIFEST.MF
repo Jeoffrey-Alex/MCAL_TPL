@@ -1,0 +1,50 @@
+
+Name: generate/src/Icu_Cfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420653250922548295891798882971264976746523017970718
+ 1253794702474852090431770297983172995196405835024734
+
+Name: generate/src/Icu_PBcfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421656912616612691709618470632280268861443486257776
+ 2173570309243186592047685537271746128924075932494325
+
+Name: generate/Icu.m
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773963626923565024309067783635742979791358452285073
+ 056906920820046936455097382591920927363048725233900911
+
+Name: config/Icu.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422983874115605591012356216109873655220542116781143
+ 9765853031288944042601725937341517808977104811363847
+
+Name: autosar/Icu.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423801931258475883683992304732859766720546728616482
+ 3360209157363574767255110069607264306051305274917801
+
+Name: generate_swcd/swcd/Icu_Bswmd.arxml
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594750701909105424382349967139307583476679671551525612
+ 504450509764669007244184475945958642503785603754165983
+
+Name: generate/include/Icu_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420930351478599703599036771920834426829715146909299
+ 9150294600314320367405393149928958082893866780694791
+

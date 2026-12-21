@@ -1,0 +1,890 @@
+<?xml version='1.0'?>
+<datamodel version="8.0"
+           xmlns="http://www.tresos.de/_projects/DataModel2/18/root.xsd"
+           xmlns:a="http://www.tresos.de/_projects/DataModel2/18/attribute.xsd"
+           xmlns:v="http://www.tresos.de/_projects/DataModel2/06/schema.xsd"
+           xmlns:d="http://www.tresos.de/_projects/DataModel2/06/data.xsd">
+
+  <d:ctr type="AUTOSAR" factory="autosar"
+         xmlns:ad="http://www.tresos.de/_projects/DataModel2/08/admindata.xsd"
+         xmlns:ce="http://www.tresos.de/_projects/DataModel2/18/childenable.xsd"
+         xmlns:cd="http://www.tresos.de/_projects/DataModel2/08/customdata.xsd"
+         xmlns:f="http://www.tresos.de/_projects/DataModel2/14/formulaexpr.xsd"
+         xmlns:icc="http://www.tresos.de/_projects/DataModel2/08/implconfigclass.xsd"
+         xmlns:mt="http://www.tresos.de/_projects/DataModel2/11/multitest.xsd"
+         xmlns:variant="http://www.tresos.de/_projects/DataModel2/11/variant.xsd">
+    <d:lst type="TOP-LEVEL-PACKAGES">
+      <d:ctr name="EcucDefs" type="AR-PACKAGE">
+        <d:lst type="ELEMENTS">
+          <d:chc name="Port" type="AR-ELEMENT" value="MODULE-DEF">
+            <v:ctr type="MODULE-DEF">
+              <a:a name="ADMIN-DATA" type="ADMIN-DATA">
+                <ad:ADMIN-DATA>
+                  <ad:DOC-REVISIONS>
+                    <ad:DOC-REVISION>
+                      <ad:REVISION-LABEL>4.4.0</ad:REVISION-LABEL>
+                      <ad:ISSUED-BY>AUTOSAR</ad:ISSUED-BY>
+                    </ad:DOC-REVISION>
+                  </ad:DOC-REVISIONS>
+                </ad:ADMIN-DATA>
+              </a:a>
+              <a:a name="DESC" value="EN: Configuration of the Port module."/>
+              <a:a name="LOWER-MULTIPLICITY" value="1"/>
+              <a:a name="POSTBUILDVARIANTSUPPORT" value="true"/>
+              <a:a name="RELEASE" value="asc:4.4.0"/>
+              <a:a name="UPPER-MULTIPLICITY" value="1"/>
+              <a:a name="UUID" value="8672f1f8-a67b-40a2-90b4-fc0f16007186"/>
+              <v:var name="POST_BUILD_VARIANT_USED" type="BOOLEAN">
+                <a:a name="DESC"
+                     value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+                <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                     type="IMPLEMENTATIONCONFIGCLASS">
+                  <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                  <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                </a:a>
+                <a:a name="LABEL" value="Post Build Variant Used"/>
+                <a:a name="ORIGIN" value="EB"/>
+                <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                <a:a name="UUID" value="f4271b73-bf48-4fef-be8b-3b4c93549b46"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="false"/>
+                <a:da name="READONLY" value="FALSE"/>
+                <a:da name="TOOLTIP"
+                      value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+              </v:var>
+              <v:var name="IMPLEMENTATION_CONFIG_VARIANT" type="ENUMERATION">
+                <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                     type="IMPLEMENTATIONCONFIGCLASS">
+                  <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                  <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                </a:a>
+                <a:a name="LABEL" value="Config Variant"/>
+                <a:a name="UUID" value="92fa14e9-c80b-429d-90a9-314c96c74240"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="VariantPostBuild"/>
+                <a:da name="RANGE">
+                  <a:v>VariantPostBuild</a:v>
+                  <a:v>VariantPreCompile</a:v>
+                </a:da>
+              </v:var>
+              <v:ctr name="PortConfigSet" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: This container contains the configuration parameters and sub containers of the AUTOSAR Port module."/>
+                <a:a name="UUID" value="d2c26e84-1813-4703-b7b4-10f650198de0"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:lst name="PortContainer" type="MAP">
+                  <a:da name="MIN" type="XPath" expr="ecu:get('Port.TotalNumOfPort')"/>
+                  <a:da name="MAX" type="XPath" expr="ecu:get('Port.TotalNumOfPort')"/>
+                  <v:ctr name="PortContainer" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: Container collecting the PortPins."/>
+                    <a:a name="UUID"
+                         value="f84bb60f-6938-47bd-bbda-369024910803"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:var name="PortNumber" type="INTEGER">
+                          <a:a name="DESC"
+                          value="EN: The specified port number of this PortContainer."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+	                           type="IMPLEMENTATIONCONFIGCLASS">
+	                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+	                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+	                  </a:a>
+                          <a:da name="DEFAULT" type="XPath" >
+                            <a:tst expr="text:split(ecu:get('Port.AvailablePorts'), ' ')[position()-1 = node:fallback(node:current()/../@index,'0')]"/>
+                          </a:da>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                          value="ECUC:7356db38-0423-454b-ba4f-7e399810f532"/>
+                          <a:da name="INVALID" type="Multi">
+                            <mt:xpath expr="(node:current() = text:split(ecu:get('Port.AvailablePorts'), ' ' ))" false="The Specified PortNumber is not available in the MCU"/>
+                            <mt:range>
+                              <mt:tst expr="&gt;=0"/>
+                              <mt:tst expr="&lt;=2"/>
+                            </mt:range>
+                            <mt:xpath expr="text:uniq(../../../PortContainer/*/PortNumber,.)" false="EN: PortNumber should be unique "/>
+                          </a:da>
+                          <a:a name="EDITABLE" value="false"/>
+                    </v:var>
+                    <v:var name="PortNumberOfPortPins" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: The number of specified PortPins in this PortContainer."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:da name="DEFAULT" type="XPath" >
+                        <a:tst expr="text:split(ecu:get('Port.PortNoOfpins'), ' ')[position()-1 = node:fallback(node:current()/../@index,'0')]"/>
+                      </a:da>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="6fe9d649-c87f-4745-aea7-97fb26ef2a34"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="INVALID" type="Multi">
+                            <mt:xpath expr="num:i(count(text:split(ecu:get(concat('Port.Port',../PortNumber,'_AvailablePins')),' '))) = num:i(.)" false="Incorrect number of pins"/>
+                            <mt:range>
+                              <mt:tst expr="&lt;=32"/>
+                              <mt:tst expr="&gt;=1"/>
+                            </mt:range>
+                      </a:da>
+                      <a:a name="EDITABLE" value="false"/>
+                    </v:var>
+                    <v:lst name="PortPin" type="MAP">
+                      <a:da name="MIN" type="XPath" expr="node:fallback(node:current()/../PortNumberOfPortPins,'1')"/>
+                      <a:da name="MAX" type="XPath" expr="node:fallback(node:current()/../PortNumberOfPortPins,'32')"/>
+                      <v:ctr name="PortPin" type="IDENTIFIABLE">
+                        <a:a name="DESC"
+                             value="EN: Configuration of the individual port pins."/>
+                        <a:a name="UUID"
+                             value="3a489aaf-20da-4eae-9876-4674958a2753"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <v:var name="PortPinId" type="INTEGER">
+                          <a:a name="DESC"
+                               value="EN: Pin Id of the port pin. This value will be assigned to the symbolic name derived from the port pin container short name."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                          <a:a name="UUID"
+                               value="ac47aabb-05a9-40ec-ad8f-662cb67a6297"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="DEFAULT" type="XPath">
+	                        <a:tst expr="text:split(ecu:get(concat('Port.PinId_Port',(node:fallback(node:current()/../../../PortNumber,'0')))), ' ')[position()-1 = node:fallback(node:current()/../@index,'0')]"/>
+	                      </a:da>
+	                      <a:da name="INVALID" type="Multi">
+	                         <mt:xpath expr="contains(ecu:get(concat('Port.PinId_Port',../../../PortNumber)),.)" false="Incorrect PortPinID"/>
+	                         <mt:range>
+	                            <mt:tst expr="&gt;=0"/>
+                                <mt:tst expr="&lt;=84"/>
+	                         </mt:range>
+                             <mt:xpath expr="text:uniq(../../../../../PortContainer/*/*/*/PortPinId,.)" false="EN: PortPinId should be unique "/>
+	                      </a:da>
+	                      <a:a name="EDITABLE" value="false"/>
+                        </v:var>
+	                    <v:var name="PortPinSymbolicName" type="STRING">
+	                      <a:a name="DESC"
+	                      value="EN: Symbolic name of the Port Pin."/>
+	                     <a:a name="IMPLEMENTATIONCONFIGCLASS"
+	                          type="IMPLEMENTATIONCONFIGCLASS">
+	                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+	                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+	                     </a:a>
+	                      <a:a name="__ORIGIN" value="Axera"/>
+	                      <a:a name="SCOPE" value="LOCAL"/>
+	                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+	                      <a:a name="UUID"
+	                      value="ECUC:91633d90-a96c-46a2-b4fb-22dd3da0c927"/>
+	                      <a:da name="EDITABLE" value="true"/>
+	                      <a:da name="DEFAULT" type="XPath">
+	                        <a:tst expr="concat('PORT_',(node:fallback(node:current()/../../../PortNumber,'0'))+1,'_PIN_',((node:fallback(node:current()/../PortPinId,'0')) mod 32))"/>
+	                      </a:da>
+	                      <a:da name="RANGE" type="XPath">
+	                        <a:tst expr=" . = concat('PORT_',(node:fallback(node:current()/../../../PortNumber,'0'))+1,'_PIN_',((node:fallback(node:current()/../PortPinId,'0')) mod 32))" false="Please press the button to calculate the symbolic name automatically."/>
+	                      </a:da>
+                        </v:var>
+
+                        <v:var name="PortPinInitialMode" type="ENUMERATION">
+                          <a:a name="DESC"
+                               value="EN: Port pin mode from mode list for use with Port_Init() function."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="662babbe-d662-4f5f-80db-a4555b2728cb"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+			  <a:da name="DEFAULT" value="ALT0"/>
+                          <a:da name="RANGE">
+                            <a:v>ALT0</a:v>
+                            <a:v>ALT1</a:v>
+                            <a:v>ALT2</a:v>
+                            <a:v>ALT3</a:v>
+                            <a:v>ALT4</a:v>
+                            <a:v>ALT5</a:v>
+                            <a:v>GPIO</a:v>
+                            <a:v>ALT7</a:v>
+                          </a:da>
+                        </v:var>
+                        <v:var name="PortPinDirection" type="ENUMERATION">
+                          <a:a name="DESC"
+                               value="EN: The initial direction of the pin (IN or OUT). If the direction is not changeable, the value configured here is fixed."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="3d743adc-7074-4b50-9b68-e25f768fd1b3"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="DEFAULT" value="PORT_PIN_IN"/>
+                          <a:da name="RANGE">
+                            <a:v>PORT_PIN_IN</a:v>
+                            <a:v>PORT_PIN_OUT</a:v>
+                          </a:da>
+                          <a:da name="EDITABLE" type="XPath">
+                              <a:tst expr="(node:current()/../PortPinInitialMode) = 'GPIO'" />
+                          </a:da>
+                        </v:var>
+                        <v:var name="PortPinDirectionChangeable" type="BOOLEAN">
+                          <a:a name="DESC"
+                               value="EN: Parameter to indicate if the direction is changeable on a port pin during runtime."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:da name="DEFAULT" value="false"/>
+                          <a:a name="UUID"
+                               value="4dd062f3-ca97-4b90-ab94-875963ba476c"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                        </v:var>
+
+                        <v:var name="PortPinLevelValue" type="ENUMERATION">
+                          <a:a name="DESC"
+                               value="EN: Port Pin Level value from Port pin list."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="5a1b1bf1-2906-4152-aa44-e22da2156a4c"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="DEFAULT" value="PORT_PIN_LEVEL_LOW"/>
+                          <a:da name="RANGE">
+                            <a:v>PORT_PIN_LEVEL_HIGH</a:v>
+                            <a:v>PORT_PIN_LEVEL_LOW</a:v>
+                          </a:da>
+                        </v:var>
+                        <v:lst name="PortPinMode">
+                          <a:da name="MIN" value="0"/>
+                          <v:var name="PortPinMode" type="ENUMERATION">
+                            <a:a name="DESC"
+                                 value="EN: Port pin mode from mode list."/>
+                            <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                 type="IMPLEMENTATIONCONFIGCLASS">
+                              <icc:v mclass="PostBuild">VariantPostBuild</icc:v>
+                              <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                              <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                              <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                            </a:a>
+                            <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                            <a:da name="TOOLTIP" value="Port pin mode from mode list.
+                                 Note that more than one mode is allowed by default. Refer to PortPinIntialMode tooltip for the ALT modes available. This configuration is not implemented in the code ">
+                            </a:da>
+                            <a:a name="POSTBUILDVARIANTMULTIPLICITY"
+                                 value="true"/>
+                            <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                            <a:a name="SCOPE" value="LOCAL"/>
+                            <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                            <a:a name="UUID"
+                                 value="b54ca95a-c1bb-4ab7-9649-39f2490a188c"/>
+                            <a:a name="__ORIGIN" value="Axera"/>
+                            <a:da name="DEFAULT" value="PORT_PIN_MODE_ALL"/>
+                            <a:da name="EDITABLE" type="XPath">
+                                <a:tst expr= "(../../PortPinModeChangeable = 'true')" />
+                            </a:da>
+                            <a:da name="RANGE">
+                              <a:v>PORT_PIN_MODE_ALL</a:v>
+                              <a:v>PORT_PIN_MODE_ALT0</a:v>
+                              <a:v>PORT_PIN_MODE_ALT1</a:v>
+                              <a:v>PORT_PIN_MODE_ALT2</a:v>
+                              <a:v>PORT_PIN_MODE_ALT3</a:v>
+                              <a:v>PORT_PIN_MODE_ALT4</a:v>
+                              <a:v>PORT_PIN_MODE_ALT5</a:v>
+                              <a:v>PORT_PIN_MODE_GPIO</a:v>
+                              <a:v>PORT_PIN_MODE_ALT7</a:v>
+                           </a:da>
+                           <a:da name="INVALID" type="XPath">
+                                  <a:tst
+                                    expr="not(
+                                    contains(substring-before(concat(text:join(../*, ','), ','), concat(., ',')), concat(., ','))
+                                    or
+                                    contains(substring-after(concat(text:join(../*, ','), ','), concat(., ',')), concat(., ','))
+                                    )"
+                                    false="PortPinMode is repeated, define a mode only once"
+                                  />
+                                  <a:tst
+                                    expr="not(
+                                    (
+                                    contains(substring-before(concat(text:join(../*, ','), ','), concat(., ',')), 'PORT_PIN_MODE_ALL')
+                                    or
+                                    contains(substring-after(concat(text:join(../*, ','), ','), concat(., ',')), 'PORT_PIN_MODE_ALL')
+                                    )
+                                    and
+                                    (count(../*) > 1)
+                                    )"
+                                    false="PORT_PIN_MODE_ALL selects all the modes available for this PortPin, no need to add any other modes"
+                                  />
+                           </a:da>
+                          </v:var>
+                        </v:lst>
+                        <v:var name="PortPinModeChangeable" type="BOOLEAN">
+                          <a:a name="DESC"
+                               value="EN: Parameter to indicate if the mode is changeable on a port pin during runtime. True: Port Pin mode changeable allowed. False: Port Pin mode changeable not permitted."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="0feea146-4dc2-431f-9119-8827ddafebca"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="DEFAULT" value="false"/>
+	                      <a:da name="EDITABLE" type="XPath">
+	                        <a:tst expr="(node:current()/../../../../../../PortGeneral/PortSetPinModeApi = 'true') " />
+	                      </a:da>
+	                      <a:da name="INVALID" type="XPath">
+	                        <a:tst expr= "(node:current()/../../../../../../PortGeneral/PortSetPinModeApi = 'false') and (.='true')" true="Invalid configuration. PortSetPinModeApi needs to be enabled"/>
+	                      </a:da>
+                        </v:var>
+                        <v:var name="PortPinInputPullResistor" type="ENUMERATION">
+                              <a:a name="DESC"
+                              value="EN: Parameter to indicate to the driver what type of internal Pull resistor [up/down] is to be connected to the PORT Pin."/>
+                              <a:a name="IMPLEMENTATIONCONFIGCLASS"
+	                          type="IMPLEMENTATIONCONFIGCLASS">
+	                         <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+	                         <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+	                      </a:a>
+                              <a:a name="__ORIGIN" value="Axera"/>
+                              <a:a name="SCOPE" value="LOCAL"/>
+                              <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                              <a:a name="UUID"
+                              value="ECUC:84fdd686-ae98-423f-bdfb-c46dad6783f4"/>
+                              <a:da name="DEFAULT" type="Multi" >
+                                <mt:xpath expr="(../PortPinId = 45)"
+                                         true="PORT_PIN_IN_PULL_DOWN"/>
+                                <mt:xpath expr="(../PortPinId = 42)"
+                                         true="PORT_PIN_IN_PULL_UP"/>
+				<mt:xpath expr="(../PortPinId != 42) and (../PortPinId != 45)"
+			                 true = "PORT_PIN_IN_NO_PULL"/>
+                              </a:da>
+                              <a:da name="RANGE">
+                                <a:v>PORT_PIN_IN_PULL_UP</a:v>
+                                <a:v>PORT_PIN_IN_PULL_DOWN</a:v>
+                                <a:v>PORT_PIN_IN_NO_PULL</a:v>
+                              </a:da>
+                              <a:da name="EDITABLE" value="true"/>
+                        </v:var>
+                        <v:var name="PortPinOutputPadDriveStrength" type="INTEGER">
+                              <a:a name="DESC"
+                              value="EN: Parameter to configure the output drive strength of a PORT pin. The bigger the number, the stronger the drive"/>
+                              <a:a name="IMPLEMENTATIONCONFIGCLASS"
+	                          type="IMPLEMENTATIONCONFIGCLASS">
+	                         <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+	                         <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                             </a:a>
+                              <a:a name="__ORIGIN" value="Axera"/>
+                              <a:a name="SCOPE" value="LOCAL"/>
+                              <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                              <a:a name="UUID"
+                              value="ECUC:85fdd686-ae98-423f-bdfb-c46dad6783f4"/>
+                              <a:da name="DEFAULT" value="3"/>
+                              <a:da name="INVALID" type="Range">
+                                <a:tst expr="&gt;=0"/>
+                                <a:tst expr="&lt;=15"/>
+                              </a:da>
+                              <a:da name="EDITABLE" value="true"/>
+                        </v:var>
+                        <v:var name="PortPinSchmitEnable" type="BOOLEAN">
+                              <a:a name="DESC"
+                              value="EN: schmit filter enable"/>
+                              <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                              type="IMPLEMENTATIONCONFIGCLASS">
+                             <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                             <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                             </a:a>
+                              <a:a name="__ORIGIN" value="Axera"/>
+                              <a:a name="SCOPE" value="LOCAL"/>
+                              <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                              <a:a name="UUID"
+                              value="ECUC:85fdd686-ae98-423f-bdfb-c46dad6783f4"/>
+                              <a:da name="DEFAULT" value="false"/>
+                              <a:da name="EDITABLE" value="true"/>
+                        </v:var>
+                        <v:var name="PortPinInterruptEnable" type="BOOLEAN">
+                          <a:a name="DESC"
+                               value="EN: Switches the Interrupt of Port Pin on or off. True: Enable Port Pin interrupt. False: Disable Port Pin interrupt."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="0feea146-4dc2-431f-9119-8827ddafebca"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="DEFAULT" value="false"/>
+	                      <a:da name="EDITABLE" type="XPath">
+	                        <a:tst expr="(node:current()/../../../../../../PortGeneral/PortEnablePinInterruptSupport = 'true') " />
+	                      </a:da>
+                          <a:da name="INVALID" type="XPath">
+                             <a:tst expr="(. = 'true') and ((../PortPinDirection != 'PORT_PIN_IN') or (../PortPinInitialMode != 'GPIO'))" true="The PIN interrupt function is only effective when in GPIO mode with PORT_PIN_IN direction."/>
+                         </a:da>
+                        </v:var>
+                        <v:var name="PortPinInterruptType" type="ENUMERATION">
+                          <a:a name="DESC"
+                               value="EN: Select the port pin interrupt type."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="0feea146-4dc2-431f-9119-8827ddafebca"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="DEFAULT" value="LEVEL_INTERRUPT"/>
+                          <a:da name="EDITABLE" type="XPath">
+                              <a:tst expr="(node:current()/../PortPinInterruptEnable = 'true') " />
+                          </a:da>
+                          <a:da name="RANGE">
+                                <a:v>LEVEL_INTERRUPT</a:v>
+                                <a:v>EDGE_INTERRUPT</a:v>
+                          </a:da>
+                        </v:var>
+                        <v:var name="PortPinEdgeInterruptType" type="ENUMERATION">
+                          <a:a name="DESC"
+                               value="EN: Select the edge interrupt type."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="0feea146-4dc2-431f-9119-8827ddafebca"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="DEFAULT" value="BOTH_EDGE"/>
+                          <a:da name="EDITABLE" type="XPath">
+                          <a:tst expr="(node:current()/../PortPinInterruptEnable = 'true') and (node:current()/../PortPinInterruptType = 'EDGE_INTERRUPT') " />
+                          </a:da>
+                          <a:da name="RANGE">
+                                <a:v>SINGLE_EDGE</a:v>
+                                <a:v>BOTH_EDGE</a:v>
+                          </a:da>
+                        </v:var>
+                        <v:var name="PortPinInterruptPolarity" type="ENUMERATION">
+                          <a:a name="DESC"
+                               value="EN: Select the interrupt polarity."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="0feea146-4dc2-431f-9119-8827ddafebca"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="DEFAULT" value="FAIL_EDGE_OR_LOW_LEVEL"/>
+                           <a:da name="EDITABLE" type="XPath">
+                               <a:tst expr="(node:current()/../PortPinInterruptEnable = 'true') and (((node:current()/../PortPinInterruptType = 'EDGE_INTERRUPT') and (node:current()/../PortPinEdgeInterruptType = 'SINGLE_EDGE')) or (node:current()/../PortPinInterruptType = 'LEVEL_INTERRUPT'))" />
+                           </a:da>
+                           <a:da name="RANGE">
+                                <a:v>FAIL_EDGE_OR_LOW_LEVEL</a:v>
+                                <a:v>RISING_EDGE_OR_HIGH_LEVEL</a:v>
+                           </a:da>
+                        </v:var>
+                        <v:var name="PortPinInterruptDebounceEnable" type="BOOLEAN">
+                          <a:a name="DESC"
+                               value="EN: Switches the Interrupt debounce of Port Pin on or off. True: Enable Port Pin interrupt debounce. False: Disable Port Pin interrupt debounce."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="0feea146-4dc2-431f-9119-8827ddafebca"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="DEFAULT" value="true"/>
+	                      <a:da name="EDITABLE" type="XPath">
+	                        <a:tst expr="(node:current()/../PortPinInterruptEnable = 'true') " />
+	                      </a:da>
+                        </v:var>
+                      </v:ctr>
+                    </v:lst>
+                  </v:ctr>
+                </v:lst>
+              </v:ctr>
+              <v:ctr name="PortGeneral" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: Module wide configuration parameters of the PORT driver."/>
+                <a:a name="UUID" value="c3d72520-29ac-4319-b916-5ef31e7d3e40"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:var name="PortDevErrorDetect" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Switches the development error detection and notification on or off."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="e0ef41ba-88d5-4a3a-af70-d81fbf00fcda"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="PortSetPinDirectionApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Pre-processor switch to enable / disable the use of the function Port_SetPinDirection()."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="bff73e82-4b83-4260-a7d9-e8a4b983537d"/>
+                  <a:da name="DEFAULT" value="true"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                </v:var>
+                <v:var name="PortSetPinModeApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Pre-processor switch to enable / disable the use of the function Port_SetPinMode()."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="77024a21-086c-48bf-b732-39c70c17bde4"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+		  <a:da name="DEFAULT" value="true"/>
+                </v:var>
+                <v:var name="PortVersionInfoApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Pre-processor switch to enable / disable the API to read out the modules version information."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="dee8e196-f5da-4f4d-99e2-c7be56c1b725"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="PortEnablePinInterruptSupport" type="BOOLEAN">
+                    <a:a name="DESC">
+                        <a:v>
+                            <![CDATA[EN:<html>
+                                When this parameter is enabled, the Pin interrupt configuration item will be configurable. <p/>
+                            </html>]]>
+                        </a:v>
+                    </a:a>
+                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                    </a:a>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <a:a name="SCOPE" value="LOCAL"/>
+                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                    <a:a name="UUID" value="ECUC:2c37b26f-6cb3-4634-b20b-b636699a9f1c"/>
+                    <a:da name="DEFAULT" value="false"/>
+                </v:var>
+              </v:ctr>
+                        <!-- /** @implements CommonPublishedInformation_Object */ -->
+          <v:ctr name="CommonPublishedInformation" type="IDENTIFIABLE">
+              <a:a name="DESC">
+                  <a:v>
+                      <![CDATA[EN:<html>
+                          Common container, aggregated by all modules.
+                          It contains published information about vendor and versions.
+                      </html>]]>
+                  </a:v>
+              </a:a>
+              <a:a name="UUID" value="ECUC:7ce530a5-c167-4b47-bf15-e7c9ea78565b"/>
+
+              <!-- /** @implements ArReleaseMajorVersion_Object */ -->
+              <v:var name="ArReleaseMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Major Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c1f007ac-a12d-49fd-80c2-eb8328b59357"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ArReleaseMinorVersion_Object */ -->
+              <v:var name="ArReleaseMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Minor Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e698d771-96d1-41e8-ba9c-0f4341dd8f64"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+
+              <!-- /** @implements ArReleaseRevisionVersion_Object */ -->
+              <v:var name="ArReleaseRevisionVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Revision Version" />
+                  <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                              Revision version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:0892af18-ceff-45c9-a5fb-7999b22f52de"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ModuleId_Object */ -->
+              <v:var name="ModuleId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Module ID of this module from Module List.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:81cd2ad7-7c67-4262-be5f-517ce13c8516"/>
+                  <a:da name="DEFAULT" value="124"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=124"/>
+                      <a:tst expr="&lt;=124"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwMajorVersion_Object */ -->
+              <v:var name="SwMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c14bc4bf-ebe3-4489-9108-91e28380b5b1"/>
+                  <a:da name="DEFAULT" value="1"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=1"/>
+                      <a:tst expr="&lt;=1"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwMinorVersion_Object */ -->
+              <v:var name="SwMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:eb2c4547-d471-4378-b998-6cc14ffcf3ec"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwPatchVersion_Object */ -->
+              <v:var name="SwPatchVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Patch level version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e31d8850-337e-40cb-8008-f452d065ab45"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements VendorApiInfix_Object */ -->
+              <v:var name="VendorApiInfix" type="STRING_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                            In driver modules which can be instantiated several times on a single ECU, BSW00347 requires that the name of APIs is extended by the VendorId and a vendor specific name.
+                              This parameter is used to specify the vendor specific name. In total, the Implementation specific name is generated as follows:
+                              &lt;ModuleName&gt;_&gt;VendorId&gt;_&lt;VendorApiInfix&gt;&lt;Api name from SWS&gt;.
+                              E.g. assuming that the VendorId of the implementor is 123 and the implementer chose a VendorApiInfix of "v11r456" a api name
+                              Can_Write defined in the SWS will translate to Can_123_v11r456Write.
+                              This parameter is mandatory for all modules with upper multiplicity &gt;
+                              1. It shall not be used for modules with upper multiplicity =1.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:5ee47667-23be-4e7e-af43-68392fc22b7f"/>
+                  <a:da name="DEFAULT" value=""/>
+              </v:var>
+              <!-- /** @implements VendorId_Object */ -->
+              <v:var name="VendorId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Vendor ID of the dedicated implementation of this module according to the AUTOSAR vendor list.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:f83f88e6-bee6-4d6e-8589-6c3de27564de"/>
+                  <a:da name="DEFAULT" value="212"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=212"/>
+                      <a:tst expr="&lt;=212"/>
+                  </a:da>
+              </v:var>
+          </v:ctr>
+              <d:ref type="REFINED_MODULE_DEF"
+                     value="ASPath:/AUTOSAR/EcucDefs/Port"/>
+            </v:ctr>
+          </d:chc>
+          <d:chc name="myEcuParameterDefinition" type="AR-ELEMENT"
+                 value="ECU_PARAMETER_DEFINITION">
+            <d:ctr type="AR-ELEMENT">
+              <a:a name="DEF"
+                   value="ASPath:/AR_PACKAGE_SCHEMA/ECU_PARAMETER_DEFINITION"/>
+              <d:lst name="MODULE_REF">
+                <d:ref type="MODULE_REF" value="ASPath:/EcucDefs/Port"/>
+              </d:lst>
+            </d:ctr>
+          </d:chc>
+        </d:lst>
+      </d:ctr>
+    </d:lst>
+  </d:ctr>
+
+</datamodel>

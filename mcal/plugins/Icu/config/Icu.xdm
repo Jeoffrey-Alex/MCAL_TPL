@@ -1,0 +1,1184 @@
+<?xml version='1.0'?>
+<datamodel version="8.0"
+           xmlns="http://www.tresos.de/_projects/DataModel2/18/root.xsd"
+           xmlns:a="http://www.tresos.de/_projects/DataModel2/18/attribute.xsd"
+           xmlns:v="http://www.tresos.de/_projects/DataModel2/06/schema.xsd"
+           xmlns:d="http://www.tresos.de/_projects/DataModel2/06/data.xsd">
+
+  <d:ctr type="AUTOSAR" factory="autosar"
+         xmlns:ad="http://www.tresos.de/_projects/DataModel2/08/admindata.xsd"
+         xmlns:ce="http://www.tresos.de/_projects/DataModel2/18/childenable.xsd"
+         xmlns:cd="http://www.tresos.de/_projects/DataModel2/08/customdata.xsd"
+         xmlns:f="http://www.tresos.de/_projects/DataModel2/14/formulaexpr.xsd"
+         xmlns:icc="http://www.tresos.de/_projects/DataModel2/08/implconfigclass.xsd"
+         xmlns:mt="http://www.tresos.de/_projects/DataModel2/11/multitest.xsd"
+         xmlns:variant="http://www.tresos.de/_projects/DataModel2/11/variant.xsd">
+    <d:lst type="TOP-LEVEL-PACKAGES">
+      <d:ctr name="EcucDefs" type="AR-PACKAGE">
+        <d:lst type="ELEMENTS">
+          <d:chc name="Icu" type="AR-ELEMENT" value="MODULE-DEF">
+            <v:ctr type="MODULE-DEF">
+              <a:a name="ADMIN-DATA" type="ADMIN-DATA">
+                <ad:ADMIN-DATA>
+                  <ad:DOC-REVISIONS>
+                    <ad:DOC-REVISION>
+                      <ad:REVISION-LABEL>4.4.0</ad:REVISION-LABEL>
+                      <ad:ISSUED-BY>AUTOSAR</ad:ISSUED-BY>
+                    </ad:DOC-REVISION>
+                  </ad:DOC-REVISIONS>
+                </ad:ADMIN-DATA>
+              </a:a>
+              <a:a name="DESC" value="EN: Configuration of the Icu (Input Capture Unit) module."/>
+              <a:a name="LOWER-MULTIPLICITY" value="1"/>
+              <a:a name="POSTBUILDVARIANTSUPPORT" value="true"/>
+              <a:a name="RELEASE" value="asc:4.4.0"/>
+              <a:a name="UPPER-MULTIPLICITY" value="1"/>
+              <a:a name="UUID" value="ce89ba27-7ec2-4fc7-8f4a-8d0a8551f023"/>
+              <v:var name="POST_BUILD_VARIANT_USED" type="BOOLEAN">
+                <a:a name="DESC" value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                  <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                  <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                </a:a>
+                <a:a name="LABEL" value="Post Build Variant Used"/>
+                <a:a name="ORIGIN" value="EB"/>
+                <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                <a:a name="UUID" value="66136a55-bfa8-4622-b7c8-c94e7203c06e"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="false"/>
+                <a:da name="READONLY" value="FALSE"/>
+                <a:da name="TOOLTIP" value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+              </v:var>
+              <v:var name="IMPLEMENTATION_CONFIG_VARIANT" type="ENUMERATION">
+                <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                  <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                  <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                </a:a>
+                <a:a name="LABEL" value="Config Variant"/>
+                <a:a name="UUID" value="39934923-ac3d-40d3-b139-c4175bb4a600"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="VariantPostBuild"/>
+                <a:da name="RANGE">
+                  <a:v>VariantPostBuild</a:v>
+                  <a:v>VariantPreCompile</a:v>
+                </a:da>
+              </v:var>
+              <v:ctr name="IcuConfigSet" type="IDENTIFIABLE">
+                <a:a name="DESC" value="EN: This container contains the configuration parameters and sub containers of the AUTOSAR Icu module."/>
+                <a:a name="UUID" value="86330854-afe5-498f-8ddf-d033af0b0fcc"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:var name="IcuMaxChannel" type="INTEGER">
+                  <a:a name="DESC" value="EN: This parameter contains the number of Channels configured. It will be gathered by tools during the configuration stage."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="2bec1b9f-aab3-4b03-9b16-806b8732de5b"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" type="XPath">
+                      <a:tst expr="num:i(num:i(count(node:fallback(../IcuChannel/*,text:split('1 2 3')))))"/>
+                  </a:da>
+                  <a:da name="RANGE" type="XPath">
+                      <a:tst expr="node:fallback(.,1) =num:i(num:i(count(node:fallback(../IcuChannel/*,text:split('1 2 3')))))" false="The value for the IcuMaxChannel must match with the number of IcuChannel configured. For calculating the correct value use the CALC button"/>
+                  </a:da>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=255"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+                <v:var name="IcuDevErrorDetect" type="BOOLEAN">
+                  <a:a name="DESC" value="EN: Switches the development error detection and notification on or off."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="f01046a0-5214-4ce1-95a5-ff3c25e13962"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="true"/>
+                </v:var>
+                <v:var name="IcuReportWakeupSource" type="BOOLEAN">
+                  <a:a name="DESC">
+                    <a:v>
+                      <![CDATA[EN:<html>
+                        EN: Switch for enabling Wakeup source reporting.<br>
+                        Note : This feature is not supported currently!!!<br>
+                      </html>]]>
+                    </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="9c0a0eea-af8e-44fa-9ca0-144b23b88f6d"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                  <a:a name="READONLY" value="true"/>
+                  <a:da name="INVALID" type="XPath">
+                    <a:tst expr="(node:value(.) = 'true' and //IcuWakeupFunctionalityApi != 'true')"
+                      true="IcuReportWakeupSource error: Please enable IcuWakeupFunctionalityApi at the same time."/>
+                  </a:da>
+                </v:var>
+                <v:lst name="IcuChannel" type="MAP">
+                  <a:da name="MIN" value="0"/>
+                  <v:ctr name="IcuChannel" type="IDENTIFIABLE">
+                    <a:a name="DESC" value="EN: Configuration of an individual ICU channel."/>
+                    <a:a name="UUID" value="146c17b8-4afc-45db-a4bc-02ba99fe24be"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:var name="IcuChannelId" type="INTEGER">
+                      <a:a name="DESC" value="EN: Channel Id of the ICU channel. This value will be assigned to the symbolic name derived of the IcuChannel container short name."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="SCOPE" value="ECU"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                      <a:a name="UUID" value="371184ad-260f-4f97-b4c1-be72fa463036"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="DEFAULT" type="XPath" expr="node:fallback(node:current()/../@index,'0')"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=255"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                      <a:da name="RANGE" type="XPath">
+                        <a:tst expr="(node:fallback( ., 0 ) &gt;= 0) and (node:fallback( ., 0 ) &lt; num:i(count(node:fallback( node:current()/../../*, 1 ))))"
+                         false="Value of IcuChannelId is out of range: must be in range 0 to N-1 (N is number of configured channels). Use the Calc button to calculate correct default value"/>
+                        <a:tst expr="text:uniq(node:fallback( ../../*/IcuChannelId, text:split('0') ), node:fallback( ., 1 ))"
+                         false="Duplicated value, IcuChannelId must be unique across all Icu channels. Use the Calc button to calculate correct default value."/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="IcuDefaultStartEdge" type="ENUMERATION">
+                      <a:a name="DESC" value="EN: Configures the default-activation-edge which shall be used for this channel if there was no activation-edge configured by the call of service Icu_SetActivationCondition()."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID" value="cecfbcc3-8f3a-4d8b-a972-9dcd4c145e3f"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="RANGE">
+                        <a:v>ICU_BOTH_EDGES</a:v>
+                        <a:v>ICU_FALLING_EDGE</a:v>
+                        <a:v>ICU_RISING_EDGE</a:v>
+                      </a:da>
+                    </v:var>
+                    <v:var name="IcuMeasurementMode" type="ENUMERATION">
+                      <a:a name="DESC">
+                          <a:v><![CDATA[EN: <html>
+                              <p>Configures the measurement mode of this channel</p>
+                              <ul>
+                                  <li>ICU_MODE_EXTERNAL_IRQ: Used for external gpio irq input.</li>
+                                  <li>ICU_MODE_ECAP: Used for ECAP measurement.</li>
+                                  <li>ICU_MODE_WAKEUP: Used for wakeup.</li>
+                              </ul>
+                              Note : The feature ICU_MODE_WAKEUP is not supported currently!!!<br>
+                              </html>]]>
+                          </a:v>
+                      </a:a>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID" value="4687d888-5f8a-4e1a-a853-68f6cf681774"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="RANGE">
+                        <a:v>ICU_MODE_EXTERNAL_IRQ</a:v>
+                        <a:v>ICU_MODE_ECAP</a:v>
+                        <a:v>ICU_MODE_WAKEUP</a:v>
+                      </a:da>
+                    </v:var>
+                    <v:var name="IcuWakeupCapability" type="BOOLEAN">
+                      <a:a name="DESC">
+                          <a:v><![CDATA[EN: <html>
+                              <p>Information about the wakeup-capability of this channel, when IcuWakeupFunctionalityApi set enabled and IcuMeasurementMode set as ICU_MODE_WAKEUP</p>
+                              <ul>
+                                  <li>true: Channel is wakeup capable.</li>
+                                  <li>false: Channel is not wakeup capable.</li>
+                              </ul>
+                              </html>]]>
+                          </a:v>
+                      </a:a>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID" value="f4295125-a3f5-4304-8d14-6068264d338d"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:a name="DEFAULT" value="false"/>
+                      <a:da name="EDITABLE" type="XPath">
+                        <a:tst expr="node:exists(//IcuWakeupFunctionalityApi) and //IcuWakeupFunctionalityApi = 'true' and ../IcuMeasurementMode = 'ICU_MODE_WAKEUP'"/>
+                      </a:da>
+                      <a:da name="INVALID" type="XPath">
+                        <a:tst expr="(node:value(.) = 'true' and ../IcuMeasurementMode != 'ICU_MODE_WAKEUP')"
+                          true="IcuWakeupCapability error: do not need config IcuWakeupCapability when it is not mode ICU_MODE_WAKEUP."/>
+                      </a:da>
+                    </v:var>
+                    <v:lst name="IcuExternalIrqDetection" type="MAP">
+                      <a:da name="MAX" value="1"/>
+                      <a:da name="EDITABLE" type="XPath">
+                        <a:tst expr="node:exists(//IcuExternalIrqDetectApi) and //IcuExternalIrqDetectApi = 'true' and ../IcuMeasurementMode = 'ICU_MODE_EXTERNAL_IRQ'"/>
+                      </a:da>
+                      <v:ctr name="IcuExternalIrqDetection" type="IDENTIFIABLE">
+                        <a:a name="DESC">
+                          <a:v>
+                            <![CDATA[EN:<html>
+                              EN: This container contains the configuration (parameters) in case the measurement mode is ICU_MODE_EXTERNAL_IRQ. Used for external gpio irq input<br>
+                              <h1>Note</h1> <br>
+                              Please select IcuExternalIrqDetectApi true first; <br>
+                              Please select IcuMeasurementMode ICU_MODE_EXTERNAL_IRQ second; <br>
+                            </html>]]>
+                          </a:v>
+                        </a:a>
+                        <a:a name="UUID" value="d8b8e4e8-6138-4994-9a3a-4d9220606b18"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <v:var name="ExtIrqGpioGroup" type="INTEGER">
+                          <a:a name="DESC"
+                               value="EN: The Group of gpio which used for external irq, Group1~3. Must config the pin as gpio-input in MCAL-PORT-MODULE."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="39fc940b-02c5-4cfe-8993-d11e0736e617"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="INVALID" type="Range">
+                            <a:tst expr="&lt;=3"/>
+                            <a:tst expr="&gt;=1"/>
+                          </a:da>
+                          <a:a name="DEFAULT" value="1"/>
+                        </v:var>
+                        <v:var name="ExtIrqGpioOffset" type="INTEGER">
+                          <a:a name="DESC"
+                               value="EN: The offset of gpio which used for external irq, Offset0~31. Must config the pin as gpio-input in MCAL-PORT-MODULE."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="39fc940b-02c5-4cfe-8993-d11e0736e617"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="INVALID" type="Range">
+                            <a:tst expr="&lt;=31"/>
+                            <a:tst expr="&gt;=0"/>
+                          </a:da>
+                          <a:a name="DEFAULT" value="1"/>
+                        </v:var>
+                        <v:var name="IcuExternalIrqEdgeType" type="ENUMERATION">
+                          <a:a name="DESC" value="EN: Configures the activation-edge which shall be used for the gpio-irq."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="cecfbcc3-8f3a-4d8b-a972-9dcd4c145e3f"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="RANGE">
+                            <a:v>ICU_BOTH_EDGES</a:v>
+                            <a:v>ICU_FALLING_EDGE</a:v>
+                            <a:v>ICU_RISING_EDGE</a:v>
+                          </a:da>
+                        </v:var>
+                        <v:var name="IcuExternalIrqNotification" type="FUNCTION-NAME">
+                          <a:a name="DESC" value="EN: Notification function for signal notification. Callback when detect the edge."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <!--a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/-->
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="30b85d1f-beb7-4f7a-9ff9-6fa85ede6eef"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="DEFAULT" value="NULL_PTR"/>
+                        </v:var>
+                      </v:ctr>
+                    </v:lst>
+                    <v:lst name="IcuEcapMeasurement" type="MAP">
+                      <a:da name="MAX" value="1"/>
+                      <a:da name="EDITABLE" type="XPath">
+                        <a:tst expr="node:exists(//IcuEcapMeasurementApi) and //IcuEcapMeasurementApi = 'true' and ../IcuMeasurementMode = 'ICU_MODE_ECAP'"/>
+                      </a:da>
+                      <v:ctr name="IcuEcapMeasurement" type="IDENTIFIABLE">
+                        <a:a name="DESC">
+                          <a:v>
+                            <![CDATA[EN:<html>
+                              EN: This container contains the configuration (parameters) in case the measurement mode is ICU_MODE_ECAP. Such as used for USS-AK1<br>
+                              Such as one node used for send brust and receive echo, 3 nodes used for receive echo, you need select 4 channels and make right configuration<br>
+                              <h1>Note</h1> <br>
+                              Please select IcuEcapMeasurementApi true first; <br>
+                              Please select IcuMeasurementMode ICU_MODE_ECAP second; <br>
+                            </html>]]>
+                          </a:v>
+                        </a:a>
+                        <a:a name="UUID" value="cc73d580-4118-4689-8675-89ed0b9a796a"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <v:var name="IcuEcapCaptureMode" type="ENUMERATION">
+                          <a:a name="DESC">
+                            <a:v>
+                              <![CDATA[EN:<html>
+                                EN: Configures the mode that could be measured used for Ecap.<br>
+                                <h1>Note</h1> <br>
+                                edge mode: Ecap save timestamp at the point of the edge; <br>
+                                level mode: Ecap calc and save the hold time of level; <br>
+                              </html>]]>
+                            </a:v>
+                          </a:a>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="094b1fd4-466f-4295-8fc2-0923e9a7707b"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="RANGE">
+                            <a:v>ICU_FALLING_EDGE</a:v>
+                            <a:v>ICU_RISING_EDGE</a:v>
+                            <a:v>ICU_HIGH_LEVEL</a:v>
+                            <a:v>ICU_LOW_LEVEL</a:v>
+                          </a:da>
+                        </v:var>
+                        <v:var name="IcuEcapTxIrqMask" type="BOOLEAN">
+                          <a:a name="DESC" value="EN: Mask the irq of tx. If unmask, one irq report at the end of one group pwm output"/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="3bbc046d-1f8b-4b36-acb7-1baa8fb58983"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="DEFAULT" value="false"/>
+                          <a:a name="OPTIONAL" value="true"/>
+                          <a:da name="INVALID" type="XPath">
+                            <a:tst expr="(node:value(.) = 'true' and //IcuEcapSwitchMode = 'ICU_ECAP_SWITCH_SW')"
+                              true="IcuEcapTxIrqMask error: do not mask TX-IRQ when IcuEcapSwitchMode is ICU_ECAP_SWITCH_SW."/>
+                          </a:da>
+                        </v:var>
+                        <v:var name="IcuEcapRxIrqMaskNum" type="INTEGER">
+                          <a:a name="DESC">
+                            <a:v>
+                              <![CDATA[EN:<html>
+                                EN: Ecap supprt mask the num of Rx.<br>
+                                0 : report one irq when per timestamp captured;<br>
+                                1 : report one irq when 2 timestamp captured;<br>
+                                2 : report one irq when 3 timestamp captured;<br>
+                                ...
+                                7 : report one irq when 8 timestamp captured;<br>
+                              </html>]]>
+                            </a:v>
+                          </a:a>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="OPTIONAL" value="true"/>
+                          <a:a name="UUID" value="a0cd7157-f345-492b-b7c3-7ca46988eaea"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="INVALID" type="Range">
+                            <a:tst expr="&lt;=7"/>
+                            <a:tst expr="&gt;=0"/>
+                          </a:da>
+                          <a:a name="DEFAULT" value="3"/>
+                        </v:var>
+                        <v:var name="IcuEcapTimerSel" type="ENUMERATION">
+                          <a:a name="DESC">
+                            <a:v>
+                              <![CDATA[EN:<html>
+                                EN: Select one timer used for first stage timeout.<br>
+                                Such as AK1, the first stage is echo info, and the second stage is status info.<br>
+                                We use this timeout to separate the two stage.<br>
+                              </html>]]>
+                            </a:v>
+                          </a:a>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="094b1fd4-466f-4295-8fc2-0923e9a7707b"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="RANGE">
+                            <a:v>ICU_ECAP_TIMER0</a:v>
+                            <a:v>ICU_ECAP_TIMER1</a:v>
+                          </a:da>
+                          <a:a name="DEFAULT" value="ICU_ECAP_TIMER0"/>
+                        </v:var>
+                        <v:var name="IcuEcapTimeout0Us" type="INTEGER">
+                          <a:a name="DESC" value="EN: Ecap Timeout0 in us, used for control measurement time. Such as, if your USS's corresponding length is 2.5m and your echo measurement time is 14.58ms."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="a0cd7157-f345-492b-b7c3-7ca46988eaea"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="INVALID" type="Range">
+                            <a:tst expr="&lt;=100000"/>
+                            <a:tst expr="&gt;=0"/>
+                          </a:da>
+                        </v:var>
+                        <v:var name="IcuEcapTimeout1Us" type="INTEGER">
+                          <a:a name="DESC" value="EN: Ecap Timeout1 in us, used for control status time. Such as USS-AK1, it's status info follows data, and we use this timeout method to separate them for easy parsing."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="a0cd7157-f345-492b-b7c3-7ca46988eaea"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="INVALID" type="Range">
+                            <a:tst expr="&lt;=100000"/>
+                            <a:tst expr="&gt;=0"/>
+                          </a:da>
+                        </v:var>
+                        <v:var name="IcuEcapEndNotification" type="FUNCTION-NAME">
+                          <a:a name="DESC" value="EN: Notification function, Callback when Ecap measurement end."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <!--a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/-->
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="d2ab6762-9962-42fe-83b9-ddecfb50a857"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="DEFAULT" value="NULL_PTR"/>
+                        </v:var>
+                        <v:lst name="IcuEcapChannelCfg" type="MAP">
+                          <a:da name="MIN" value="1"/>
+                          <a:da name="MAX" value="12"/>
+                          <v:ctr name="IcuEcapChannelCfg" type="IDENTIFIABLE">
+                            <a:a name="DESC"
+                                 value="EN: This container contains the configuration (parameters) of ECAP Channels."/>
+                            <a:a name="UUID"
+                                 value="a21f3c02-d081-432c-9b80-e66a0652f06c"/>
+                            <a:a name="__ORIGIN" value="Axera"/>
+                            <v:var name="IcuEcapChannelIndex" type="INTEGER">
+                              <a:a name="DESC" value="EN: Select one Ecap channel, such as used for USS receive node or send CMD to config USS, or for other purposes."/>
+                              <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                                <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                              </a:a>
+                              <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                              <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                              <a:a name="SCOPE" value="LOCAL"/>
+                              <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                              <a:a name="UUID" value="a0cd7157-f345-492b-b7c3-7ca46988eaea"/>
+                              <a:a name="__ORIGIN" value="Axera"/>
+                              <a:da name="INVALID" type="Range">
+                                <a:tst expr="&lt;=11"/>
+                                <a:tst expr="&gt;=0"/>
+                              </a:da>
+                              <a:da name="INVALID" type="XPath">
+                                <a:tst expr="text:uniq(node:fallback( ../../*/IcuEcapChannelIndex, text:split('0') ), node:fallback( ., 1 ))"
+                                  false="IcuEcapChannelIndex error: Duplicated value, IcuEcapChannelIndex must be unique across all IcuEcapChannelIndex."/>
+                              </a:da>
+                            </v:var>
+                            <v:var name="IcuEcapChannelMode" type="ENUMERATION">
+                              <a:a name="DESC" value="EN: Ecap channel mode, only for rx-capture or only for tx-pwm or for rx and tx;"/>
+                              <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                                <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                                <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                              </a:a>
+                              <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                              <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                              <a:a name="SCOPE" value="LOCAL"/>
+                              <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                              <a:a name="UUID" value="a0cd7157-f345-492b-b7c3-7ca46988eaea"/>
+                              <a:a name="__ORIGIN" value="Axera"/>
+                              <a:da name="RANGE">
+                                <a:v>ICU_ECAP_FOR_PWM</a:v>
+                                <a:v>ICU_ECAP_FOR_CAPTURE</a:v>
+                                <a:v>ICU_ECAP_FOR_BOTH</a:v>
+                              </a:da>
+                            </v:var>
+                          </v:ctr>
+                        </v:lst>
+                      </v:ctr>
+                    </v:lst>
+                    <v:lst name="IcuWakeup" type="MAP">
+                      <a:da name="MAX" value="1"/>
+                      <a:da name="EDITABLE" type="XPath">
+                        <a:tst expr="node:exists(//IcuWakeupFunctionalityApi) and //IcuWakeupFunctionalityApi = 'true' and ../IcuMeasurementMode = 'ICU_MODE_WAKEUP'"/>
+                      </a:da>
+                      <v:ctr name="IcuWakeup" type="IDENTIFIABLE">
+                        <a:a name="DESC">
+                          <a:v>
+                            <![CDATA[EN:<html>
+                              EN: This container contains the configuration (parameters) in case the measurement mode is ICU_MODE_WAKEUP. Used for configure the wakeup source.<br>
+                              <h1>Note</h1> <br>
+                              Please select IcuWakeupFunctionalityApi true first;<br>
+                              Please select IcuMeasurementMode ICU_MODE_WAKEUP second;<br>
+                            </html>]]>
+                          </a:v>
+                        </a:a>
+                        <a:a name="UUID" value="d1bf1fcf-38f7-4eca-bf9a-9b52a24adf17"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <v:lst name="IcuChannelWakeupInfo">
+                          <a:da name="MAX" value="1"/>
+                          <v:ref name="IcuChannelWakeupInfo" type="REFERENCE">
+                            <a:a name="DESC" value="EN: If the wakeup-capability is true the wakeup source referenced is transmitted to the ECU State Manager (EcuM) ."/>
+                            <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                              <icc:v mclass="PostBuild">VariantPostBuild</icc:v>
+                              <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                              <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                              <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                            </a:a>
+                            <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                            <a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/>
+                            <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                            <a:a name="REQUIRES-SYMBOLIC-NAME-VALUE" value="true"/>
+                            <a:a name="SCOPE" value="LOCAL"/>
+                            <a:a name="UUID" value="91d9026b-f15d-4b42-91b7-a659f9588d8d"/>
+                            <a:a name="__ORIGIN" value="Axera"/>
+                            <a:da name="REF" value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource"/>
+                          </v:ref>
+                        </v:lst>
+                      </v:ctr>
+                    </v:lst>
+                  </v:ctr>
+                </v:lst>
+                <v:lst name="IcuEcapPhyCfg" type="MAP">
+                  <a:da name="MAX" value="1"/>
+                  <a:da name="EDITABLE" type="XPath">
+                    <a:tst expr="node:exists(//IcuEcapMeasurementApi) and //IcuEcapMeasurementApi = 'true'"/>
+                  </a:da>
+                  <v:ctr name="IcuEcapPhyCfg" type="IDENTIFIABLE">
+                    <a:a name="DESC" value="EN: Configuration of Axera ECAP PHY. Please enable IcuEcapMeasurementApi first, then config ECAP PHY common info."/>
+                    <a:a name="UUID" value="146c17b8-4afc-45db-a4bc-02ba99fe24be"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <a:da name="INVALID" type="XPath">
+                      <a:tst expr="node:exists(//IcuEcapMeasurement_0)"
+                        false="IcuEcapPhyCfg error: Must one IcuEcapMeasurement configuration when use Ecap, or remove IcuEcapPhyCfg configuration."/>
+                    </a:da>
+                    <v:var name="IcuEcapPadMode" type="ENUMERATION">
+                      <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                            EN: Ecap pad mode.<br>
+                            ICU_ECAP_PAD_DOUBLE : Ecap use two pad working, pad ecap_in for pwm-input, pad ecap_out for pwm-output;<br>
+                            ICU_ECAP_PAD_SINGLE : Ecap use one pad working, pad ecap-inout for pwm-inout and output;<br>
+                          </html>]]>
+                        </a:v>
+                      </a:a>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID" value="cecfbcc3-8f3a-4d8b-a972-9dcd4c145e3f"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="RANGE">
+                        <a:v>ICU_ECAP_PAD_DOUBLE</a:v>
+                        <a:v>ICU_ECAP_PAD_SINGLE</a:v>
+                      </a:da>
+                    </v:var>
+                    <v:var name="IcuEcapPadPolarity" type="ENUMERATION">
+                      <a:a name="DESC" value="EN: Ecap pad default polarity, high or low."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID" value="cecfbcc3-8f3a-4d8b-a972-9dcd4c145e3f"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="RANGE">
+                        <a:v>ICU_ECAP_POLARITY_HIGH</a:v>
+                        <a:v>ICU_ECAP_POLARITY_LOW</a:v>
+                      </a:da>
+                    </v:var>
+                    <v:var name="IcuEcapSwitchMode" type="ENUMERATION">
+                      <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                            EN: Ecap switch mode. Note: please select SW-MODE if ecap used for capture only.<br>
+                            ICU_ECAP_SWITCH_SW : Switch pwm mode to capture mode by software driver at the end of pwm output;<br>
+                            ICU_ECAP_SWITCH_HW : Switch pwm mode to capture mode auto by hardware at the end of pwm output;<br>
+                          </html>]]>
+                        </a:v>
+                      </a:a>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                            <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID" value="cecfbcc3-8f3a-4d8b-a972-9dcd4c145e3f"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="RANGE">
+                        <a:v>ICU_ECAP_SWITCH_SW</a:v>
+                        <a:v>ICU_ECAP_SWITCH_HW</a:v>
+                      </a:da>
+                    </v:var>
+                  </v:ctr>
+                </v:lst>
+              </v:ctr>
+              <v:ctr name="IcuOptionalApis" type="IDENTIFIABLE">
+                <a:a name="DESC" value="EN: This container contains all configuration switches for configuring optional API services of the ICU driver."/>
+                <a:a name="UUID" value="3f313ee6-c4ae-4dc1-895b-65813b68d3e1"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:var name="IcuDeInitApi" type="BOOLEAN">
+                  <a:a name="DESC" value="EN: Adds / removes the service Icu_DeInit() from the code."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="e82f3512-ead9-45da-881f-5322f42c2aa3"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="true"/>
+                </v:var>
+                <v:var name="IcuSignalMeasurementApi" type="BOOLEAN">
+                  <a:a name="DESC">
+                    <a:v>
+                      <![CDATA[EN:<html>
+                        EN: Adds / removes the services Icu_StartSignalMeasurement() and Icu_StopSignalMeasurement() from the code.<br>
+                        Note : This feature is not supported currently!!!<br>
+                      </html>]]>
+                    </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="9242d554-d5fd-4258-981d-2eee903ef338"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                  <a:a name="READONLY" value="true"/>
+                </v:var>
+                <v:var name="IcuGetVersionInfoApi" type="BOOLEAN">
+                  <a:a name="DESC" value="EN: Adds / removes the service Icu_GetVersionInfo() from the code."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="a7bdba29-026c-41dd-8144-a17de8501322"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="true"/>
+                </v:var>
+                <v:var name="IcuGetDutyCycleValuesApi" type="BOOLEAN">
+                  <a:a name="DESC">
+                    <a:v>
+                      <![CDATA[EN:<html>
+                        EN: Adds / removes the service Icu_GetDutyCycleValues() from the code.<br>
+                        Note : This feature is not supported currently!!!<br>
+                      </html>]]>
+                    </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="b094d10d-4361-40b6-b7c6-ae03607f66ad"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                  <a:a name="READONLY" value="true"/>
+                </v:var>
+                <v:var name="IcuGetInputStateApi" type="BOOLEAN">
+                  <a:a name="DESC" value="EN: Adds / removes the service Icu_GetInputState() from the code."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="763d88a7-a3fa-4163-9794-72d3a2173100"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="IcuGetTimeElapsedApi" type="BOOLEAN">
+                  <a:a name="DESC">
+                    <a:v>
+                      <![CDATA[EN:<html>
+                        EN: Adds / removes the service Icu_GetTimeElapsed() from the code.<br>
+                        Note : This feature is not supported currently!!!<br>
+                      </html>]]>
+                    </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="f49b97ea-4ee2-41b2-9022-7e057a807e58"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                  <a:a name="READONLY" value="true"/>
+                </v:var>
+                <v:var name="IcuSetModeApi" type="BOOLEAN">
+                  <a:a name="DESC" value="EN: Adds / removes the service Icu_SetMode() from the code."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="50541d82-78a8-4705-991b-1c2429eeae95"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="IcuEdgeCountApi" type="BOOLEAN">
+                  <a:a name="DESC">
+                    <a:v>
+                      <![CDATA[EN:<html>
+                        EN: Adds / removes all services related to the edge counting functionality as listed below, from the code.<br>
+                        such as : Icu_ResetEdgeCount(), Icu_EnableEdgeCount(), Icu_DisableEdgeCount(), Icu_GetEdgeNumbers().<br>
+                        Note : This feature is not supported currently!!!<br>
+                      </html>]]>
+                    </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="86bb23a7-f34f-48db-ba36-4a78475d2427"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                  <a:a name="READONLY" value="true"/>
+                </v:var>
+                <v:var name="IcuEdgeDetectApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Adds / removes the services related to the edge detection functionality from the code:"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="ddabbcf4-2131-4940-a643-47e524853cef"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="IcuWakeupFunctionalityApi" type="BOOLEAN">
+                  <a:a name="DESC">
+                    <a:v>
+                      <![CDATA[EN:<html>
+                        EN: Adds / removes the service related to the wakeup functionality from the code.<br>
+                        Note : This feature is not supported currently!!!<br>
+                      </html>]]>
+                    </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="3bbc046d-1f8b-4b36-acb7-1baa8fb58983"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                  <a:a name="READONLY" value="true"/>
+                </v:var>
+                <v:var name="IcuExternalIrqDetectApi" type="BOOLEAN">
+                  <a:a name="DESC" value="EN: Adds / removes the services related to the external irq edge detection functionality from the code."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="ddabbcf4-2131-4940-a643-47e524853cef"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                  <a:da name="INVALID" type="XPath">
+                    <a:tst expr="(node:value(.) = 'true' and ../IcuEdgeDetectApi != 'true')"
+                      true="IcuExternalIrqDetectApi error: Please enable IcuEdgeDetectApi at the same time."/>
+                  </a:da>
+                </v:var>
+                <v:var name="IcuEnableWakeupApi" type="BOOLEAN">
+                  <a:a name="DESC">
+                    <a:v>
+                      <![CDATA[EN:<html>
+                        EN: Adds / removes the service Icu_EnableWakeup() from the code.<br>
+                        Note : This feature is not supported currently!!!<br>
+                      </html>]]>
+                    </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="7ddb7c4c-2ed2-4684-aa94-f9a4bc17f913"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                  <a:a name="READONLY" value="true"/>
+                </v:var>
+                <v:var name="IcuTimestampApi" type="BOOLEAN">
+                  <a:a name="DESC" value="EN: Adds / removes all services related to the timestamping functionality as listed below from the code: Icu_StartTimestamp(), Icu_StopTimestamp(), Icu_GetTimestampIndex()."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="e19c2fba-345d-457a-8ef3-b14f8bd7f96b"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="IcuDisableWakeupApi" type="BOOLEAN">
+                  <a:a name="DESC">
+                    <a:v>
+                      <![CDATA[EN:<html>
+                        EN: Adds / removes the service Icu_DisableWakeup() from the code.<br>
+                        Note : This feature is not supported currently!!!<br>
+                      </html>]]>
+                    </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="df0ee61f-fad5-4a0e-be0c-40e45fda0e53"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                  <a:a name="READONLY" value="true"/>
+                </v:var>
+                <v:var name="IcuEcapMeasurementApi" type="BOOLEAN">
+                  <a:a name="DESC" value="EN: Adds / removes the services related to the Ecap measurement functionality from the code."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="9242d554-d5fd-4258-981d-2eee903ef338"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                  <a:da name="INVALID" type="XPath">
+                    <a:tst expr="(node:value(.) = 'true' and ../IcuTimestampApi != 'true')"
+                      true="IcuEcapMeasurementApi error: Please enable IcuTimestampApi at the same time."/>
+                  </a:da>
+                </v:var>
+              </v:ctr>
+              <v:ctr name="IcuPublishInfo" type="IDENTIFIABLE">
+                <a:a name="DESC" value="EN: This container contains version info of the ICU driver. User can't modify this!"/>
+                <a:a name="UUID" value="3f313ee6-c4ae-4dc1-895b-65813b68d3e1"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <!--a:a name="OPTIONAL" value="true"/-->
+                <v:var name="IcuSwMajorVersion" type="INTEGER">
+                  <a:a name="DESC" value="EN: Value of Macro ICU_SW_MAJOR_VERSION_CFG"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="a0cd7157-f345-492b-b7c3-7ca46988eaea"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="1"/>
+                </v:var>
+                <v:var name="IcuSwMinorVersion" type="INTEGER">
+                  <a:a name="DESC" value="EN: Value of Macro ICU_SW_MINOR_VERSION_CFG"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="a0cd7157-f345-492b-b7c3-7ca46988eaea"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="0"/>
+                </v:var>
+                <v:var name="IcuSwPatchVersion" type="INTEGER">
+                  <a:a name="DESC" value="EN: Value of Macro ICU_SW_PATCH_VERSION_CFG"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="a0cd7157-f345-492b-b7c3-7ca46988eaea"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="1"/>
+                </v:var>
+              </v:ctr>
+                        <!-- /** @implements CommonPublishedInformation_Object */ -->
+          <v:ctr name="CommonPublishedInformation" type="IDENTIFIABLE">
+              <a:a name="DESC">
+                  <a:v>
+                      <![CDATA[EN:<html>
+                          Common container, aggregated by all modules.
+                          It contains published information about vendor and versions.
+                          User can't modify.
+                      </html>]]>
+                  </a:v>
+              </a:a>
+              <a:a name="UUID" value="ECUC:7ce530a5-c167-4b47-bf15-e7c9ea78565b"/>
+
+              <!-- /** @implements ArReleaseMajorVersion_Object */ -->
+              <v:var name="ArReleaseMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Major Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c1f007ac-a12d-49fd-80c2-eb8328b59357"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ArReleaseMinorVersion_Object */ -->
+              <v:var name="ArReleaseMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Minor Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e698d771-96d1-41e8-ba9c-0f4341dd8f64"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+
+              <!-- /** @implements ArReleaseRevisionVersion_Object */ -->
+              <v:var name="ArReleaseRevisionVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Revision Version" />
+                  <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                              Revision version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:0892af18-ceff-45c9-a5fb-7999b22f52de"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ModuleId_Object */ -->
+              <v:var name="ModuleId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Module ID of this module from Module List.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:81cd2ad7-7c67-4262-be5f-517ce13c8516"/>
+                  <a:da name="DEFAULT" value="122"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=122"/>
+                      <a:tst expr="&lt;=122"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements VendorApiInfix_Object */ -->
+              <v:var name="VendorApiInfix" type="STRING_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                            In driver modules which can be instantiated several times on a single ECU, BSW00347 requires that the name of APIs is extended by the VendorId and a vendor specific name.
+                              This parameter is used to specify the vendor specific name. In total, the Implementation specific name is generated as follows:
+                              &lt;ModuleName&gt;_&gt;VendorId&gt;_&lt;VendorApiInfix&gt;&lt;Api name from SWS&gt;.
+                              E.g. assuming that the VendorId of the implementor is 123 and the implementer chose a VendorApiInfix of "v11r456" a api name
+                              Can_Write defined in the SWS will translate to Can_123_v11r456Write.
+                              This parameter is mandatory for all modules with upper multiplicity &gt;
+                              1. It shall not be used for modules with upper multiplicity =1.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:5ee47667-23be-4e7e-af43-68392fc22b7f"/>
+                  <a:da name="DEFAULT" value=""/>
+              </v:var>
+              <!-- /** @implements VendorId_Object */ -->
+              <v:var name="VendorId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Vendor ID of the dedicated implementation of this module according to the AUTOSAR vendor list.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:f83f88e6-bee6-4d6e-8589-6c3de27564de"/>
+                  <a:da name="DEFAULT" value="212"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=212"/>
+                      <a:tst expr="&lt;=212"/>
+                  </a:da>
+              </v:var>
+          </v:ctr>
+              <d:ref type="REFINED_MODULE_DEF" value="ASPath:/AUTOSAR/EcucDefs/Icu"/>
+            </v:ctr>
+          </d:chc>
+          <d:chc name="myEcuParameterDefinition" type="AR-ELEMENT" value="ECU_PARAMETER_DEFINITION">
+            <d:ctr type="AR-ELEMENT">
+              <a:a name="DEF" value="ASPath:/AR_PACKAGE_SCHEMA/ECU_PARAMETER_DEFINITION"/>
+              <d:lst name="MODULE_REF">
+                <d:ref type="MODULE_REF" value="ASPath:/EcucDefs/Icu"/>
+              </d:lst>
+            </d:ctr>
+          </d:chc>
+        </d:lst>
+      </d:ctr>
+    </d:lst>
+  </d:ctr>
+
+</datamodel>

@@ -1,0 +1,7 @@
+CDD_DRV_I2C_PATH	:= $(CUR_HOME_PATH)/mcal/mcal_drv/I2C
+
+CPPFLAGS += -I $(CDD_DRV_I2C_PATH)/inc
+
+OBJS += $(CDD_DRV_I2C_PATH)/src/I2C_DW.o
+OBJS += $(CDD_DRV_I2C_PATH)/src/I2C.o
+OBJS += $(MCAL_CONFIG_PATH)/src/I2C_PBcfg.o

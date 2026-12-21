@@ -1,0 +1,2073 @@
+<?xml version='1.0'?>
+<datamodel version="8.0"
+           xmlns="http://www.tresos.de/_projects/DataModel2/18/root.xsd"
+           xmlns:a="http://www.tresos.de/_projects/DataModel2/18/attribute.xsd"
+           xmlns:v="http://www.tresos.de/_projects/DataModel2/06/schema.xsd"
+           xmlns:d="http://www.tresos.de/_projects/DataModel2/06/data.xsd">
+
+  <d:ctr type="AUTOSAR" factory="autosar"
+         xmlns:ad="http://www.tresos.de/_projects/DataModel2/08/admindata.xsd"
+         xmlns:ce="http://www.tresos.de/_projects/DataModel2/18/childenable.xsd"
+         xmlns:cd="http://www.tresos.de/_projects/DataModel2/08/customdata.xsd"
+         xmlns:f="http://www.tresos.de/_projects/DataModel2/14/formulaexpr.xsd"
+         xmlns:icc="http://www.tresos.de/_projects/DataModel2/08/implconfigclass.xsd"
+         xmlns:mt="http://www.tresos.de/_projects/DataModel2/11/multitest.xsd"
+         xmlns:variant="http://www.tresos.de/_projects/DataModel2/11/variant.xsd">
+    <d:lst type="TOP-LEVEL-PACKAGES">
+      <d:ctr name="EcucDefs" type="AR-PACKAGE">
+        <d:lst type="ELEMENTS">
+          <d:chc name="Crypto" type="AR-ELEMENT" value="MODULE-DEF">
+            <v:ctr type="MODULE-DEF">
+              <a:a name="ADMIN-DATA" type="ADMIN-DATA">
+                <ad:ADMIN-DATA>
+                  <ad:DOC-REVISIONS>
+                    <ad:DOC-REVISION>
+                      <ad:REVISION-LABEL>4.4.0</ad:REVISION-LABEL>
+                      <ad:ISSUED-BY>AUTOSAR</ad:ISSUED-BY>
+                    </ad:DOC-REVISION>
+                  </ad:DOC-REVISIONS>
+                </ad:ADMIN-DATA>
+              </a:a>
+              <a:a name="DESC"
+                   value="EN: Configuration of the Crypto (CryptoDriver) module"/>
+              <a:a name="LOWER-MULTIPLICITY" value="0"/>
+              <a:a name="POSTBUILDVARIANTSUPPORT" value="false"/>
+              <a:a name="RELEASE" value="asc:4.4.0"/>
+              <a:a name="UPPER-MULTIPLICITY" value="*"/>
+              <a:a name="UUID" value="c511c346-07c0-4cbf-b124-5f37c5118021"/>
+              <v:var name="POST_BUILD_VARIANT_USED" type="BOOLEAN">
+                <a:a name="DESC"
+                     value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+                <a:a name="LABEL" value="Post Build Variant Used"/>
+                <a:a name="ORIGIN" value="EB"/>
+                <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                <a:a name="UUID" value="9ce2eb7b-417a-4ec5-879b-c1112f1e14d9"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="false"/>
+                <a:da name="READONLY" value="TRUE"/>
+                <a:da name="TOOLTIP"
+                      value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+              </v:var>
+              <v:var name="IMPLEMENTATION_CONFIG_VARIANT" type="ENUMERATION">
+                <a:a name="LABEL" value="Config Variant"/>
+                <a:a name="UUID" value="3f67e8af-623f-4405-8f01-427304f2c679"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="VariantPreCompile"/>
+                <a:da name="RANGE" value="VariantPreCompile"/>
+              </v:var>
+              <v:ctr name="CryptoDriverObjects" type="IDENTIFIABLE">
+                <a:a name="DESC" value="EN: Container for CRYPTO Objects"/>
+                <a:a name="UUID" value="bfc7c250-175f-47f8-8b0d-1173a3798e63"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:lst name="CryptoDriverObject" type="MAP">
+                <a:da name="MIN" value="1"/>
+                <a:da name="MAX" value="4294967295"/>
+                  <v:ctr name="CryptoDriverObject" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: Configuration of a CryptoDriverObject"/>
+                    <a:a name="UUID"
+                         value="e02cc284-7a04-4bec-b009-add81fc2580f"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:var name="CryptoDriverObjectId" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: Identifier of the Crypto Driver Object. The Crypto Driver Object offers different crypto primitives."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                      <a:a name="UUID"
+                           value="beb5d425-86f3-4c20-ad57-203db3d862b1"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="DEFAULT" type="XPath" expr="num:i(node:fallback(node:current()/../@index, num:i(1)) + 1)" />
+                      <a:da name="RANGE" type="XPath">
+                          <a:tst expr="text:uniq(../../*/CryptoDriverObjectId, .)"
+                             false="Duplicated value, CryptoDriverObjectId must be unique."/>
+                      </a:da>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=4294967295"/>
+                        <a:tst expr="&gt;=1"/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="CryptoQueueSize" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: Size of the queue in the Crypto Driver. Defines the maximum number of jobs in the Crypto Driver Object queue. If it is set to 0, queueing is disabled in the Crypto Driver Object."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="aa72258a-0c7e-4c5f-a0a6-00a579638879"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+		      <a:da name="DEFAULT" value="0"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=4294967295"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                    </v:var>
+                    <v:lst name="CryptoPrimitiveRef">
+                      <a:da name="MIN" value="1"/>
+                      <v:ref name="CryptoPrimitiveRef" type="REFERENCE">
+                        <a:a name="DESC"
+                             value="EN: Refers to primitive in the CRYPTO."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="UUID"
+                             value="11caf29e-574f-457a-9c69-31c42a2c7655"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="REF"
+                              value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitive"/>
+                        <a:da name="RANGE" type="XPath">
+                                <a:tst expr="node:paths(../../CryptoPrimitive/*)"/> <!-- Select for reference only the options available inside the CryptoPrimitives -->
+                        </a:da>
+                      </v:ref>
+                    </v:lst>
+                  </v:ctr>
+                </v:lst>
+              </v:ctr>
+              <v:ctr name="CryptoGeneral" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: Container for common configuration options"/>
+                <a:a name="UUID" value="7796b719-9578-42c2-853c-8e84ac4a4971"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:var name="CryptoDevErrorDetect" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Switches the development error detection and notification on or off."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="4c04eaa4-a11d-4ad9-933f-6f10f9905aca"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="CryptoInstanceId" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: Instance ID of the crypto driver. This ID is used to discern several crypto drivers in case more than one driver is used in the same ECU."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="f944b385-b50b-424a-b00e-ce2be382f18a"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+		  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=255"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+                  <v:var name="CryptoMainFunctionPeriod" type="FLOAT">
+                        <a:a name="OPTIONAL" value="true"/>
+                    <a:a name="DESC"
+                         value="EN: Specifies the period of main function Crypto_MainFunction in seconds."/>
+                    <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                         type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                      <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                    </a:a>
+                    <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                    <a:a name="SCOPE" value="LOCAL"/>
+                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                    <a:a name="UUID"
+                         value="ad9d1216-a508-4ee6-bbe1-6b63e3a17d28"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+		    <a:da name="DEFAULT" value="1000"/>
+                    <a:da name="INVALID" type="Range">
+                      <a:tst expr="&lt;Infinity"/>
+                      <a:tst expr="&gt;0.0"/>
+                    </a:da>
+                  </v:var>
+                <v:var name="CryptoVersionInfoApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Pre-processor switch to enable and disable availability of the API Crypto_GetVersionInfo()."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="3509d4f6-8988-4f15-9345-035230aed4e2"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="CryptoCddDrvFwSupport" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Pre-processor switch to enable or disable CDD firewall protection in Crypto HSM."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="ECUC:7c1dc134-f7fb-4f54-9d7b-c4f5f687cdd0"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="true"/>
+                </v:var>
+	        <a:da name="INVALID" type="XPath">
+                    <a:tst expr="(
+                                 ( node:exists(../CryptoKeyElements) and node:exists(../CryptoKeyTypes) and node:exists(../CryptoKeys) )
+                                 )
+                                 or
+                                 (
+                                 (not(node:exists(../CryptoKeyElements)) and not( node:exists(../CryptoKeyTypes) ) and not(node:exists(../CryptoKeys) ) )
+                                  )"
+                     false=" Containers CryptoKeyElements, CryptoKeys, CryptoKeyTypes must be simultaneously active or disabled."/>
+                </a:da>
+              </v:ctr>
+                <v:ctr name="CryptoKeyElements" type="IDENTIFIABLE">
+                  <a:a name="DESC" value="EN: Container for Crypto key elements"/>
+                  <a:a name="UUID" value="63e15b19-d59c-44da-b6b1-49a602b37a5f"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <v:lst name="CryptoKeyElement" type="MAP">
+                    <a:da name="MIN" value="1"/>
+                    <v:ctr name="CryptoKeyElement" type="IDENTIFIABLE">
+                      <a:a name="DESC"
+                           value="EN: Configuration of a CryptoKeyElement"/>
+                      <a:a name="UUID"
+                           value="c15a1d66-e5d5-4443-a09e-0b02609aa4c7"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+
+		      <v:var name="CryptoKeyElementUniqueIndex" type="INTEGER">
+                              <a:a name="DESC">
+                                  <a:v>
+                                      <![CDATA[EN:<html>
+                                          Vendor specific: Unique non-editable index.
+                                      </html>]]>
+                                  </a:v>
+                              </a:a>
+                              <a:a name="LABEL" value="CryptoKeyElementUniqueIndex"/>
+                              <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                                  <icc:v class="PreCompile">VariantPreCompile</icc:v>
+                              </a:a>
+                              <a:a name="__ORIGIN" value="Axera"/>
+                              <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                              <a:a name="UUID" value="ECUC:4e05c426-67f4-4e47-b644-194ce781234d"/>
+                              <a:da name="EDITABLE" value="true"/>
+                              <a:da name="DEFAULT" type="XPath" expr="node:fallback(node:current()/../@index, num:i(1))" />
+                              <a:da name="RANGE" type="XPath">
+                                            <a:tst expr="(node:fallback(.,1) &gt;= 0) and (node:fallback(.,1) &lt; num:i(count(node:fallback(node:current()/../../*, 1 ))))" false="Value out of range: must be in range 0 to N-1 (N is number of configured elements). Use the Calc button to calculate correct default value."/>
+                                            <a:tst expr="text:uniq(node:fallback(../../*/CryptoKeyElementUniqueIndex, text:split('1 2 3')), node:fallback(.,1) )" false="Duplicated value, must be unique. Use the Calc button to calculate correct default value."/>
+                                        </a:da>
+                              <a:da name="INVALID" type="Range">
+                                  <a:tst expr="&gt;=0"/>
+                                  <a:tst expr="&lt;=255"/>
+                              </a:da>
+                      </v:var>
+                      <v:var name="CryptoKeyElementAllowPartialAccess"
+                             type="BOOLEAN">
+                        <a:a name="DESC"
+                             value="EN: Enable or disable writing and reading the key element with data smaller than the size of the element."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="ca93c955-50c4-4909-a8c8-aef9742b7baa"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="DEFAULT" value="false"/>
+                      </v:var>
+
+		      <v:var name="CryptoKeyElementAllowDerive"
+                             type="BOOLEAN">
+                        <a:a name="DESC"
+                             value="EN: Enable or disable the key element derivation."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="ca93c955-50c4-4909-a8c8-aef9742b7baa"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="DEFAULT" value="false"/>
+                      </v:var>
+
+                      <v:var name="CryptoKeyElementFormat" type="ENUMERATION">
+                        <a:a name="DESC"
+                             value="EN: Defines the format for the key element. This is the format used to provide or extract the key data from the driver."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="4d2d8c06-3a1d-49fa-940e-4e1abf01d8b1"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="RANGE">
+                          <a:v>CRYPTO_KE_FORMAT_BIN_CERT_CVC</a:v>
+                          <a:v>CRYPTO_KE_FORMAT_BIN_CERT_X509_V3</a:v>
+                          <a:v>CRYPTO_KE_FORMAT_BIN_IDENT_PRIVATEKEY_PKCS8</a:v>
+                          <a:v>CRYPTO_KE_FORMAT_BIN_IDENT_PUBLICKEY</a:v>
+                          <a:v>CRYPTO_KE_FORMAT_BIN_OCTET</a:v>
+                          <a:v>CRYPTO_KE_FORMAT_BIN_RSA_PRIVATEKEY</a:v>
+                          <a:v>CRYPTO_KE_FORMAT_BIN_RSA_PUBLICKEY</a:v>
+                          <a:v>CRYPTO_KE_FORMAT_BIN_SHEKEYS</a:v>
+                        </a:da>
+			<a:da name="DEFAULT" value="CRYPTO_KE_FORMAT_BIN_OCTET"/>
+                      </v:var>
+                      <v:var name="CryptoKeyElementId" type="INTEGER">
+                        <a:a name="DESC"
+                             value="EN: Identifier of the CRYPTO key element"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                        <a:a name="UUID"
+                             value="468e9fb9-a296-4071-9fe3-2ccb3939cd8c"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+			<a:da name="DEFAULT" value="1"/>
+                        <a:da name="INVALID" type="Range">
+                          <a:tst expr="&lt;=4294967295"/>
+                          <a:tst expr="&gt;=1"/>
+                        </a:da>
+                      </v:var>
+                        <v:var name="CryptoKeyElementInitValue" type="STRING">
+                          <a:a name="DESC"
+                               value="EN: Value which will be used to fill the key element during startup"/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="55549712-5e0a-4d83-9dac-dd3ade8a0089"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+			  <a:da name="EDITABLE" type="XPath">
+                                <a:tst expr= "(../CryptoKeyElementAllowDerive = 'false')" />
+                          </a:da>
+                          <a:da name="DEFAULT" value=""/>
+			  <a:da name="INVALID" type="XPath">
+                                <a:tst expr="(
+                                       (text:match(normalize-space(.),'^[0-9a-fA-F]*$')) and
+                                       (num:i(string-length(node:current())) &lt; ((2 * num:i(node:value(../CryptoKeyElementSize)))) + 1) and
+                                       (num:i(string-length(node:current())) mod 2 = 0)
+                                      )"
+                                false="This node is an octet string. Please use 0-9 a-f A-F characters, without spaces. If this field is configured, it should have a number of bytes equal to CryptoKeyElementSize field."/>
+                                   <a:tst expr="(
+                                                 ( (node:value(../CryptoKeyElementId) = 1) and (num:i(string-length(.)) = 0) ) or
+                                                 (node:value(../CryptoKeyElementId) != 1)
+                                                 )
+                                               "
+
+                                false="Key material (key element ID 1) can only be initialized via Crypto_KeyElementSet function.."/>
+                          </a:da>
+                        </v:var>
+                      <v:var name="CryptoKeyElementPersist" type="BOOLEAN">
+                        <a:a name="DESC"
+                             value="EN: Enable or disable persisting of the key element in non-volatile storage."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="451df4f7-25dd-41fd-8960-f09c74b04cf2"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="DEFAULT" value="false"/>
+                      </v:var>
+                      <v:var name="CryptoKeyElementReadAccess"
+                             type="ENUMERATION">
+                        <a:a name="DESC"
+                             value="EN: Define the reading access rights of the key element."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="c4a34ce8-fb81-4f04-9541-6b4971072873"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+			<a:da name="DEFAULT" value="CRYPTO_RA_ALLOWED"/>
+                        <a:da name="RANGE">
+                          <a:v>CRYPTO_RA_ALLOWED</a:v>
+                          <a:v>CRYPTO_RA_DENIED</a:v>
+                          <a:v>CRYPTO_RA_ENCRYPTED</a:v>
+                          <a:v>CRYPTO_RA_INTERNAL_COPY</a:v>
+                        </a:da>
+                      </v:var>
+                      <v:var name="CryptoKeyElementSize" type="INTEGER">
+                        <a:a name="DESC"
+                             value="EN: Maximum Size size of a CRYPTO key element in bytes. If CryptoKeyElementAllowDerive enable, this configuration item has no effect on generating code"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="94080c38-053b-4f3b-ab5b-b55d5b11fda4"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+			<a:da name="EDITABLE" type="XPath">
+                                <a:tst expr= "(../CryptoKeyElementAllowDerive = 'false')" />
+                        </a:da>
+			<a:da name="DEFAULT" value="16"/>
+                        <a:da name="INVALID" type="Range">
+                          <a:tst expr="&lt;=4294967295"/>
+                          <a:tst expr="&gt;=1"/>
+                        </a:da>
+                      </v:var>
+                      <v:var name="CryptoKeyElementWriteAccess"
+                             type="ENUMERATION">
+                        <a:a name="DESC"
+                             value="EN: Define the writing access rights of the key element"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+			<a:da name="DEFAULT" value="CRYPTO_WA_ALLOWED"/>
+                        <a:a name="UUID"
+                             value="07cbc4b0-b148-49bd-9b03-a14cf6ca4718"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="RANGE">
+                          <a:v>CRYPTO_WA_ALLOWED</a:v>
+                          <a:v>CRYPTO_WA_DENIED</a:v>
+                          <a:v>CRYPTO_WA_ENCRYPTED</a:v>
+                          <a:v>CRYPTO_WA_INTERNAL_COPY</a:v>
+                        </a:da>
+                      </v:var>
+                        <v:ref name="CryptoKeyElementVirtualTargetRef"
+                               type="REFERENCE">
+			  <a:a name="OPTIONAL" value="true"/>
+			  <a:da name="EDITABLE" type="XPath">
+                                <a:tst expr= "(../CryptoKeyElementAllowDerive = 'false')" />
+                            </a:da>
+                          <a:a name="DESC"
+                               value="EN: Refers to a key element which will contain the actual data. If the Reference is configured, the key element will be a virtual key element. If CryptoKeyElementAllowDerive enable, this configuration item has no effect"/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="UUID"
+                               value="ee162891-e04f-4292-b782-bace8012a53b"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="REF"
+                                value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Crypto/CryptoKeyElements/CryptoKeyElement"/>
+                        </v:ref>
+                    </v:ctr>
+                  </v:lst>
+                </v:ctr>
+
+                <v:ctr name="CryptoKeyTypes" type="IDENTIFIABLE">
+                  <a:a name="DESC" value="EN: Container for CRYPTO key types"/>
+                      <a:a name="OPTIONAL" value="true"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="UUID" value="d002230a-de06-4bae-9bac-873fe1aa8008"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <v:lst name="CryptoKeyType" type="MAP">
+                    <a:da name="MIN" value="1"/>
+                    <v:ctr name="CryptoKeyType" type="IDENTIFIABLE">
+                      <a:a name="DESC"
+                           value="EN: Configuration of a CryptoKeyType"/>
+                      <a:a name="UUID"
+                           value="db9a57c2-46e4-49fb-8ebc-bf2f26d0db35"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <v:lst name="CryptoKeyElementRef">
+                        <a:da name="MIN" value="1"/>
+                        <v:ref name="CryptoKeyElementRef" type="REFERENCE">
+                          <a:a name="DESC"
+                               value="EN: Refers to a pointer in the CRYPTOCrypto Key Element, which holds the data of the crypto key element."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="UUID"
+                               value="aa67eb11-1bd5-46f7-9aec-dec1c8a34791"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="REF"
+                                value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Crypto/CryptoKeyElements/CryptoKeyElement"/>
+			  <a:da name="RANGE" type="XPath">
+                                <a:tst expr="node:paths(../../CryptoKeyElement/*)"/> <!-- Select for reference only the options available inside the CryptoKeyElement -->
+                              </a:da>
+                              <a:da name="INVALID" type="XPath">
+                                <a:tst expr="node:refvalid(.)"
+                                        false="The configured node does not exist or may not be referenced."/>
+                          </a:da>
+                        </v:ref>
+                      </v:lst>
+                    </v:ctr>
+                  </v:lst>
+                </v:ctr>
+                <v:ctr name="CryptoKeys" type="IDENTIFIABLE">
+                  <a:a name="DESC" value="EN: Container for CRYPTO keys"/>
+                  <a:a name="UUID" value="929cc9cb-5d02-4e07-bb0c-f9f4d4d082a7"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <v:lst name="CryptoKey" type="MAP">
+                    <a:da name="MIN" value="1"/>
+                    <v:ctr name="CryptoKey" type="IDENTIFIABLE">
+                      <a:a name="DESC" value="EN: Configuration of a CryptoKey"/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="UUID"
+                           value="1279bd29-157e-4d09-b50f-bacfc8bc49a0"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <v:var name="CryptoKeyId" type="INTEGER">
+                        <a:a name="DESC"
+                             value="EN: Identifier of the CRYPTO Key"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                        <a:a name="UUID"
+                             value="013858d8-325c-4adb-a3bd-2dda6ce5d882"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+			<a:da name="DEFAULT" type="XPath" expr="num:i(node:fallback(node:current()/../@index, num:i(1)) + 1)" />
+                        <a:da name="RANGE" type="XPath">
+                                <a:tst expr="text:uniq(../../*/CryptoKeyId, .)"
+                                false="Duplicated value, CryptoKeyId must be unique."/>
+                        </a:da>
+                        <a:da name="INVALID" type="Range">
+                          <a:tst expr="&lt;=4294967295"/>
+                          <a:tst expr="&gt;=1"/>
+                        </a:da>
+                      </v:var>
+                      <v:ref name="CryptoKeyTypeRef" type="REFERENCE">
+                        <a:a name="DESC"
+                             value="EN: Refers to a pointer in the CRYPTOto a CryptoKeyType. The CryptoKeyType provides the information which key elements are contained in a CryptoKey."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="UUID"
+                             value="646c4c4e-8892-4f91-ab45-c67ce93b55f9"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="REF"
+                              value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Crypto/CryptoKeyTypes/CryptoKeyType"/>
+			<a:da name="RANGE" type="XPath">
+                                <a:tst expr="node:paths(../CryptoKeyType/*)"/> <!-- Select for reference only the options available inside the CryptoKeyType -->
+                        </a:da>
+                        <a:da name="INVALID" type="XPath">
+                                <a:tst expr="node:refvalid(.)"
+                                        false="The configured node does not exist or may not be referenced."/>
+                          </a:da>
+                      </v:ref>
+                    </v:ctr>
+                  </v:lst>
+                </v:ctr>
+
+              <v:lst name="CryptoPrimitives" type="MAP">
+                <v:ctr name="CryptoPrimitives" type="IDENTIFIABLE">
+                  <a:a name="DESC" value="EN: Container for CRYPTO primitives"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="UUID" value="200d0303-6910-482d-a2fd-d40227d477e1"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <v:lst name="CryptoPrimitive" type="MAP">
+                    <v:ctr name="CryptoPrimitive" type="IDENTIFIABLE">
+                      <a:a name="DESC"
+                           value="EN: Configuration of a CryptoPrimitive"/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="UUID"
+                           value="02c82454-6738-41e5-a87b-03a69d30f600"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <v:var name="CryptoPrimitiveAlgorithmFamily"
+                             type="ENUMERATION">
+                        <a:a name="DESC"
+                             value="EN: Determines the algorithm family used for the crypto service"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="22fae581-3ed2-4bcc-8437-0ea59d5b5f87"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="RANGE">
+                          <a:v>CRYPTO_ALGOFAM_3DES</a:v>
+                          <a:v>CRYPTO_ALGOFAM_AES</a:v>
+			  <a:v>CRYPTO_ALGOFAM_CUSTOM</a:v>
+                          <a:v>CRYPTO_ALGOFAM_ECCNIST</a:v>
+			  <a:v>CRYPTO_ALGOFAM_NOT_SET</a:v>
+                          <a:v>CRYPTO_ALGOFAM_RSA</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA1</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_224</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_256</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_384</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_512</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_512_224</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_512_256</a:v>
+                          <a:v>CRYPTO_ALGOFAM_RNG</a:v>
+                        </a:da>
+			<a:da name="DEFAULT" value="CRYPTO_ALGOFAM_NOT_SET"/>
+                            <a:da name="INVALID" type="XPath">
+                              <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'AEAD_ENCRYPT') or
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'AEAD_DECRYPT')
+                                            )
+                                            and
+                                            (
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_3DES') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_AES') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CUSTOM')
+                                            )
+                                           )"
+                                  true="AEAD_ENCRYPT and AEAD_DECRYPT support: CRYPTO_ALGOFAM_3DES, CRYPTO_ALGOFAM_AES, CRYPTO_ALGOFAM_CUSTOM. "/>
+                              <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'SIGNATURE_GENERATE') or
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'SIGNATURE_VERIFY')
+                                            )
+                                            and
+                                            (
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BRAINPOOL') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_ECCNIST') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CUSTOM') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_ED25519') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_RSA')
+                                            )
+                                           )"
+                                  true="SIGNATURE_GENERATE and SIGNATURE_VERIFY support: CRYPTO_ALGOFAM_BRAINPOOL, CRYPTO_ALGOFAM_ECCNIST, CRYPTO_ALGOFAM_CUSTOM, CRYPTO_ALGOFAM_ED25519, CRYPTO_ALGOFAM_RSA. "/>
+                              <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'DECRYPT')
+                                            )
+                                            and
+                                            (
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_3DES') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_AES') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CUSTOM') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CHACHA') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_RSA') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_ECIES')
+                                            )
+                                           )"
+                                  true="ENCRYPT and DECRYPT support: CRYPTO_ALGOFAM_3DES, CRYPTO_ALGOFAM_AES, CRYPTO_ALGOFAM_CUSTOM, CRYPTO_ALGOFAM_CHACHA, CRYPTO_ALGOFAM_RSA, CRYPTO_ALGOFAM_ECIES. "/>
+                              <a:tst expr="(
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'HASH')
+                                            and
+                                            (
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_1_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_1_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_2s_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_2s_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CUSTOM') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_RIPEMD160') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA1') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_224') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_384') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_512_224') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_512_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_224') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_384') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHAKE128') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHAKE256')
+                                            )
+                                           )"
+                                  true="HASH supports: CRYPTO_ALGOFAM_BLAKE, CRYPTO_ALGOFAM_SHA, CRYPTO_ALGOFAM_CUSTOM, CRYPTO_ALGOFAM_SHAKE, CRYPTO_ALGOFAM_RIPEMD160"/>
+                              <a:tst expr="(
+                                            (
+                                              (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'MAC_GENERATE') or
+                                              (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'MAC_VERIFY')
+                                            )
+                                            and
+                                            (
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_3DES') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_AES') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_1_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_1_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_2s_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_2s_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_CHACHA') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CUSTOM') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_RIPEMD160') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_RNG') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA1') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_224') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_384') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_512_224') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_512_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_224') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_384') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_SHAKE128') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_SHAKE256')
+                                            )
+                                           )"
+                                  true="MAC_GENERATE, MAC_VERIFY support: CRYPTO_ALGOFAM_3DES, CRYPTO_ALGOFAM_AES, CRYPTO_ALGOFAM_BLAKE, CRYPTO_ALGOFAM_CUSTOM, CRYPTO_ALGOFAM_RIPEMD160, CRYPTO_ALGOFAM_RNG, CRYPTO_ALGOFAM_SHA."/>
+                            <a:tst expr="(
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'RANDOM')
+                                            and
+                                            (
+                                            (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_NOT_SET') and
+                                            (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_RNG') and
+                                            (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CUSTOM')
+                                            )
+                                           )"
+                                  true="For RANDOM please choose CRYPTO_ALGOFAM_NOT_SET, CRYPTO_ALGOMODE_NOT_SET"/>
+
+                          </a:da>
+                      </v:var>
+                      <v:var name="CryptoPrimitiveAlgorithmMode"
+                             type="ENUMERATION">
+                        <a:a name="DESC"
+                             value="EN: Determines the algorithm mode used for the crypto service"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="fc62a083-e05c-45bb-87e8-e5f4c17c4c90"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="RANGE">
+                          <a:v>CRYPTO_ALGOMODE_CBC</a:v>
+                          <a:v>CRYPTO_ALGOMODE_CMAC</a:v>
+                          <a:v>CRYPTO_ALGOMODE_CTR</a:v>
+                          <a:v>CRYPTO_ALGOMODE_CUSTOM</a:v>
+                          <a:v>CRYPTO_ALGOMODE_ECB</a:v>
+                          <a:v>CRYPTO_ALGOMODE_GCM</a:v>
+			  <a:v>CRYPTO_ALGOMODE_CCM</a:v>
+			  <a:v>CRYPTO_ALGOMODE_GMAC</a:v>
+                          <a:v>CRYPTO_ALGOMODE_HMAC</a:v>
+                          <a:v>CRYPTO_ALGOMODE_NOT_SET</a:v>
+			  <a:v>CRYPTO_ALGOMODE_RSAES_OAEP</a:v>
+                          <a:v>CRYPTO_ALGOMODE_RSAES_PKCS1_v1_5</a:v>
+                          <a:v>CRYPTO_ALGOMODE_RSASSA_PKCS1_v1_5</a:v>
+                          <a:v>CRYPTO_ALGOMODE_RSASSA_PSS</a:v>
+                          <a:v>CRYPTO_ALGOMODE_XTS</a:v>
+                        </a:da>
+			<a:da name="DEFAULT" value="CRYPTO_ALGOMODE_NOT_SET"/>
+                            <a:da name="INVALID" type="XPath">
+                            <a:tst expr="(
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'RANDOM')
+                                            and
+                                            (
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_NOT_SET') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CUSTOM')
+                                            )
+                                           )"
+                                  true="For RANDOM please choose CRYPTO_ALGOFAM_NOT_SET, CRYPTO_ALGOMODE_NOT_SET"/>
+                            <a:tst expr="(
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'HASH')
+                                            and
+                                            (
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_NOT_SET') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CUSTOM')
+                                            )
+                                           )"
+                                  true="For HASH please choose CRYPTO_ALGOMODE_NOT_SET, CRYPTO_ALGOMODE_CUSTOM."/>
+                            <a:tst expr="(
+                                          (
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'AEAD_DECRYPT') or
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'AEAD_ENCRYPT')
+                                           )
+                                            and
+                                            (
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_GCM') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CCM') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CUSTOM')
+                                            )
+                                           )"
+                                  true="For AEAD_ENCRYPT, AEAD_DECRYPT services please select GCM, CCM or CUSTOM mode."/>
+                            <a:tst expr="(
+                                          (
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'SIGNATURE_GENERATE') or
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'SIGNATURE_VERIFY')
+                                           )
+                                            and
+                                          (
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CUSTOM') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_NOT_SET') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_RSASSA_PKCS1_v1_5') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_RSASSA_PSS')
+                                           )
+                                           )"
+                                  true="For SIGNATURE_GENERATE, SIGNATURE_VERIFY please select CRYPTO_ALGOMODE_CUSTOM, CRYPTO_ALGOMODE_NOT_SET, CRYPTO_ALGOMODE_RSASSA_PKCS1_v1_5, CRYPTO_ALGOMODE_RSASSA_PSS."/>
+                            <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoPrimitiveService, 'DECRYPT') = 'DECRYPT')
+                                            )
+                                            and
+                                            (node:fallback(../CryptoPrimitiveAlgorithmFamily, 'CRYPTO_ALGOFAM_AES') = 'CRYPTO_ALGOFAM_AES')
+                                            and
+                                            (
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CBC') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_ECB') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CTR') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CFB') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_OFB') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_XTS')
+                                            )
+                                           )"
+                                  true="For ENCRYPT/DECRYPT AES mode please select ECB, CBC, CTR, CFB, OFB or XTS."/>
+                            <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoPrimitiveService, 'DECRYPT') = 'DECRYPT')
+                                            )
+                                            and
+                                            (node:fallback(../CryptoPrimitiveAlgorithmFamily, 'CRYPTO_ALGOFAM_3DES') = 'CRYPTO_ALGOFAM_3DES')
+                                            and
+                                            (
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CBC') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_ECB') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CTR') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CFB') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_OFB')
+                                            )
+                                           )"
+                                  true="For ENCRYPT/DECRYPT 3DES mode please select ECB, CBC, CTR, CFB or OFB."/>
+                            <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'MAC_GENERATE') or
+                                            (node:fallback(../CryptoPrimitiveService, 'DECRYPT') = 'MAC_VERIFY')
+                                            )
+                                            and
+                                            (
+                                            (node:fallback(../CryptoPrimitiveAlgorithmFamily, 'CRYPTO_ALGOFAM_3DES') = 'CRYPTO_ALGOFAM_AES') or
+                                            (node:fallback(../CryptoPrimitiveAlgorithmFamily, 'CRYPTO_ALGOFAM_3DES') = 'CRYPTO_ALGOFAM_3DES')
+                                            )
+                                            and
+                                            (
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_HMAC') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CMAC') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_GMAC') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CUSTOM') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_NOT_SET')
+                                            )
+                                           )"
+                                  true="For MAC_GENERATE or MAC_VERIFY, AES and 3DES modes, please select: HMAC, CMAC, GMAC, CUSTOM, NOT_SET as CryptoPrimitiveAlgorithmMode."/>
+                            <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoPrimitiveService, 'DECRYPT') = 'DECRYPT')
+                                            )
+                                            and
+                                            (node:fallback(../CryptoPrimitiveAlgorithmFamily, 'CRYPTO_ALGOFAM_RSA') = 'CRYPTO_ALGOFAM_RSA')
+                                            and
+                                            (
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_RSAES_PKCS1_v1_5') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_RSAES_OAEP')
+                                            )
+                                           )"
+                                  true="For ENCRYPT/DECRYPT RSA mode please select RSAES_OAEP or RSAES_PKCS1_v1_5."/>
+                            <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoPrimitiveService, 'DECRYPT') = 'DECRYPT')
+                                            )
+                                            and
+                                            (node:fallback(../CryptoPrimitiveAlgorithmFamily, 'CRYPTO_ALGOFAM_CHACHA') = 'CRYPTO_ALGOFAM_CHACHA')
+                                            and
+                                            (
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_12ROUNDS') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_20ROUNDS') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_8ROUNDS')
+                                            )
+                                           )"
+                                  true="For ENCRYPT/DECRYPT CHACHA mode please select 12ROUNDS, 20ROUNDS or 8ROUNDS."/>
+
+                        </a:da>
+                      </v:var>
+                      <v:var name="CryptoPrimitiveAlgorithmSecondaryFamily"
+                             type="ENUMERATION">
+                        <a:a name="DESC"
+                             value="EN: Determines the algorithm secondary family used for the crypto service"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="1ccaa357-e775-4d8a-abcf-136e96df8b7a"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="RANGE">
+                          <a:v>CRYPTO_ALGOFAM_3DES</a:v>
+                          <a:v>CRYPTO_ALGOFAM_AES</a:v>
+                          <a:v>CRYPTO_ALGOFAM_CUSTOM</a:v>
+
+                          <a:v>CRYPTO_ALGOFAM_ECCNIST</a:v>
+                          <a:v>CRYPTO_ALGOFAM_NOT_SET</a:v>
+                          <a:v>CRYPTO_ALGOFAM_RSA</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA1</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_224</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_256</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_384</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_512</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_512_224</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_512_256</a:v>
+                        </a:da>
+			<a:da name="DEFAULT" value="CRYPTO_ALGOFAM_NOT_SET"/>
+                          <a:da name="INVALID" type="XPath">
+                            <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'HASH') or
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'RANDOM') or
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'DECRYPT') or
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'MAC_GENERATE') or
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'MAC_VERIFY') or
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'AEAD_DECRYPT') or
+                                            (node:fallback(../CryptoPrimitiveService, 'ENCRYPT') = 'AEAD_ENCRYPT')
+                                            )
+                                            and
+                                            (
+                                            (node:fallback(., 'CRYPTO_ALGOFAM_NOT_SET') != 'CRYPTO_ALGOFAM_NOT_SET') and
+                                            (node:fallback(., 'CRYPTO_ALGOFAM_NOT_SET') != 'CRYPTO_ALGOFAM_CUSTOM')
+                                            )
+                                           )"
+                                  true="For HASH, RANDOM, ENCRYPT, DECRYPT, MAC_GENERATE, MAC_VERIFY, AEAD_DECRYPT, AEAD_ENCRYPT please choose CRYPTO_ALGOFAM_NOT_SET, CRYPTO_ALGOFAM_CUSTOM for CryptoPrimitiveAlgorithmSecondaryFamily."/>
+                        </a:da>
+                      </v:var>
+                      <v:var name="CryptoPrimitiveService" type="ENUMERATION">
+                        <a:a name="DESC"
+                             value="EN: Determines the crypto service used for defining the capabilities"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="634ac851-2141-47bf-9b4f-6e440866f5e7"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+			<a:da name="DEFAULT" value="RANDOM"/>
+                        <a:da name="RANGE">
+                          <a:v>AEAD_DECRYPT</a:v>
+                          <a:v>AEAD_ENCRYPT</a:v>
+                          <a:v>DECRYPT</a:v>
+                          <a:v>ENCRYPT</a:v>
+                          <a:v>HASH</a:v>
+                          <a:v>MAC_GENERATE</a:v>
+                          <a:v>MAC_VERIFY</a:v>
+                          <a:v>RANDOM</a:v>
+                          <a:v>SIGNATURE_GENERATE</a:v>
+                          <a:v>SIGNATURE_VERIFY</a:v>
+                        </a:da>
+                      </v:var>
+                    </v:ctr>
+                  </v:lst>
+                </v:ctr>
+              </v:lst>
+	      <v:ctr name="CryptoKeyGenerates" type="IDENTIFIABLE">
+                      <a:a name="DESC"
+                           value="EN: Container for Crypto key generate"/>
+                      <a:a name="OPTIONAL" value="true"/>
+                      <a:a name="UUID"
+                           value="ECUC:5155f21f-b22d-4d0b-9f0e-f4fa3d30890d"/>
+                       <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v class="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                    <v:lst name="CryptoKeyGenerate" type="MAP">
+                        <a:da name="MIN" value="1"/>
+                        <a:a name="COLUMNS">
+                         <a:v>CryptoKeyGenerate</a:v>
+                         <a:v>CryptoDestKeyId</a:v>
+                         <a:v>CryptoKeySize</a:v>
+                         <a:v>CryptoKeyRef</a:v>
+                       </a:a>
+
+                        <!--CryptoKeyGenerate_Object -->
+                        <v:ctr name="CryptoKeyGenerate" type="IDENTIFIABLE">
+                          <a:a name="DESC"
+                               value="EN: Configuration of a CryptoKeyGenerate"/>
+                          <a:a name="UUID"
+                               value="ECUC:ac421805-1267-448b-bfa6-22a8837d940e"/>
+                           <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                 type="IMPLEMENTATIONCONFIGCLASS">
+                              <icc:v class="PreCompile">VariantPreCompile</icc:v>
+                            </a:a>
+
+                          <!--CryptoKeySize_Object -->
+                          <v:var name="CryptoKeySize" type="INTEGER">
+                            <a:a name="DESC"
+                                 value="EN: Size of a CRYPTO key value in bytes"/>
+                            <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                 type="IMPLEMENTATIONCONFIGCLASS">
+                              <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                            </a:a>
+                            <a:a name="__ORIGIN" value="Axera"/>
+                            <a:a name="SCOPE" value="LOCAL"/>
+                            <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                            <a:a name="UUID"
+                                 value="ECUC:bc5ef14a-bc9b-4a17-b045-1567e9ba30c4"/>
+                            <a:da name="DEFAULT" value="16"/>
+                            <a:da name="INVALID" type="Range">
+                              <a:tst expr="&lt;=4294967295"/>
+                              <a:tst expr="&gt;=1"/>
+                            </a:da>
+                          </v:var>
+
+                          <!--CryptoKeyRef_Object -->
+                          <v:ref name="CryptoKeyRef" type="REFERENCE">
+                            <a:a name="DESC"
+                                 value="EN: Refers to a pointer in the CRYPTOto a CryptoKey. The CryptoKey provides the information which key elements are contained in a CryptoKeyId."/>
+                            <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                 type="IMPLEMENTATIONCONFIGCLASS">
+                              <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                            </a:a>
+                            <a:a name="__ORIGIN" value="Axera"/>
+                            <a:a name="SCOPE" value="LOCAL"/>
+                            <a:a name="UUID"
+                                 value="ECUC:3e09bbfd-822c-44ff-9cf1-ba296e55b277"/>
+                            <a:da name="REF"
+                                  value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Crypto/CryptoKeys/CryptoKey"/>
+                          <a:da name="RANGE" type="XPath">
+                                <a:tst expr="node:paths(../CryptoKey/*)"/> <!-- Select for reference only the options available inside the CryptoKey -->
+                          </a:da>
+                          <a:da name="INVALID" type="XPath">
+                                <a:tst expr="node:refvalid(.)"
+                                        false="The configured node does not exist or may not be referenced."/>
+                                <a:tst expr="text:uniq(../../*/CryptoKeyRef, .)"
+                                false="Duplicated value, CryptoKeyRef must be unique."/>
+                          </a:da>
+                          </v:ref>
+
+                        </v:ctr>
+                    </v:lst>
+                </v:ctr>
+
+                <v:ctr name="CryptoKeyDerives" type="IDENTIFIABLE">
+                      <a:a name="DESC"
+                           value="EN: Container for Crypto Key Derive"/>
+                      <a:a name="OPTIONAL" value="true"/>
+                      <a:a name="UUID"
+                           value="ECUC:cc0cd96c-9452-4253-a64a-197f711665ae"/>
+                       <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v class="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                    <v:lst name="CryptoKeyDerive" type="MAP">
+                        <a:da name="MIN" value="1"/>
+
+                        <!--CryptoKeyDerive_Object -->
+                        <v:ctr name="CryptoKeyDerive" type="IDENTIFIABLE">
+                          <a:a name="DESC"
+                               value="EN: Configuration of a CryptoKeyDerive"/>
+                          <a:a name="UUID"
+                               value="ECUC:785d5b09-06a6-4221-bd91-0976a571b9f7"/>
+                           <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                 type="IMPLEMENTATIONCONFIGCLASS">
+                              <icc:v class="PreCompile">VariantPreCompile</icc:v>
+                            </a:a>
+
+                          <v:var name="CryptoKeyDeriveAlgorithmFamily"
+                             type="ENUMERATION">
+                        <a:a name="DESC"
+                             value="EN: Determines the algorithm family used for the crypto key derive"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="22fae581-3ed2-4bcc-8437-0ea59d5b5f87"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="RANGE">
+                          <a:v>CRYPTO_ALGOFAM_3DES</a:v>
+                          <a:v>CRYPTO_ALGOFAM_AES</a:v>
+			  <a:v>CRYPTO_ALGOFAM_CUSTOM</a:v>
+                          <a:v>CRYPTO_ALGOFAM_ECCNIST</a:v>
+			  <a:v>CRYPTO_ALGOFAM_NOT_SET</a:v>
+                          <a:v>CRYPTO_ALGOFAM_RSA</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA1</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_224</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_256</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_384</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_512</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_512_224</a:v>
+                          <a:v>CRYPTO_ALGOFAM_SHA2_512_256</a:v>
+                        </a:da>
+			<a:da name="DEFAULT" value="CRYPTO_ALGOFAM_NOT_SET"/>
+                            <a:da name="INVALID" type="XPath">
+                              <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'AEAD_ENCRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'AEAD_DECRYPT') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'AEAD_ENCRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'AEAD_DECRYPT')
+                                            )
+                                            and
+                                            (
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_3DES') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_AES') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CUSTOM')
+                                            )
+                                           )"
+                                  true="AEAD_ENCRYPT and AEAD_DECRYPT support: CRYPTO_ALGOFAM_3DES, CRYPTO_ALGOFAM_AES, CRYPTO_ALGOFAM_CUSTOM. "/>
+                              <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'SIGNATURE_GENERATE') or
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'SIGNATURE_VERIFY') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'SIGNATURE_GENERATE') or
+                                            (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'SIGNATURE_VERIFY')
+                                            )
+                                            and
+                                            (
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BRAINPOOL') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_ECCNIST') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CUSTOM') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_ED25519') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_RSA')
+                                            )
+                                           )"
+                                  true="SIGNATURE_GENERATE and SIGNATURE_VERIFY support: CRYPTO_ALGOFAM_BRAINPOOL, CRYPTO_ALGOFAM_ECCNIST, CRYPTO_ALGOFAM_CUSTOM, CRYPTO_ALGOFAM_ED25519, CRYPTO_ALGOFAM_RSA. "/>
+                              <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'DECRYPT') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'DECRYPT')
+                                            )
+                                            and
+                                            (
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_3DES') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_AES') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CUSTOM') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CHACHA') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_RSA') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_ECIES')
+                                            )
+                                           )"
+                                  true="ENCRYPT and DECRYPT support: CRYPTO_ALGOFAM_3DES, CRYPTO_ALGOFAM_AES, CRYPTO_ALGOFAM_CUSTOM, CRYPTO_ALGOFAM_CHACHA, CRYPTO_ALGOFAM_RSA, CRYPTO_ALGOFAM_ECIES. "/>
+                              <a:tst expr="(
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'HASH') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'HASH')
+                                            and
+                                            (
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_1_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_1_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_2s_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_2s_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CUSTOM') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_RIPEMD160') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA1') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_224') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_384') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_512_224') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_512_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_224') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_384') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHAKE128') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHAKE256')
+                                            )
+                                           )"
+                                  true="HASH supports: CRYPTO_ALGOFAM_BLAKE, CRYPTO_ALGOFAM_SHA, CRYPTO_ALGOFAM_CUSTOM, CRYPTO_ALGOFAM_SHAKE, CRYPTO_ALGOFAM_RIPEMD160"/>
+                              <a:tst expr="(
+                                            (
+                                              (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'MAC_GENERATE') or
+                                              (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'MAC_VERIFY') or
+					      (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'MAC_GENERATE') or
+                                              (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'MAC_VERIFY')
+                                            )
+                                            and
+                                            (
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_3DES') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_AES') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_1_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_1_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_2s_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_2s_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_BLAKE_CHACHA') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CUSTOM') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_RIPEMD160') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_RNG') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA1') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_224') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_384') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_512_224') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA2_512_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_224') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_256') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_384') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_512') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_SHAKE128') and
+                                              (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_SHA3_SHAKE256')
+                                            )
+                                           )"
+                                  true="MAC_GENERATE, MAC_VERIFY support: CRYPTO_ALGOFAM_3DES, CRYPTO_ALGOFAM_AES, CRYPTO_ALGOFAM_BLAKE, CRYPTO_ALGOFAM_CUSTOM, CRYPTO_ALGOFAM_RIPEMD160, CRYPTO_ALGOFAM_RNG, CRYPTO_ALGOFAM_SHA."/>
+                            <a:tst expr="(
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'RANDOM') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'RANDOM')
+                                            and
+                                            (
+                                            (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_NOT_SET') and
+                                            (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_RNG') and
+                                            (node:fallback(., 'CRYPTO_ALGOFAM_AES') != 'CRYPTO_ALGOFAM_CUSTOM')
+                                            )
+                                           )"
+                                  true="For RANDOM please choose CRYPTO_ALGOFAM_NOT_SET, CRYPTO_ALGOMODE_NOT_SET"/>
+
+                          </a:da>
+                      </v:var>
+                      <v:var name="CryptoKeyDeriveAlgorithmMode"
+                             type="ENUMERATION">
+                        <a:a name="DESC"
+                             value="EN: Determines the algorithm mode used for the crypto key derive"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="fc62a083-e05c-45bb-87e8-e5f4c17c4c90"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="RANGE">
+                          <a:v>CRYPTO_ALGOMODE_CBC</a:v>
+                          <a:v>CRYPTO_ALGOMODE_CMAC</a:v>
+                          <a:v>CRYPTO_ALGOMODE_CTR</a:v>
+                          <a:v>CRYPTO_ALGOMODE_CUSTOM</a:v>
+                          <a:v>CRYPTO_ALGOMODE_ECB</a:v>
+                          <a:v>CRYPTO_ALGOMODE_GCM</a:v>
+			  <a:v>CRYPTO_ALGOMODE_CCM</a:v>
+			  <a:v>CRYPTO_ALGOMODE_GMAC</a:v>
+                          <a:v>CRYPTO_ALGOMODE_HMAC</a:v>
+                          <a:v>CRYPTO_ALGOMODE_NOT_SET</a:v>
+			  <a:v>CRYPTO_ALGOMODE_RSAES_OAEP</a:v>
+                          <a:v>CRYPTO_ALGOMODE_RSAES_PKCS1_v1_5</a:v>
+                          <a:v>CRYPTO_ALGOMODE_RSASSA_PKCS1_v1_5</a:v>
+                          <a:v>CRYPTO_ALGOMODE_RSASSA_PSS</a:v>
+                          <a:v>CRYPTO_ALGOMODE_XTS</a:v>
+                        </a:da>
+			<a:da name="DEFAULT" value="CRYPTO_ALGOMODE_NOT_SET"/>
+                            <a:da name="INVALID" type="XPath">
+                            <a:tst expr="(
+			                   (
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'RANDOM') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'RANDOM')
+					   )
+                                            and
+                                            (
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_NOT_SET') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CUSTOM')
+                                            )
+                                           )"
+                                  true="For RANDOM please choose CRYPTO_ALGOFAM_NOT_SET, CRYPTO_ALGOMODE_NOT_SET"/>
+                            <a:tst expr="(
+			                   (
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'HASH') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'HASH')
+					   )
+                                            and
+                                            (
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_NOT_SET') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CUSTOM')
+                                            )
+                                           )"
+                                  true="For HASH please choose CRYPTO_ALGOMODE_NOT_SET, CRYPTO_ALGOMODE_CUSTOM."/>
+                            <a:tst expr="(
+                                          (
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'AEAD_DECRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'AEAD_ENCRYPT') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'AEAD_DECRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'AEAD_ENCRYPT')
+                                           )
+                                            and
+                                            (
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_GCM') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CCM') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CUSTOM')
+                                            )
+                                           )"
+                                  true="For AEAD_ENCRYPT, AEAD_DECRYPT services please select GCM, CCM or CUSTOM mode."/>
+                            <a:tst expr="(
+                                          (
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'SIGNATURE_GENERATE') or
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'SIGNATURE_VERIFY') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'SIGNATURE_GENERATE') or
+                                            (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'SIGNATURE_VERIFY')
+                                           )
+                                            and
+                                          (
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CUSTOM') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_NOT_SET') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_RSASSA_PKCS1_v1_5') and
+                                            (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_RSASSA_PSS')
+                                           )
+                                           )"
+                                  true="For SIGNATURE_GENERATE, SIGNATURE_VERIFY please select CRYPTO_ALGOMODE_CUSTOM, CRYPTO_ALGOMODE_NOT_SET, CRYPTO_ALGOMODE_RSASSA_PKCS1_v1_5, CRYPTO_ALGOMODE_RSASSA_PSS."/>
+                            <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveService, 'DECRYPT') = 'DECRYPT') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveSecondaryService, 'DECRYPT') = 'DECRYPT')
+                                            )
+                                            and
+                                            (node:fallback(../CryptoKeyDeriveAlgorithmFamily, 'CRYPTO_ALGOFAM_AES') = 'CRYPTO_ALGOFAM_AES')
+                                            and
+                                            (
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CBC') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_ECB') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CTR') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CFB') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_OFB') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_XTS')
+                                            )
+                                           )"
+                                  true="For ENCRYPT/DECRYPT AES mode please select ECB, CBC, CTR, CFB, OFB or XTS."/>
+                            <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveService, 'DECRYPT') = 'DECRYPT') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveSecondaryService, 'DECRYPT') = 'DECRYPT')
+                                            )
+                                            and
+                                            (node:fallback(../CryptoKeyDeriveAlgorithmFamily, 'CRYPTO_ALGOFAM_3DES') = 'CRYPTO_ALGOFAM_3DES')
+                                            and
+                                            (
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CBC') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_ECB') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CTR') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CFB') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_OFB')
+                                            )
+                                           )"
+                                  true="For ENCRYPT/DECRYPT 3DES mode please select ECB, CBC, CTR, CFB or OFB."/>
+                            <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'MAC_GENERATE') or
+                                            (node:fallback(../CryptoKeyDeriveService, 'DECRYPT') = 'MAC_VERIFY') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'MAC_GENERATE') or
+                                            (node:fallback(../CryptoKeyDeriveSecondaryService, 'DECRYPT') = 'MAC_VERIFY')
+                                            )
+                                            and
+                                            (
+                                            (node:fallback(../CryptoKeyDeriveAlgorithmFamily, 'CRYPTO_ALGOFAM_3DES') = 'CRYPTO_ALGOFAM_AES') or
+                                            (node:fallback(../CryptoKeyDeriveAlgorithmFamily, 'CRYPTO_ALGOFAM_3DES') = 'CRYPTO_ALGOFAM_3DES')
+                                            )
+                                            and
+                                            (
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_HMAC') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CMAC') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_GMAC') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_CUSTOM') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_NOT_SET')
+                                            )
+                                           )"
+                                  true="For MAC_GENERATE or MAC_VERIFY, AES and 3DES modes, please select: HMAC, CMAC, GMAC, CUSTOM, NOT_SET as CryptoPrimitiveAlgorithmMode."/>
+                            <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveService, 'DECRYPT') = 'DECRYPT') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveSecondaryService, 'DECRYPT') = 'DECRYPT')
+                                            )
+                                            and
+                                            (node:fallback(../CryptoKeyDeriveAlgorithmFamily, 'CRYPTO_ALGOFAM_RSA') = 'CRYPTO_ALGOFAM_RSA')
+                                            and
+                                            (
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_RSAES_PKCS1_v1_5') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_RSAES_OAEP')
+                                            )
+                                           )"
+                                  true="For ENCRYPT/DECRYPT RSA mode please select RSAES_OAEP or RSAES_PKCS1_v1_5."/>
+                            <a:tst expr="(
+                                           (
+                                            (node:fallback(../CryptoKeyDeriveService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveService, 'DECRYPT') = 'DECRYPT') or
+					    (node:fallback(../CryptoKeyDeriveSecondaryService, 'ENCRYPT') = 'ENCRYPT') or
+                                            (node:fallback(../CryptoKeyDeriveSecondaryService, 'DECRYPT') = 'DECRYPT')
+                                            )
+                                            and
+                                            (node:fallback(../CryptoKeyDeriveAlgorithmFamily, 'CRYPTO_ALGOFAM_CHACHA') = 'CRYPTO_ALGOFAM_CHACHA')
+                                            and
+                                            (
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_12ROUNDS') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_20ROUNDS') and
+                                                (node:fallback(., 'CRYPTO_ALGOMODE_NOT_SET') != 'CRYPTO_ALGOMODE_8ROUNDS')
+                                            )
+                                           )"
+                                  true="For ENCRYPT/DECRYPT CHACHA mode please select 12ROUNDS, 20ROUNDS or 8ROUNDS."/>
+
+                        </a:da>
+                      </v:var>
+
+                          <v:var name="CryptoKeyDeriveService" type="ENUMERATION">
+                            <a:a name="DESC"
+                                 value="EN: Determines the service used for the key devive service"/>
+                            <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                 type="IMPLEMENTATIONCONFIGCLASS">
+                              <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                            </a:a>
+                            <a:a name="__ORIGIN" value="Axera"/>
+                            <a:a name="SCOPE" value="LOCAL"/>
+                            <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                            <a:a name="UUID"
+                                 value="ECUC:b5939e04-3952-4cd9-a4f8-ae38573b01ed"/>
+                            <a:da name="DEFAULT" value="DECRYPT"/>
+                            <a:da name="RANGE">
+                              <a:v>AEAD_DECRYPT</a:v>
+                              <a:v>AEAD_ENCRYPT</a:v>
+                              <a:v>DECRYPT</a:v>
+                              <a:v>ENCRYPT</a:v>
+                              <a:v>MAC_GENERATE</a:v>
+                              <a:v>MAC_VERIFY</a:v>
+                            </a:da>
+                          </v:var>
+
+			  <v:var name="CryptoKeyDeriveSecondaryService" type="ENUMERATION">
+                            <a:a name="DESC"
+                                 value="EN: Determines the secondary service used for the key devive service"/>
+                            <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                 type="IMPLEMENTATIONCONFIGCLASS">
+                              <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                            </a:a>
+                            <a:a name="__ORIGIN" value="Axera"/>
+                            <a:a name="SCOPE" value="LOCAL"/>
+                            <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                            <a:a name="UUID"
+                                 value="ECUC:b5939e04-3952-4cd9-a4f8-ae38573b01ed"/>
+                            <a:da name="DEFAULT" value="ENCRYPT"/>
+                            <a:da name="RANGE">
+                              <a:v>AEAD_DECRYPT</a:v>
+                              <a:v>AEAD_ENCRYPT</a:v>
+                              <a:v>DECRYPT</a:v>
+                              <a:v>ENCRYPT</a:v>
+                              <a:v>MAC_GENERATE</a:v>
+                              <a:v>MAC_VERIFY</a:v>
+                            </a:da>
+                          </v:var>
+			  <v:var name="CryptoKeyDeriveSize" type="INTEGER">
+                            <a:a name="DESC"
+                                 value="EN: Size of a CRYPTO key derive value in bytes"/>
+                            <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                 type="IMPLEMENTATIONCONFIGCLASS">
+                              <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                            </a:a>
+                            <a:a name="__ORIGIN" value="Axera"/>
+                            <a:a name="SCOPE" value="LOCAL"/>
+                            <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                            <a:a name="UUID"
+                                 value="ECUC:bc5ef14a-bc9b-4a17-b045-1567e9ba30c4"/>
+                            <a:da name="DEFAULT" value="16"/>
+                            <a:da name="INVALID" type="Range">
+                              <a:tst expr="&lt;=4294967295"/>
+                              <a:tst expr="&gt;=1"/>
+                            </a:da>
+                          </v:var>
+
+                          <!--CryptoKeyRef_Object -->
+                          <v:ref name="CryptoKeyRef" type="REFERENCE">
+                            <a:a name="DESC"
+                                 value="EN: Refers to a pointer in the CRYPTOto a CryptoKey. The CryptoKey provides the information which key elements are contained in a CryptoKeyId."/>
+                            <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                                 type="IMPLEMENTATIONCONFIGCLASS">
+                              <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                            </a:a>
+                            <a:a name="__ORIGIN" value="Axera"/>
+                            <a:a name="SCOPE" value="LOCAL"/>
+                            <a:a name="UUID"
+                                 value="ECUC:cd287bf4-beed-4f61-9ee8-9b3db6f3b7c3"/>
+                            <a:da name="REF"
+                                  value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Crypto/CryptoKeys/CryptoKey"/>
+                          <a:da name="RANGE" type="XPath">
+                                <a:tst expr="node:paths(../CryptoKey/*)"/> <!-- Select for reference only the options available inside the CryptoKey -->
+                          </a:da>
+                          <a:da name="INVALID" type="XPath">
+                                <a:tst expr="node:refvalid(.)"
+                                        false="The configured node does not exist or may not be referenced."/>
+                                <a:tst expr="text:uniq(../../*/CryptoKeyRef, .)"
+                                false="Duplicated value, CryptoKeyRef must be unique."/>
+                          </a:da>
+                          </v:ref>
+
+                        </v:ctr>
+                    </v:lst>
+                </v:ctr>
+
+                <v:ctr name="CryptoShe" type="IDENTIFIABLE">
+                  <a:a name="DESC" value="EN: Container for CRYPTO SHE configuration"/>
+                  <a:a name="OPTIONAL" value="true"/>
+                  <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d001"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <v:var name="CryptoSheEnableRollbackProtection" type="BOOLEAN">
+                    <a:a name="DESC" value="EN: Enable or disable SHE persistent storage rollback protection."/>
+                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                    </a:a>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <a:a name="SCOPE" value="LOCAL"/>
+                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                    <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d002"/>
+                    <a:da name="DEFAULT" value="false"/>
+                  </v:var>
+                  <v:var name="CryptoSheBootstrapAuthKey" type="STRING">
+                    <a:a name="DESC" value="EN: Bootstrap authorization key used by SHE key update flow. It is configured as a hexadecimal string without spaces."/>
+                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                    </a:a>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <a:a name="SCOPE" value="LOCAL"/>
+                    <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                    <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d003"/>
+                    <a:da name="DEFAULT" value=""/>
+                    <a:da name="INVALID" type="XPath">
+                      <a:tst expr="(
+                                     (text:match(normalize-space(.),'^[0-9a-fA-F]*$')) and
+                                     (num:i(string-length(node:current())) &lt;= 32) and
+                                     (num:i(string-length(node:current())) mod 2 = 0)
+                                    )"
+                             false="This node is an octet string. Please use 0-9 a-f A-F characters, without spaces. The maximum size is 16 bytes."/>
+                    </a:da>
+                  </v:var>
+                  <v:ctr name="CryptoSheKeySlots" type="IDENTIFIABLE">
+                    <a:a name="DESC" value="EN: Container for SHE key slot configuration"/>
+                    <a:a name="OPTIONAL" value="true"/>
+                    <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d004"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:lst name="CryptoSheKeySlot" type="MAP">
+                      <a:da name="MIN" value="1"/>
+                      <v:ctr name="CryptoSheKeySlot" type="IDENTIFIABLE">
+                        <a:a name="DESC" value="EN: Configuration of a SHE key slot"/>
+                        <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d005"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <v:var name="CryptoSheKeyId" type="ENUMERATION">
+                          <a:a name="DESC" value="EN: SHE key identifier managed by this slot."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d006"/>
+                          <a:da name="DEFAULT" value="CRYPTO_SHE_MASTER_ECU_KEY_ID"/>
+                          <a:da name="RANGE">
+                            <a:v>CRYPTO_SHE_MASTER_ECU_KEY_ID</a:v>
+                            <a:v>CRYPTO_SHE_BOOT_MAC_KEY</a:v>
+                            <a:v>CRYPTO_SHE_BOOT_MAC</a:v>
+                            <a:v>CRYPTO_SHE_KEY_1_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_2_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_3_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_4_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_5_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_6_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_7_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_8_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_9_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_10_ID</a:v>
+                            <a:v>CRYPTO_SHE_RAM_KEY_ID</a:v>
+                          </a:da>
+                        </v:var>
+                        <v:var name="CryptoSheAuthId" type="ENUMERATION">
+                          <a:a name="DESC" value="EN: SHE authorization key identifier for this slot."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d007"/>
+                          <a:da name="DEFAULT" value="CRYPTO_SHE_MASTER_ECU_KEY_ID"/>
+                          <a:da name="RANGE">
+                            <a:v>CRYPTO_SHE_SECRET_KEY_ID</a:v>
+                            <a:v>CRYPTO_SHE_MASTER_ECU_KEY_ID</a:v>
+                            <a:v>CRYPTO_SHE_BOOT_MAC_KEY</a:v>
+                            <a:v>CRYPTO_SHE_BOOT_MAC</a:v>
+                            <a:v>CRYPTO_SHE_KEY_1_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_2_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_3_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_4_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_5_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_6_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_7_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_8_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_9_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_10_ID</a:v>
+                            <a:v>CRYPTO_SHE_RAM_KEY_ID</a:v>
+                          </a:da>
+                        </v:var>
+                        <v:var name="CryptoSheCounter" type="INTEGER">
+                          <a:a name="DESC" value="EN: Initial SHE key update counter."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d008"/>
+                          <a:da name="DEFAULT" value="0"/>
+                          <a:da name="INVALID" type="Range">
+                            <a:tst expr="&lt;=4294967295"/>
+                            <a:tst expr="&gt;=0"/>
+                          </a:da>
+                        </v:var>
+                        <v:var name="CryptoSheFid" type="INTEGER">
+                          <a:a name="DESC" value="EN: Initial SHE flags identifier."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d009"/>
+                          <a:da name="DEFAULT" value="0"/>
+                          <a:da name="INVALID" type="Range">
+                            <a:tst expr="&lt;=255"/>
+                            <a:tst expr="&gt;=0"/>
+                          </a:da>
+                        </v:var>
+                        <v:ref name="CryptoSheCryptoKeyRef" type="REFERENCE">
+                          <a:a name="DESC" value="EN: Refers to a CryptoKey bound to this SHE key slot."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d00a"/>
+                          <a:da name="REF" value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Crypto/CryptoKeys/CryptoKey"/>
+                          <a:da name="INVALID" type="XPath">
+                            <a:tst expr="node:refvalid(.)"
+                                    false="The configured node does not exist or may not be referenced."/>
+                          </a:da>
+                        </v:ref>
+                        <v:var name="CryptoShePersistent" type="BOOLEAN">
+                          <a:a name="DESC" value="EN: Enable or disable SHE persistent storage for this slot."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d00b"/>
+                          <a:da name="DEFAULT" value="true"/>
+                        </v:var>
+                        <v:var name="CryptoSheManaged" type="BOOLEAN">
+                          <a:a name="DESC" value="EN: Enable or disable SHE management for this slot."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d00c"/>
+                          <a:da name="DEFAULT" value="true"/>
+                        </v:var>
+                      </v:ctr>
+                    </v:lst>
+                  </v:ctr>
+                  <v:ctr name="CryptoSheBootstrapAuthRules" type="IDENTIFIABLE">
+                    <a:a name="DESC" value="EN: Container for SHE bootstrap authorization rules"/>
+                    <a:a name="OPTIONAL" value="true"/>
+                    <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d00d"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:lst name="CryptoSheBootstrapAuthRule" type="MAP">
+                      <a:da name="MIN" value="1"/>
+                      <v:ctr name="CryptoSheBootstrapAuthRule" type="IDENTIFIABLE">
+                        <a:a name="DESC" value="EN: Configuration of a SHE bootstrap authorization rule"/>
+                        <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d00e"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <v:var name="CryptoSheTargetKeyId" type="ENUMERATION">
+                          <a:a name="DESC" value="EN: SHE target key identifier allowed by this rule."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d00f"/>
+                          <a:da name="DEFAULT" value="CRYPTO_SHE_MASTER_ECU_KEY_ID"/>
+                          <a:da name="RANGE">
+                            <a:v>CRYPTO_SHE_MASTER_ECU_KEY_ID</a:v>
+                            <a:v>CRYPTO_SHE_BOOT_MAC_KEY</a:v>
+                            <a:v>CRYPTO_SHE_BOOT_MAC</a:v>
+                            <a:v>CRYPTO_SHE_KEY_1_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_2_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_3_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_4_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_5_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_6_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_7_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_8_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_9_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_10_ID</a:v>
+                            <a:v>CRYPTO_SHE_RAM_KEY_ID</a:v>
+                          </a:da>
+                        </v:var>
+                        <v:var name="CryptoSheAuthId" type="ENUMERATION">
+                          <a:a name="DESC" value="EN: SHE authorization key identifier used by this rule."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d010"/>
+                          <a:da name="DEFAULT" value="CRYPTO_SHE_MASTER_ECU_KEY_ID"/>
+                          <a:da name="RANGE">
+                            <a:v>CRYPTO_SHE_SECRET_KEY_ID</a:v>
+                            <a:v>CRYPTO_SHE_MASTER_ECU_KEY_ID</a:v>
+                            <a:v>CRYPTO_SHE_BOOT_MAC_KEY</a:v>
+                            <a:v>CRYPTO_SHE_BOOT_MAC</a:v>
+                            <a:v>CRYPTO_SHE_KEY_1_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_2_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_3_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_4_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_5_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_6_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_7_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_8_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_9_ID</a:v>
+                            <a:v>CRYPTO_SHE_KEY_10_ID</a:v>
+                            <a:v>CRYPTO_SHE_RAM_KEY_ID</a:v>
+                          </a:da>
+                        </v:var>
+                        <v:var name="CryptoSheAuthSource" type="ENUMERATION">
+                          <a:a name="DESC" value="EN: Source of authorization key material for this bootstrap rule."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d011"/>
+                          <a:da name="DEFAULT" value="CRYPTO_SHE_AUTH_SOURCE_BOOTSTRAP"/>
+                          <a:da name="RANGE">
+                            <a:v>CRYPTO_SHE_AUTH_SOURCE_SLOT_KEY</a:v>
+                            <a:v>CRYPTO_SHE_AUTH_SOURCE_BOOTSTRAP</a:v>
+                          </a:da>
+                        </v:var>
+                        <v:var name="CryptoSheOnlyWhenTargetInvalid" type="BOOLEAN">
+                          <a:a name="DESC" value="EN: If enabled, the bootstrap rule is allowed only when target key is invalid."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID" value="ECUC:df733ec0-4388-4db8-85d1-36eaa5d7d012"/>
+                          <a:da name="DEFAULT" value="true"/>
+                        </v:var>
+                      </v:ctr>
+                    </v:lst>
+                  </v:ctr>
+                </v:ctr>
+                          <!-- /** @implements CommonPublishedInformation_Object */ -->
+          <v:ctr name="CommonPublishedInformation" type="IDENTIFIABLE">
+              <a:a name="DESC">
+                  <a:v>
+                      <![CDATA[EN:<html>
+                          Common container, aggregated by all modules.
+                          It contains published information about vendor and versions.
+                      </html>]]>
+                  </a:v>
+              </a:a>
+              <a:a name="UUID" value="ECUC:7ce530a5-c167-4b47-bf15-e7c9ea78565b"/>
+
+              <!-- /** @implements ArReleaseMajorVersion_Object */ -->
+              <v:var name="ArReleaseMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Major Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c1f007ac-a12d-49fd-80c2-eb8328b59357"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ArReleaseMinorVersion_Object */ -->
+              <v:var name="ArReleaseMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Minor Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e698d771-96d1-41e8-ba9c-0f4341dd8f64"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+
+              <!-- /** @implements ArReleaseRevisionVersion_Object */ -->
+              <v:var name="ArReleaseRevisionVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Revision Version" />
+                  <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                              Revision version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:0892af18-ceff-45c9-a5fb-7999b22f52de"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ModuleId_Object */ -->
+              <v:var name="ModuleId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Module ID of this module from Module List.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:81cd2ad7-7c67-4262-be5f-517ce13c8516"/>
+                  <a:da name="DEFAULT" value="114"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=114"/>
+                      <a:tst expr="&lt;=114"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwMajorVersion_Object */ -->
+              <v:var name="SwMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c14bc4bf-ebe3-4489-9108-91e28380b5b1"/>
+                  <a:da name="DEFAULT" value="1"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=1"/>
+                      <a:tst expr="&lt;=1"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwMinorVersion_Object */ -->
+              <v:var name="SwMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:eb2c4547-d471-4378-b998-6cc14ffcf3ec"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwPatchVersion_Object */ -->
+              <v:var name="SwPatchVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Patch level version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e31d8850-337e-40cb-8008-f452d065ab45"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements VendorApiInfix_Object */ -->
+              <v:var name="VendorApiInfix" type="STRING_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                            In driver modules which can be instantiated several times on a single ECU, BSW00347 requires that the name of APIs is extended by the VendorId and a vendor specific name.
+                              This parameter is used to specify the vendor specific name. In total, the Implementation specific name is generated as follows:
+                              &lt;ModuleName&gt;_&gt;VendorId&gt;_&lt;VendorApiInfix&gt;&lt;Api name from SWS&gt;.
+                              E.g. assuming that the VendorId of the implementor is 123 and the implementer chose a VendorApiInfix of "v11r456" a api name
+                              Can_Write defined in the SWS will translate to Can_123_v11r456Write.
+                              This parameter is mandatory for all modules with upper multiplicity &gt;
+                              1. It shall not be used for modules with upper multiplicity =1.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:5ee47667-23be-4e7e-af43-68392fc22b7f"/>
+                  <a:da name="DEFAULT" value=""/>
+              </v:var>
+              <!-- /** @implements VendorId_Object */ -->
+              <v:var name="VendorId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Vendor ID of the dedicated implementation of this module according to the AUTOSAR vendor list.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:f83f88e6-bee6-4d6e-8589-6c3de27564de"/>
+                  <a:da name="DEFAULT" value="212"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=212"/>
+                      <a:tst expr="&lt;=212"/>
+                  </a:da>
+              </v:var>
+          </v:ctr>
+              <d:ref type="REFINED_MODULE_DEF"
+                     value="ASPath:/AUTOSAR/EcucDefs/Crypto"/>
+            </v:ctr>
+          </d:chc>
+          <d:chc name="myEcuParameterDefinition" type="AR-ELEMENT"
+                 value="ECU_PARAMETER_DEFINITION">
+            <d:ctr type="AR-ELEMENT">
+              <a:a name="DEF"
+                   value="ASPath:/AR_PACKAGE_SCHEMA/ECU_PARAMETER_DEFINITION"/>
+              <d:lst name="MODULE_REF">
+                <d:ref type="MODULE_REF" value="ASPath:/EcucDefs/Crypto"/>
+              </d:lst>
+            </d:ctr>
+          </d:chc>
+        </d:lst>
+      </d:ctr>
+    </d:lst>
+  </d:ctr>
+
+</datamodel>

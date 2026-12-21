@@ -1,0 +1,553 @@
+<?xml version='1.0'?>
+<datamodel version="8.0"
+           xmlns="http://www.tresos.de/_projects/DataModel2/18/root.xsd"
+           xmlns:a="http://www.tresos.de/_projects/DataModel2/18/attribute.xsd"
+           xmlns:v="http://www.tresos.de/_projects/DataModel2/06/schema.xsd"
+           xmlns:d="http://www.tresos.de/_projects/DataModel2/06/data.xsd">
+
+  <d:ctr type="AUTOSAR" factory="autosar"
+         xmlns:ad="http://www.tresos.de/_projects/DataModel2/08/admindata.xsd"
+         xmlns:ce="http://www.tresos.de/_projects/DataModel2/18/childenable.xsd"
+         xmlns:cd="http://www.tresos.de/_projects/DataModel2/08/customdata.xsd"
+         xmlns:f="http://www.tresos.de/_projects/DataModel2/14/formulaexpr.xsd"
+         xmlns:icc="http://www.tresos.de/_projects/DataModel2/08/implconfigclass.xsd"
+         xmlns:mt="http://www.tresos.de/_projects/DataModel2/11/multitest.xsd"
+         xmlns:variant="http://www.tresos.de/_projects/DataModel2/11/variant.xsd">
+    <d:lst type="TOP-LEVEL-PACKAGES">
+      <d:ctr name="EcucDefs" type="AR-PACKAGE">
+        <d:lst type="ELEMENTS">
+          <d:chc name="Dio" type="AR-ELEMENT" value="MODULE-DEF">
+            <v:ctr type="MODULE-DEF">
+              <a:a name="ADMIN-DATA" type="ADMIN-DATA">
+                <ad:ADMIN-DATA>
+                  <ad:DOC-REVISIONS>
+                    <ad:DOC-REVISION>
+                      <ad:REVISION-LABEL>4.4.0</ad:REVISION-LABEL>
+                      <ad:ISSUED-BY>AUTOSAR</ad:ISSUED-BY>
+                    </ad:DOC-REVISION>
+                  </ad:DOC-REVISIONS>
+                </ad:ADMIN-DATA>
+              </a:a>
+              <a:a name="DESC"
+                   value="EN: Configuration of the Dio (Digital IO) module."/>
+              <a:a name="LOWER-MULTIPLICITY" value="1"/>
+              <a:a name="POSTBUILDVARIANTSUPPORT" value="false"/>
+              <a:a name="RELEASE" value="asc:4.4.0"/>
+              <a:a name="UPPER-MULTIPLICITY" value="1"/>
+              <a:a name="UUID" value="443f116b-3a3a-4506-b257-863273930e9b"/>
+              <v:var name="POST_BUILD_VARIANT_USED" type="BOOLEAN">
+                <a:a name="DESC"
+                     value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+                <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                     type="IMPLEMENTATIONCONFIGCLASS">
+                  <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                </a:a>
+                <a:a name="LABEL" value="Post Build Variant Used"/>
+                <a:a name="ORIGIN" value="EB"/>
+                <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                <a:a name="UUID" value="bec5ba84-1e99-455b-8b39-bfb463acdd55"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="false"/>
+                <a:da name="READONLY" value="TRUE"/>
+                <a:da name="TOOLTIP"
+                      value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+              </v:var>
+              <v:var name="IMPLEMENTATION_CONFIG_VARIANT" type="ENUMERATION">
+                <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                     type="IMPLEMENTATIONCONFIGCLASS">
+                  <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                </a:a>
+                <a:a name="LABEL" value="Config Variant"/>
+                <a:a name="UUID" value="38335b14-6915-466a-bc4b-5a3a14479963"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="VariantLinkTime"/>
+                <a:da name="RANGE">
+                  <a:v>VariantLinkTime</a:v>
+                  <a:v>VariantPreCompile</a:v>
+                </a:da>
+              </v:var>
+              <v:ctr name="DioConfig" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: This container contains the configuration parameters and sub containers of the AUTOSAR DIO module."/>
+                <a:a name="UUID" value="eb5a3fce-ca40-4dcb-8438-d8f00c328e80"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:lst name="DioPort" type="MAP">
+                  <a:da name="MIN" value="1"/>
+                  <v:ctr name="DioPort" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: Configuration of individual DIO ports, consisting of channels and possible channel groups."/>
+                    <a:a name="UUID"
+                         value="6738cba0-e99a-4e68-a185-6ec29cd8a5a5"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:var name="DioPortId" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: Numeric identifier of the DIO port. Not all MCU ports may be used for DIO, thus there may be &quot;gaps&quot; in the list of all IDs. This value will be"/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="SCOPE" value="ECU"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                      <a:a name="UUID"
+                           value="b55f00a4-d6ee-496f-a37b-bae6c0f4e4b5"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+		      <a:da name="DEFAULT" type="XPath" expr="node:fallback(node:current()/../@index,'0')"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=2"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                    </v:var>
+                    <v:lst name="DioChannel" type="MAP">
+                            <a:da name="MIN" value="0"/>
+                            <a:da name="MAX" value="32"/>
+                            <a:da name="INVALID" type="XPath">
+                              <a:tst expr="(ecu:has(concat('Dio.DioChannels_Port',node:current()/../DioPortId))) and
+                                      ((num:i(count(../DioChannel/*))) >
+                                        num:i( count( text:split(ecu:get(concat('Dio.DioChannels_Port',node:current()/../DioPortId))) ) ))"
+                                        true="Number of DIO channels is out of range."/>
+                            </a:da>
+                      <v:ctr name="DioChannel" type="IDENTIFIABLE">
+                            <a:a name="POSTBUILDVARIANTMULTIPLICITY" value="false"/>
+                             <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                              type="IMPLEMENTATIONCONFIGCLASS">
+                              <icc:v mclass="PreCompile">VariantLinkTime</icc:v>
+                              </a:a>
+                              <a:a name="NAME_PATTERN" value="DioChannel_?"/>
+                        <a:a name="DESC"
+                             value="EN: Configuration of an individual DIO channel."/>
+                        <a:a name="UUID"
+                             value="c35208c4-a70c-4e2e-b6d7-07860b64b8fc"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+			<a:da name="INVALID" type="XPath">
+                          <a:tst expr="text:uniq(../../../*/DioChannel/*/@name,@name)" false="EN: DIO - DioChannel node names should be unique across DIO Ports"/>
+                        </a:da>
+                        <v:var name="DioChannelId" type="INTEGER">
+                          <a:a name="DESC"
+                               value="EN: Channel Id of the DIO channel. This value will be assigned to the symbolic names."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="SCOPE" value="ECU"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                          <a:a name="UUID"
+                               value="b3eb2272-96ea-4989-9c7c-e275d707f927"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="DEFAULT" type="XPath" expr="node:fallback(node:current()/../@index,'0')"/>
+                          <a:da name="INVALID" type="Multi">
+                                  <mt:xpath expr="not(contains( ecu:get(concat('Dio.DioChannels_Port',node:current()/../../../DioPortId)), concat('_', . , '_' )))"
+                                         true="Invalid DioChannelId"/>
+                                  <mt:range>
+                                    <mt:tst expr="&lt;=31"/>
+                                    <mt:tst expr="&gt;=0"/>
+                                  </mt:range>
+                          </a:da>
+                        </v:var>
+                      </v:ctr>
+                    </v:lst>
+                    <v:lst name="DioChannelGroup" type="MAP">
+                      <v:ctr name="DioChannelGroup" type="IDENTIFIABLE">
+	                <a:a name="POSTBUILDVARIANTMULTIPLICITY" value="false"/>
+	                   <a:a name="IMPLEMENTATIONCONFIGCLASS"
+	                      type="IMPLEMENTATIONCONFIGCLASS">
+	                      <icc:v mclass="PreCompile">VariantLinkTime</icc:v>
+	                </a:a>
+                        <a:a name="DESC"
+                             value="EN: Definition and configuration of DIO channel groups. A channel group represents several adjoining DIO channels represented by a logical group."/>
+                        <a:a name="UUID"
+                             value="bdc9706a-d1ff-4e11-92b5-ce3eeff0aed0"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+			<a:da name="INVALID" type="XPath">
+                          <a:tst expr="text:uniq(../../../*/DioChannelGroup/*/@name,@name)" false="EN: DIO - DioChannelGroup node names should be unique across DIO Ports"/>
+                        </a:da>
+                        <v:var name="DioChannelGroupIdentification"
+                               type="STRING">
+                          <a:a name="DESC"
+                               value="EN: The DIO channel group is identified in DIO API by a pointer to a data structure (of type Dio_ChannelGroupType). That data structure contains the channel group information."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="SCOPE" value="ECU"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                          <a:a name="UUID"
+                               value="19ebdaea-1b1a-4f7f-b9cf-5881ebfebd52"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+			  <a:da name="DEFAULT" type="XPath" expr="concat('DioChGrpId_P', node:fallback(node:current()/../../../DioPortId,'0'), '_', node:fallback(node:current()/../@index,'0'))"/>
+                        </v:var>
+                        <v:var name="DioPortMask" type="INTEGER">
+                          <a:a name="DESC"
+                               value="EN: This shall be the mask which defines the positions of the channel"/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                               <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="27130275-673a-4b00-b62e-f17486c6c64a"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+			  <a:da name="DEFAULT" value="0"/>
+                                <a:da name="INVALID" type="Multi">
+                                  <mt:xpath expr="(ecu:has(concat('Dio.DioChannels_Port',node:current()/../../../DioPortId))) and
+                                boolean( bit:and( (.) , (bit:not(num:hextoint(ecu:get(concat('Dio.DioPortMask_Port',node:current()/../../../DioPortId))))) ) )"
+                                true="Invalid DioPortMask"/>
+                                  <mt:range>
+                                    <mt:tst expr="&lt;=0xffffffff"/>
+                                    <mt:tst expr="&gt;=0"/>
+                                  </mt:range>
+                                </a:da>
+                        </v:var>
+                        <v:var name="DioPortOffset" type="INTEGER">
+                                <a:da name="DEFAULT" value="0"/>
+                                <a:a name="CALCULATION-FORMULA"
+                                 value="position of the first bit of dioportmask which is set to &apos;1&apos; counted from lsb"/>
+                                <a:a name="CALCULATION-LANGUAGE" value="INFORMAL"/>
+                                <a:a name="DERIVED" value="TRUE"/>
+                          <a:a name="DESC"
+                               value="EN: The position of the Channel Group on the port, counted"/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="Link">VariantLinkTime</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:da name="EDITABLE" value="false"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="66c6f932-f88e-4b8b-9b1b-e99658f812cb"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="INVALID" type="Multi">
+                                  <mt:xpath expr="(ecu:has(concat('Dio.DioChannels_Port',node:current()/../../../DioPortId))) and
+                                (node:current() > ecu:get(concat('Dio.Port',node:current()/../../../DioPortId,'_MSPin')))"
+                                true="Invalid DioPortOffset"/>
+                                  <mt:range>
+                                    <mt:tst expr="&lt;=31"/>
+                                    <mt:tst expr="&gt;=0"/>
+                                  </mt:range>
+                                </a:da>
+                        </v:var>
+                      </v:ctr>
+                    </v:lst>
+                  </v:ctr>
+                </v:lst>
+              </v:ctr>
+              <v:ctr name="DioGeneral" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: General DIO module configuration parameters."/>
+                <a:a name="UUID" value="89cb5499-2b07-4d9b-93a2-09acbb342045"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:var name="DioDevErrorDetect" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Switches the development error detection and notification on or off."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="1edbe4a9-e9df-49ef-b6d0-0cfdd1f5bdd9"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="DioFlipChannelApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Adds / removes the service Dio_FlipChannel() from the code."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="694c20d7-cb8a-43d0-9dd5-1094432be214"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+		  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="DioMaskedWritePortApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Adds / removes the service Dio_MaskedWritePort() from the code."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="c891130c-b02f-42fc-9c99-474b540e942d"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="DioVersionInfoApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Adds / removes the service Dio_ GetVersionInfo() from the code."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="f17f453f-d907-47ba-9dd7-8c87c84c164b"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+              </v:ctr>
+                        <!-- /** @implements CommonPublishedInformation_Object */ -->
+          <v:ctr name="CommonPublishedInformation" type="IDENTIFIABLE">
+              <a:a name="DESC">
+                  <a:v>
+                      <![CDATA[EN:<html>
+                          Common container, aggregated by all modules.
+                          It contains published information about vendor and versions.
+                      </html>]]>
+                  </a:v>
+              </a:a>
+              <a:a name="UUID" value="ECUC:7ce530a5-c167-4b47-bf15-e7c9ea78565b"/>
+
+              <!-- /** @implements ArReleaseMajorVersion_Object */ -->
+              <v:var name="ArReleaseMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Major Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c1f007ac-a12d-49fd-80c2-eb8328b59357"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ArReleaseMinorVersion_Object */ -->
+              <v:var name="ArReleaseMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Minor Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e698d771-96d1-41e8-ba9c-0f4341dd8f64"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+
+              <!-- /** @implements ArReleaseRevisionVersion_Object */ -->
+              <v:var name="ArReleaseRevisionVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Revision Version" />
+                  <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                              Revision version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:0892af18-ceff-45c9-a5fb-7999b22f52de"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ModuleId_Object */ -->
+              <v:var name="ModuleId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Module ID of this module from Module List.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:81cd2ad7-7c67-4262-be5f-517ce13c8516"/>
+                  <a:da name="DEFAULT" value="120"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=120"/>
+                      <a:tst expr="&lt;=120"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwMajorVersion_Object */ -->
+              <v:var name="SwMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c14bc4bf-ebe3-4489-9108-91e28380b5b1"/>
+                  <a:da name="DEFAULT" value="1"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=1"/>
+                      <a:tst expr="&lt;=1"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwMinorVersion_Object */ -->
+              <v:var name="SwMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:eb2c4547-d471-4378-b998-6cc14ffcf3ec"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwPatchVersion_Object */ -->
+              <v:var name="SwPatchVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Patch level version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e31d8850-337e-40cb-8008-f452d065ab45"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements VendorApiInfix_Object */ -->
+              <v:var name="VendorApiInfix" type="STRING_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                            In driver modules which can be instantiated several times on a single ECU, BSW00347 requires that the name of APIs is extended by the VendorId and a vendor specific name.
+                              This parameter is used to specify the vendor specific name. In total, the Implementation specific name is generated as follows:
+                              &lt;ModuleName&gt;_&gt;VendorId&gt;_&lt;VendorApiInfix&gt;&lt;Api name from SWS&gt;.
+                              E.g. assuming that the VendorId of the implementor is 123 and the implementer chose a VendorApiInfix of "v11r456" a api name
+                              Can_Write defined in the SWS will translate to Can_123_v11r456Write.
+                              This parameter is mandatory for all modules with upper multiplicity &gt;
+                              1. It shall not be used for modules with upper multiplicity =1.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:5ee47667-23be-4e7e-af43-68392fc22b7f"/>
+                  <a:da name="DEFAULT" value=""/>
+              </v:var>
+              <!-- /** @implements VendorId_Object */ -->
+              <v:var name="VendorId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Vendor ID of the dedicated implementation of this module according to the AUTOSAR vendor list.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:f83f88e6-bee6-4d6e-8589-6c3de27564de"/>
+                  <a:da name="DEFAULT" value="212"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=212"/>
+                      <a:tst expr="&lt;=212"/>
+                  </a:da>
+              </v:var>
+          </v:ctr>
+              <d:ref type="REFINED_MODULE_DEF"
+                     value="ASPath:/AUTOSAR/EcucDefs/Dio"/>
+            </v:ctr>
+          </d:chc>
+          <d:chc name="myEcuParameterDefinition" type="AR-ELEMENT"
+                 value="ECU_PARAMETER_DEFINITION">
+            <d:ctr type="AR-ELEMENT">
+              <a:a name="DEF"
+                   value="ASPath:/AR_PACKAGE_SCHEMA/ECU_PARAMETER_DEFINITION"/>
+              <d:lst name="MODULE_REF">
+                <d:ref type="MODULE_REF" value="ASPath:/EcucDefs/Dio"/>
+              </d:lst>
+            </d:ctr>
+          </d:chc>
+        </d:lst>
+      </d:ctr>
+    </d:lst>
+  </d:ctr>
+
+</datamodel>

@@ -1,0 +1,122 @@
+; *******************************************************
+;   (c) Copyright (c) 2019-2025 Axera Semiconductor, Inc.
+;      Copyright 2019-2025 AXERA.
+;  All Rights Reserved.
+;
+; *******************************************************
+
+
+
+/* 2 MB of MCU Domain OCM is split as shown below */
+/*SBL               Start   200000    */
+/*                  End     21FFFF    */
+/*APP Sigunature    Start   220000    */
+/*                  End     2205FF    */
+/*APP               Start   220600    */
+/*                  End     3FFFFF    */
+
+/* 5 MB of MCU Domain DDR is split as shown below */
+/*SHARE MEMORY      Start   0x40000000 */
+/*                  End     0x400FFFFF */
+/*APP DDR           Start   0x40100000 */
+/*                  End     0x404FFFFF */
+
+/* In split mode, each core has 32K of TCMA. In Lockstep mode, There's 64K of space available */
+LR_TCMA 0x00000000  0x8000
+{
+    ERAM_VCT 0x00000000 EMPTY 0x100
+    {
+
+    }
+}
+
+/* In split mode, each core has 32K of TCMB. In Lockstep mode, There's 64K of space available */
+LR_TCMB 0x00010000 0x8000
+{
+    SVC_STACK 0x00010000 EMPTY 0x6000
+    {
+
+    }
+    IRQ_STACK 0x00016000 EMPTY 0x1800
+    {
+
+    }
+    USER_STACK 0x00017800 EMPTY 0x200
+    {
+
+    }
+    FIQ_STACK 0x00017a00 EMPTY 0x200
+    {
+
+    }
+    ABORT_STACK 0x00017c00 EMPTY 0x200
+    {
+
+    }
+    UNDEFINED_STACK 0x00017e00 EMPTY 0x100
+    {
+
+    }
+}
+
+#ifdef HSM_LRAM_RESERVED
+LRAM 0x220600 0x1dea00              ; 加载区域(Load Region)直接映射到 RAM
+#else
+LRAM 0x220600 0x1dfa00              ; 加载区域(Load Region)直接映射到 RAM
+#endif
+{
+    ; --- 代码段 .text 和只读数据(RO) ---
+    ERAM_BIN 0x220600 NOCOMPRESS
+    {
+        *.o (.vectors, +First)       ; 复位向量表
+        * (InRoot$$Sections)         ; 必要的根段(如初始化代码)
+        *(.ARM.Collect$$*)           ; 显式包含所有 ARM 运行时库的初始化段
+        fpinit.o(+RO)                ; 显式包含浮点初始化模块的代码段
+        *.o (.text*)                 ; 所有代码段(.text)
+        *.o (.mcal_text*)
+        *.o (.rodata*)               ; 只读数据(如需保留)
+        *.o (.mcal_const_cfg*)
+        *.o (.mcal_const*)
+        *.o (.data*)                 ; 已初始化的全局变量
+        *.o (.mcal_data*)
+    }
+
+    ; --- 未初始化的全局变量 .bss 段 ---
+    ERAM_BSS +0x100 NOCOMPRESS
+    {
+        *.o (.bss*)                  ; 未初始化的全局变量
+        *.o (.mcal_bss*)
+    }
+}
+
+#ifdef HSM_LRAM_RESERVED
+LRAM_HSM 0x3FF000 0x1000
+{
+    ERAM_HSM_BSS 0x3FF000 UNINIT 0x1000
+    {
+        *.o (.crypto_hsm_protected_bss*)
+    }
+}
+#endif
+
+LDDR 0x40000000 0x500000                ; 加载区域(Load Region)直接映射到 DDR length = 1M + 4M
+{
+    ; --- IPC共享数据 ---
+    SHARE_MEM 0x40000000 EMPTY 0x100000
+    {
+
+    }
+
+    ; --- 代码段 .text 和只读数据(RO) ---
+    EDDR_BIN 0x40100000 NOCOMPRESS
+    {
+        *.o (.ddr_text*)
+        *.o (.ddr_const*)
+        *.o (.ddr_data*)
+    }
+    ; --- 未初始化的全局变量 .bss 段 ---
+    EDDR_BSS +0x100 NOCOMPRESS
+    {
+        *.o (.ddr_bss*)
+    }
+}

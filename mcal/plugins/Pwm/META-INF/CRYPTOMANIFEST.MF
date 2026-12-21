@@ -1,0 +1,36 @@
+
+Name: generate/src/Pwm_PBcfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425883784880141759396635336711681443373777407718320
+ 9296579774241576943541163521636392354174857950444403
+
+Name: generate/include/Pwm_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424333604674308853627446342342185766276959898492034
+ 5949524412319975291268135512204770427672916199414264
+
+Name: autosar/Pwm.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426856378589074208217594082782706240954403271067493
+ 9881677296232648235139847946788194195586040690121367
+
+Name: generate_swcd/swcd/Pwm_Bswmd.arxml
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421410296922714624173902190453564958311914832316269
+ 0983907455333435146889927663681673630423282576185710
+
+Name: config/Pwm.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 74155374890375625798390952937974073970055875708804451782961
+ 15760485566337270950753319630296777370688345871070195821
+

@@ -1,0 +1,43 @@
+
+Name: generate_swcd/swcd/Port_Bswmd.arxml
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420408993590871961294112958520064541777439240643827
+ 6719898705413349253570380646992928804204865129837036
+
+Name: generate/src/Port_PBcfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424676572015718481934271404307420526847745010755478
+ 7254493228119952413876468686380036855034437453235377
+
+Name: config/Port.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422264258191662267175476929910936887444064542426917
+ 3060027532210201379859797911459864678346029484877377
+
+Name: generate/src/Port_Cfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594746951738851454795029026507869456620313468997975529
+ 613600371450903268340409146101627919018846001559494717
+
+Name: generate/include/Port_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594754879979218895562854597739863126703095104327097723
+ 757135124925196652550906726962811785971639653658954210
+
+Name: autosar/Port.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422665953032538870932167710646255770844959835086340
+ 7116820686690590044445506043411864127358107467018676
+

@@ -1,0 +1,89 @@
+
+//------------------------------------------------------------------------------
+//  The confidential and proprietary information contained in this file may
+//  only be used by a person authorised under and to the extent permitted
+//  by a subsisting licensing agreement from ARM Limited or its affiliates.
+//
+//         (C) COPYRIGHT 2018-2022 ARM Limited or its affiliates.
+//             ALL RIGHTS RESERVED
+//
+//  This entire notice must be reproduced on all copies of this file
+//  and copies of this file may only be made by a person if such person is
+//  permitted to do so under the terms of a subsisting license agreement
+//  from ARM Limited or its affiliates.
+//
+//  Release Information : Cortex-R5 STL-r0p0-00rel0
+//
+//------------------------------------------------------------------------------
+
+
+#include <stdint.h>
+#include "r5_stl_common_types.h"
+#include "r5_stl_defs.h"
+#include "r5_stl_fpu_defs.h"
+#include "r5_stl_fpu_common_func.h"
+#include "r5_stl_fpu_common_structs.h"
+
+#define STID (uint32) 0x9u
+
+extern stl_ret_t r5_stl_fpu_diagnose_p009(void);
+
+#define CPU_EXTEND_START_SEC_CODE
+#include "CpuExtend_MemMap.h"
+
+static stl_ret_t stl_fpu_save_p009(stl_fpu_heap_t *const heap) {
+    stl_fpu_ctx_p00x_t *const save = &heap->fpu;
+
+    save->cpacr = r5_stl_fpu_read_cpacr();
+    r5_stl_fpu_write_cpacr(SET_CPACR);
+
+    save->fpexc = r5_stl_fpu_read_fpexc();
+    r5_stl_fpu_write_fpexc(SET_FPEXC);
+
+
+    save->fpscr = r5_stl_fpu_read_fpscr();
+    save->actlr = r5_stl_fpu_read_actlr();
+    save->actlr2 = r5_stl_fpu_read_actlr2();
+
+    return STL_OK;
+}
+
+static stl_ret_t stl_fpu_setup_p009(void) {
+    r5_stl_fpu_write_fpscr(FPU_RMODE_RN);
+    r5_stl_fpu_optimize_actlr();
+    r5_stl_fpu_optimize_actlr2();
+    return STL_OK;
+}
+
+static stl_ret_t stl_fpu_restore_p009(const stl_fpu_heap_t *const heap) {
+    const stl_fpu_ctx_p00x_t *const restore = &heap->fpu;
+    r5_stl_fpu_write_actlr(restore->actlr);
+    r5_stl_fpu_write_actlr2(restore->actlr2);
+    r5_stl_fpu_write_fpscr(restore->fpscr);
+    r5_stl_fpu_write_fpexc(restore->fpexc);
+    r5_stl_fpu_write_cpacr(restore->cpacr);
+
+    return STL_OK;
+}
+
+stl_ret_t r5_stl_fpu_fpreg_p009_n001(const stl_part_ctx_t *const ctx) {
+    stl_ret_t result = STL_OK;
+
+    if (ctx->cfg->fpu.sp == ((uint32) 0x1u) ) {
+
+        result = r5_stl_preamble(ctx->sbistc);
+        ctx->sbistc->fpir     = ((FPU_MTID << 24u) | (STID << 16u) | (ctx->iter));
+        ctx->sbistc->ffmir    = (STL_FMODE_DC);
+        result = (stl_fpu_save_p009(&ctx->heap->fpu) == result)?      result : STL_FAIL;
+        result = (stl_fpu_setup_p009() == result)?              result : STL_FAIL;
+        result = (r5_stl_fpu_diagnose_p009() == result)?  result : STL_FAIL;
+        result = (stl_fpu_restore_p009(&ctx->heap->fpu) == result)?   result : STL_FAIL;
+        result = r5_stl_postamble(ctx->sbistc, result);
+
+    }
+
+    return (result == STL_OK)? STL_OK : STL_FAIL;
+}
+
+#define CPU_EXTEND_STOP_SEC_CODE
+#include "CpuExtend_MemMap.h"

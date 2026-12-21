@@ -1,0 +1,50 @@
+
+Name: generate_swcd/swcd/Mcu_Bswmd.arxml
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420961897288311119152338485222418803723114188830097
+ 9273169469793449373438153884132155076855048947637319
+
+Name: generate/src/Mcu_PBcfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423997491990350908288432978125186500697192397428120
+ 4690190531927672512030587724046914384498592915434130
+
+Name: generate/src/Mcu_Cfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420411144575317748627042158974756567260092223029177
+ 0538334311973774531275081442606353713333856728030661
+
+Name: generate/Mcu.m
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 74155374890378336047452197437650033114670925954094337548368
+ 23383500733358541929939205583518967761560128169471401177
+
+Name: generate/include/Mcu_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773974637999125659243342701769862863040876691242081
+ 310921612753334396410277638263271211138684835350966286
+
+Name: config/Mcu.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594749023503174287299950608739191869013092219559359009
+ 265750834339427938839283478051676068805927078974242847
+
+Name: autosar/Mcu.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422443262815192075270665268235010487587228719808011
+ 1587682740571982878130172092819634042909221879385383
+

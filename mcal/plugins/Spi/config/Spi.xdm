@@ -1,0 +1,1715 @@
+<?xml version='1.0'?>
+<datamodel version="8.0"
+           xmlns="http://www.tresos.de/_projects/DataModel2/18/root.xsd"
+           xmlns:a="http://www.tresos.de/_projects/DataModel2/18/attribute.xsd"
+           xmlns:v="http://www.tresos.de/_projects/DataModel2/06/schema.xsd"
+           xmlns:d="http://www.tresos.de/_projects/DataModel2/06/data.xsd">
+
+  <d:ctr type="AUTOSAR" factory="autosar"
+         xmlns:ad="http://www.tresos.de/_projects/DataModel2/08/admindata.xsd"
+         xmlns:ce="http://www.tresos.de/_projects/DataModel2/18/childenable.xsd"
+         xmlns:cd="http://www.tresos.de/_projects/DataModel2/08/customdata.xsd"
+         xmlns:f="http://www.tresos.de/_projects/DataModel2/14/formulaexpr.xsd"
+         xmlns:icc="http://www.tresos.de/_projects/DataModel2/08/implconfigclass.xsd"
+         xmlns:mt="http://www.tresos.de/_projects/DataModel2/11/multitest.xsd"
+         xmlns:variant="http://www.tresos.de/_projects/DataModel2/11/variant.xsd">
+    <d:lst type="TOP-LEVEL-PACKAGES">
+      <d:ctr name="EcucDefs" type="AR-PACKAGE">
+        <d:lst type="ELEMENTS">
+          <d:chc name="Spi" type="AR-ELEMENT" value="MODULE-DEF">
+            <v:ctr type="MODULE-DEF">
+              <a:a name="ADMIN-DATA" type="ADMIN-DATA">
+                <ad:ADMIN-DATA>
+                  <ad:DOC-REVISIONS>
+                    <ad:DOC-REVISION>
+                      <ad:REVISION-LABEL>4.4.0</ad:REVISION-LABEL>
+                      <ad:ISSUED-BY>AUTOSAR</ad:ISSUED-BY>
+                    </ad:DOC-REVISION>
+                  </ad:DOC-REVISIONS>
+                </ad:ADMIN-DATA>
+              </a:a>
+              <a:a name="DESC"
+                   value="EN: Configuration of the Spi (Serial Peripheral Interface) module."/>
+              <a:a name="LOWER-MULTIPLICITY" value="1"/>
+              <a:a name="POSTBUILDVARIANTSUPPORT" value="true"/>
+              <a:a name="RELEASE" value="asc:4.4.0"/>
+              <a:a name="UPPER-MULTIPLICITY" value="1"/>
+              <a:a name="UUID" value="9c790250-922a-483f-b25d-5d7f72db6052"/>
+              <v:var name="POST_BUILD_VARIANT_USED" type="BOOLEAN">
+                <a:a name="DESC"
+                     value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+                <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                     type="IMPLEMENTATIONCONFIGCLASS">
+                  <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                  <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                  <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                </a:a>
+                <a:a name="LABEL" value="Post Build Variant Used"/>
+                <a:a name="ORIGIN" value="EB"/>
+                <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                <a:a name="UUID" value="70d5c1e4-bcd6-49ef-b31d-f6c22b77d061"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="false"/>
+                <a:da name="READONLY" value="FALSE"/>
+                <a:da name="TOOLTIP"
+                      value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+              </v:var>
+              <v:var name="IMPLEMENTATION_CONFIG_VARIANT" type="ENUMERATION">
+                <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                     type="IMPLEMENTATIONCONFIGCLASS">
+                  <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                  <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                  <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                </a:a>
+                <a:a name="LABEL" value="Config Variant"/>
+                <a:a name="UUID" value="3875777f-ece6-4b1c-978e-66443ae9181a"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="VariantLinkTime"/>
+                <a:da name="RANGE">
+                  <a:v>VariantLinkTime</a:v>
+                  <a:v>VariantPostBuild</a:v>
+                  <a:v>VariantPreCompile</a:v>
+                </a:da>
+              </v:var>
+              <v:lst name="SpiDemEventParameterRefs" type="MAP">
+                <a:da name="MAX" value="1"/>
+                <v:ctr name="SpiDemEventParameterRefs" type="IDENTIFIABLE">
+                  <a:a name="DESC"
+                       value="EN: Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter&apos;s DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."/>
+                  <a:a name="UUID" value="fae2c014-dd50-4fc8-a703-3dc9f914d2b9"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <v:lst name="SPI_E_HARDWARE_ERROR">
+                    <a:da name="MAX" value="1"/>
+                    <v:ref name="SPI_E_HARDWARE_ERROR" type="REFERENCE">
+                      <a:a name="DESC"
+                           value="EN: Reference to configured DEM event to report &quot;Hardware failure&quot;. If the reference is not configured the error shall not be reported."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v mclass="PreCompile">VariantLinkTime</icc:v>
+                        <icc:v mclass="PreCompile">VariantPostBuild</icc:v>
+                        <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                        <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="REQUIRES-SYMBOLIC-NAME-VALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="UUID"
+                           value="f6d7152e-80eb-40bf-be85-79c3576d1493"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="REF"
+                            value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"/>
+                      <a:da name="INVALID" type="XPath">
+                         <a:tst expr="node:refvalid(.)" false="Invalid or empty reference."/>
+                      </a:da>
+                    </v:ref>
+                  </v:lst>
+                </v:ctr>
+              </v:lst>
+              <v:ctr name="SpiDriver" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: This container contains the configuration parameters and sub containers of the AUTOSAR Spi module."/>
+                <a:a name="UUID" value="1d82501d-4560-45b9-bfa0-3e728ee0bbb8"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="READONLY" value="TRUE"/>
+                <v:var name="SpiMaxChannel" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: This parameter contains the number of Channels configured. For calculating the correct value use the CALC button."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="Link">VariantLinkTime</icc:v>
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <!--a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/-->
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="f213d60a-5ef0-4e79-bd42-809d1fa1f26b"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" type="XPath">
+                      <a:tst expr="num:i(num:i(count(node:fallback(../SpiChannel/*,text:split('1 2 3')))))"/>
+                  </a:da>
+                  <a:da name="RANGE" type="XPath">
+                      <a:tst expr="node:fallback(.,1) =num:i(num:i(count(node:fallback(../SpiChannel/*,text:split('1 2 3')))))" false="The value for the SpiMaxChannel must match with the number of SpiChannel configured. For calculating the correct value use the CALC button"/>
+                  </a:da>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=255"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+                <v:var name="SpiMaxJob" type="INTEGER">
+                  <a:a name="DESC" value="EN: Total number of Jobs configured. For calculating the correct value use the CALC button."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="Link">VariantLinkTime</icc:v>
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <!--a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/-->
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="49820861-32df-474a-b9e8-bf6c6c3227aa"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" type="XPath">
+                      <a:tst expr="num:i(num:i(count(node:fallback(../SpiJob/*,text:split('1 2 3')))))"/>
+                  </a:da>
+                  <a:da name="RANGE" type="XPath">
+                      <a:tst expr="node:fallback(.,1) =num:i(num:i(count(node:fallback(../SpiJob/*,text:split('1 2 3')))))" false="The value for the SpiMaxJob must match with the number of SpiJob configured. For calculating the correct value use the CALC button"/>
+                  </a:da>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=65535"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+                <v:var name="SpiMaxSequence" type="INTEGER">
+                  <a:a name="DESC" value="EN: Total number of Sequences configured. For calculating the correct value use the CALC button."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="Link">VariantLinkTime</icc:v>
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <!--a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/-->
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID"
+                       value="35506c09-9ace-4f90-8978-bba3f3a6de39"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" type="XPath">
+                      <a:tst expr="num:i(num:i(count(node:fallback(../SpiSequence/*,text:split('1 2 3')))))"/>
+                  </a:da>
+                  <a:da name="RANGE" type="XPath">
+                      <a:tst expr="node:fallback(.,1) =num:i(num:i(count(node:fallback(../SpiSequence/*,text:split('1 2 3')))))" false="The value for the SpiMaxSequence must match with the number of SpiSequence configured. For calculating the correct value use the CALC button"/>
+                  </a:da>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=255"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+                <v:lst name="SpiChannel" type="MAP">
+                  <a:da name="MIN" value="1"/>
+                  <v:ctr name="SpiChannel" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: All data needed to configure one SPI-channel"/>
+                    <a:a name="UUID"
+                         value="b8bc84e7-3db6-4304-b46f-2f1f6103560f"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:var name="SpiChannelId" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: SPI Channel ID, used as parameter in SPI API functions."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                      <a:a name="UUID"
+                           value="9a90478b-0c2f-4de9-9fb7-e294b3207e26"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+					  <a:da name="DEFAULT" type="XPath" expr="node:fallback(node:current()/../@index,'0')"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=255"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                      <a:da name="RANGE" type="XPath">
+                        <a:tst expr="(node:fallback( ., 0 ) &gt;= 0) and (node:fallback( ., 0 ) &lt; num:i(count(node:fallback( node:current()/../../*, 1 ))))"
+                         false="Value of SpiChannelId is out of range: must be in range 0 to N-1 (N is number of configured channels). Use the Calc button to calculate correct default value"/>
+                        <a:tst expr="text:uniq(node:fallback( ../../*/SpiChannelId, text:split('0') ), node:fallback( ., 1 ))"
+                         false="Duplicated value, SpiChannelId must be unique across all Spi channels. Use the Calc button to calculate correct default value."/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiChannelType" type="ENUMERATION">
+                      <a:a name="DESC"
+                           value="EN: Buffer usage with EB/IB channel."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="795cc003-4c45-4bea-a792-45155bb1b70c"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="RANGE">
+                        <a:v>EB</a:v>
+                        <a:v>IB</a:v>
+                      </a:da>
+                      <a:da name="INVALID" type="XPath">
+                        <a:tst expr="((. ='IB') and (//SpiChannelBuffersAllowed ='1')) or ((. ='EB') and (//SpiGeneral/SpiChannelBuffersAllowed ='0'))"
+                          true="Incorrect Channel type. Please select proper Channel type.
+                          Select IB - When SpiChannelBuffersAllowed ='0' or SpiChannelBuffersAllowed ='2'
+                          Select EB - When SpiChannelBuffersAllowed ='1' or SpiChannelBuffersAllowed ='2'"/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiDataWidth" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: This parameter is the width of a transmitted data unit in bit."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:da name="INVALID" type="XPath"
+                           expr=". = 8 or . = 16 or . = 32"
+                           false="SpiDataWidth must be one of 8 16 32"/>
+                      <a:a name="UUID"
+                           value="489b6f18-0751-4f6f-abba-69fd01c3d263"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=32"/>
+                        <a:tst expr="&gt;=1"/>
+                      </a:da>
+                      <a:a name="DEFAULT" value="8"/>
+                    </v:var>
+                    <v:var name="SpiEbMaxLength" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: This parameter contains the maximum size (number of data elements) of data buffers in case of EB Channels and only."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="f7e1fa61-01ab-4a3f-9d3e-d24e6608f4b7"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=65535"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiIbNBuffers" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: This parameter contains the maximum number of data buffers in case of IB Channels and only."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="e21b07c5-699f-4322-bfb5-e7c7cb38a5c8"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=65535"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiTransferStart" type="ENUMERATION">
+                      <a:a name="DESC"
+                           value="EN: This parameter defines the first starting bit for transmission."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="a4f16c36-0de4-4498-a1e6-71035113eb5c"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="RANGE">
+                        <a:v>LSB</a:v>
+                        <a:v>MSB</a:v>
+                      </a:da>
+                      <a:a name="DEFAULT" value="MSB"/>
+                    </v:var>
+                    <v:var name="SpiEnableFlip" type="BOOLEAN">
+                      <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                            EN: This parameter enable the SPI data flip mode.<br>
+                            <h1>Note</h1> <br>
+                            When SpiDataWidth = 16, 0xABCD->0xCDAB; <br>
+                            When SpiDataWidth = 32, 0xABCDEFGH->0xGHEFCDAB; <br>
+                          </html>]]>
+                        </a:v>
+                      </a:a>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:da name="EDITABLE" value="true"/>
+                      <a:a name="UUID"
+                           value="5164346f-f6ef-4555-95ab-cefb3aafffa7"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:a name="DEFAULT" value="false"/>
+                    </v:var>
+                    <v:var name="SpiDefaultData" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: The default data to be transmitted when (for internal buffer or external buffer) the pointer passed to Spi_WriteIB (for internal buffer) or to Spi_SetupEB (for external buffer) is NULL."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="OPTIONAL" value="true"/>
+                      <a:a name="UUID"
+                           value="34b9f44c-cb59-4304-abaa-68e8c5848678"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=4294967295"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                      <a:a name="DEFAULT" value="1"/>
+                    </v:var>
+                  </v:ctr>
+                </v:lst>
+                <v:lst name="SpiExternalDevice" type="MAP">
+                  <a:da name="MIN" value="1"/>
+                  <v:ctr name="SpiExternalDevice" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: The communication settings of an external device. Closely linked to SpiJob."/>
+                    <a:a name="UUID"
+                         value="90dc89af-88f3-418d-8b60-2ab4c5d098cc"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:var name="SpiBaudrate" type="FLOAT">
+                      <a:a name="DESC"
+                           value="EN: This parameter is the communication baudrate(Hz), The max rate is 25MHz"/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="561b78f6-328c-4c48-af0e-0331d178c065"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=Infinity"/>
+                        <a:tst expr="&gt;=1.0"/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiShiftClockIdleLevel" type="ENUMERATION">
+                      <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                            EN: This parameter defines the SPI data shift edge. Define SPI mode0~3 with the parameter SpiDataShiftEdge. <br>
+                            <h1>Note</h1> <br>
+                            Mode0: LOW + LEADING; <br>
+                            Mode1: LOW + TRAILING; <br>
+                            Mode2: HIGH + LEADING; <br>
+                            Mode3: HIGH + TRAILING; <br>
+                          </html>]]>
+                        </a:v>
+                      </a:a>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="58356044-bcec-446e-b3b7-aa2c6e634ab7"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="RANGE">
+                        <a:v>LOW</a:v>
+                        <a:v>HIGH</a:v>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiDataShiftEdge" type="ENUMERATION">
+                      <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                            EN: This parameter defines the SPI data shift edge. Define SPI mode0~3 with the parameter SpiShiftClockIdleLevel. <br>
+                            <h1>Note</h1> <br>
+                            Mode0: LOW + LEADING; <br>
+                            Mode1: LOW + TRAILING; <br>
+                            Mode2: HIGH + LEADING; <br>
+                            Mode3: HIGH + TRAILING; <br>
+                          </html>]]>
+                        </a:v>
+                      </a:a>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="f39ce900-ed0a-45ed-98be-25792fff3fcb"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="RANGE">
+                        <a:v>LEADING</a:v>
+                        <a:v>TRAILING</a:v>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiSlaveMode" type="BOOLEAN">
+                      <a:a name="DESC"
+                           value="EN: This parameter enabled when SPI slave used. If this parameter is enabled then parameter SpiPhyUnit must select SPIPhy5."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:da name="EDITABLE" value="true"/>
+                      <a:a name="UUID"
+                           value="5164346f-f6ef-4555-95ab-cefb3aafffa7"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:a name="DEFAULT" value="false"/>
+                      <a:da name="INVALID" type="XPath">
+                        <a:tst expr="((. ='true') and (//SpiLevelDelivered ='0'))"
+                          true="SpiSlaveMode error: Slave-spi working with asynchronous mode only. Please set SpiLevelDelivered=1 or 2."/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiHwUnit" type="ENUMERATION">
+                      <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                            EN: This parameter is the symbolic name to identify the HW SPI Hardware microcontroller peripheral allocated to this Job. <br>
+                            <h1>Note</h1> <br>
+                            CSIBn references the n-th logical unit configured in SpiPhyUnit container. For example: CSIB0 references the first logical unit
+                            (not the first SPIPhy0 HW unit).
+                          </html>]]>
+                        </a:v>
+                      </a:a>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="e04a420e-b1a9-4b64-9ed1-59f961f224eb"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="RANGE">
+                        <a:v>CSIB0</a:v>
+                        <a:v>CSIB1</a:v>
+                        <a:v>CSIB2</a:v>
+                        <a:v>CSIB3</a:v>
+                        <a:v>CSIB4</a:v>
+                        <a:v>CSIB5</a:v>
+                      </a:da>
+                      <a:da name="INVALID" type="XPath">
+                        <a:tst expr="number(substring-after(.,'CSIB')) &lt;=num:i(count(../../../../SpiDriver/SpiPhyUnit/*))-1"
+                          false="Invalid SpiHwUnit.Index after CSIB should be less than or equal to number of SpiDriver/SpiPhyUnit. For example: If only one SpiPhyUnit is configured in SpiDriver/SpiPhyUnit, then only CSIB0 can be used."/>
+                      </a:da>
+                    </v:var>
+                    <v:ctr name="SpiCsConfig" type="IDENTIFIABLE">
+                      <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                            EN: This container contains the configuration (parameters) about CS, when config spi master. <br>
+                            <h1>Note</h1> <br>
+                            Must config the pin as gpio in MCAL-PORT which pin used as spi-cs <br>
+                          </html>]]>
+                        </a:v>
+                      </a:a>
+                      <a:a name="UUID" value="0b7d8235-997c-4fe7-9823-d8ecabd9c25e"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:a name="OPTIONAL" value="true"/>
+                      <a:da name="EDITABLE" type="XPath">
+                        <a:tst expr="node:exists(../SpiSlaveMode) and ../SpiSlaveMode = 'false'"/>
+                      </a:da>
+                      <v:var name="SpiEnableCs" type="BOOLEAN">
+                        <a:a name="DESC"
+                             value="EN: This parameter enables or not the Chip Select handling functions. If this parameter is enabled then parameter SpiCsSelection further details the type of chip selection.Spi master needs to configure this item only"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="Link">VariantLinkTime</icc:v>
+                          <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="5164346f-f6ef-4555-95ab-cefb3aafffa7"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:a name="DEFAULT" value="false"/>
+                        <a:da name="EDITABLE" type="XPath">
+                          <a:tst expr="node:exists(../../SpiSlaveMode) and ../../SpiSlaveMode = 'false'"/>
+                        </a:da>
+                      </v:var>
+                      <v:var name="SpiCsIdentifier" type="STRING">
+                        <a:a name="DESC"
+                             value="EN: This parameter is the symbolic name to identify the Chip Select (CS) allocated to this Job."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                          <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                        <a:da name="EDITABLE" type="XPath">
+                          <a:tst expr="node:exists(../../SpiSlaveMode) and ../../SpiSlaveMode = 'false'"/>
+                          <a:tst expr="node:exists(../SpiEnableCs) and ../SpiEnableCs = 'true'"/>
+                        </a:da>
+                        <a:a name="UUID"
+                             value="52f09062-19c3-4f11-adc3-13046b50d9b9"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:a name="DEFAULT" value="PCS0"/>
+                      </v:var>
+                      <v:var name="SpiCsPolarity" type="ENUMERATION">
+                        <a:a name="DESC"
+                             value="EN: This parameter defines the active polarity of Chip Select."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="Link">VariantLinkTime</icc:v>
+                          <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:da name="EDITABLE" type="XPath">
+                          <a:tst expr="node:exists(../../SpiSlaveMode) and ../../SpiSlaveMode = 'false'"/>
+                          <a:tst expr="node:exists(../SpiEnableCs) and ../SpiEnableCs = 'true'"/>
+                        </a:da>
+                        <a:a name="UUID"
+                             value="40a34e21-d76c-4986-8688-4319eaa51e35"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="RANGE">
+                          <a:v>HIGH</a:v>
+                          <a:v>LOW</a:v>
+                        </a:da>
+                        <a:a name="DEFAULT" value="HIGH"/>
+                      </v:var>
+                      <v:var name="SpiCsSelection" type="ENUMERATION">
+                        <a:a name="DESC"
+                             value="EN: When the Chip select handling is enabled (see SpiEnableCs), then this parameter specifies if the chip select is handled automatically by Peripheral HW engine or via general purpose IO by Spi driver."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="Link">VariantLinkTime</icc:v>
+                          <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:a name="UUID"
+                             value="bca00ba0-7226-4e18-8aab-dd2069b434fa"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="DEFAULT" value="CS_VIA_GPIO"/>
+                        <a:da name="RANGE">
+                          <a:v>CS_VIA_GPIO</a:v>
+                          <a:v>CS_VIA_PERIPHERAL_ENGINE</a:v>
+                        </a:da>
+                        <a:a name="READONLY" value="true"/>
+                      </v:var>
+                      <!--v:var name="SpiTimeClk2Cs" type="FLOAT">
+                        <a:a name="DESC"
+                             value="EN: Timing between clock and chip select (in seconds) - This parameter allows to use a range of values from 0 up to 0.0001 seconds."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="Link">VariantLinkTime</icc:v>
+                          <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:da name="EDITABLE" type="XPath">
+                          <a:tst expr="node:exists(../../SpiSlaveMode) and ../../SpiSlaveMode = 'false'"/>
+                          <a:tst expr="node:exists(../SpiEnableCs) and ../SpiEnableCs = 'true'"/>
+                        </a:da>
+                        <a:a name="UUID"
+                             value="fee70c94-ead5-440a-8908-6243fba34c09"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="INVALID" type="Range">
+                          <a:tst expr="&lt;=0.0001"/>
+                          <a:tst expr="&gt;=0.0"/>
+                        </a:da>
+                        <a:a name="DEFAULT" value="0"/>
+                      </v:var!-->
+                      <v:var name="CsGpioGroup" type="INTEGER">
+                        <a:a name="DESC">
+                          <a:v>
+                            <![CDATA[EN:<html>
+                              EN: The Group of gpio which used for CS, Group1~3. <br>
+                              <h1>Note</h1> <br>
+                              1.Must config the pin as gpio in MCAL-PORT module which pin used as spi-cs.
+                              2.Please select gpio3_a31 used for cs-gpio when enable IPC-SPI in SpiPhyUnit.
+                            </html>]]>
+                          </a:v>
+                        </a:a>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                          <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:da name="EDITABLE" type="XPath">
+                          <a:tst expr="node:exists(../../SpiSlaveMode) and ../../SpiSlaveMode = 'false'"/>
+                          <a:tst expr="node:exists(../SpiEnableCs) and ../SpiEnableCs = 'true'"/>
+                        </a:da>
+                        <a:a name="UUID" value="39fc940b-02c5-4cfe-8993-d11e0736e617"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="INVALID" type="Range">
+                          <a:tst expr="&lt;=3"/>
+                          <a:tst expr="&gt;=1"/>
+                        </a:da>
+                        <a:a name="DEFAULT" value="1"/>
+                      </v:var>
+                      <v:var name="CsGpioOffset" type="INTEGER">
+                        <a:a name="DESC">
+                          <a:v>
+                            <![CDATA[EN:<html>
+                              EN: The offset of gpio which used for CS, Offset0~31. <br>
+                              <h1>Note</h1> <br>
+                              1.Must config the pin as gpio in MCAL-PORT module which pin used as spi-cs.
+                              2.Please select gpio3_a31 used for cs-gpio when enable IPC-SPI in SpiPhyUnit.
+                            </html>]]>
+                          </a:v>
+                        </a:a>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                          <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                        <a:da name="EDITABLE" type="XPath">
+                          <a:tst expr="node:exists(../../SpiSlaveMode) and ../../SpiSlaveMode = 'false'"/>
+                          <a:tst expr="node:exists(../SpiEnableCs) and ../SpiEnableCs = 'true'"/>
+                        </a:da>
+                        <a:a name="UUID" value="39fc940b-02c5-4cfe-8993-d11e0736e617"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="INVALID" type="Range">
+                          <a:tst expr="&lt;=31"/>
+                          <a:tst expr="&gt;=0"/>
+                        </a:da>
+                        <a:a name="DEFAULT" value="1"/>
+                      </v:var>
+                    </v:ctr>
+                  </v:ctr>
+                </v:lst>
+                <v:lst name="SpiJob" type="MAP">
+                  <a:da name="MIN" value="1"/>
+                  <v:ctr name="SpiJob" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: All data needed to configure one SPI-Job, amongst others the connection between the internal SPI unit and the special settings for an external device is done."/>
+                    <a:a name="UUID"
+                         value="f3dbad02-428c-4c1d-981e-954a9fed7b89"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <!--v:lst name="SpiJobNotification" type="MAP">
+                      <a:da name="MAX" value="1"/>
+                      <v:ctr name="SpiJobNotification" type="IDENTIFIABLE">
+                        <a:a name="DESC"
+                             value="EN: Config SpiJobStartNotification and SpiJobEndNotification."/>
+                        <a:a name="UUID"
+                             value="fb3859d5-7287-4df0-aec7-97e9419d3016"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <v:var name="SpiJobEndNotification" type="FUNCTION-NAME">
+                          <a:a name="DESC"
+                               value="EN: This parameter is a reference to a notification function. Called when Job end."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="Link">VariantLinkTime</icc:v>
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="OPTIONAL" value="true"/>
+                          <a:da name="DEFAULT" value="NULL_PTR"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="da76122d-68e8-4800-b098-ebdcc7cc79c6"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                        </v:var>
+                        <v:var name="SpiJobStartNotification" type="FUNCTION-NAME">
+                          <a:a name="DESC"
+                               value="EN: This parameter is a reference to a notification function. Called when Job start."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="Link">VariantLinkTime</icc:v>
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="OPTIONAL" value="true"/>
+                          <a:da name="DEFAULT" value="NULL_PTR"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="da76122d-68e8-4800-b098-ebdcc7cc79c6"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                        </v:var>
+                      </v:ctr>
+                    </v:lst-->
+                    <v:var name="SpiJobId" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: SPI Job ID, used as parameter in SPI API functions."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                      <a:a name="UUID"
+                           value="5899e56f-299c-42e3-866a-7505244c3141"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+					  <a:da name="DEFAULT" type="XPath" expr="node:fallback(node:current()/../@index,'0')"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=65535"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                      <a:da name="RANGE" type="XPath">
+                        <a:tst expr="(node:fallback( ., 0 ) &gt;= 0) and (node:fallback( ., 0 ) &lt; num:i(count(node:fallback( node:current()/../../*, 1 ))))"
+                         false="Value of SpiJobId is out of range: must be in range 0 to N-1 (N is number of configured Jobs). Use the Calc button to calculate correct default value"/>
+                        <a:tst expr="text:uniq(node:fallback( ../../*/SpiJobId, text:split('0') ), node:fallback( ., 1 ))"
+                         false="Duplicated value, SpiJobId must be unique across all Spi Jobs. Use the Calc button to calculate correct default value."/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiJobPriority" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: Priority set accordingly to SPI093: 0, lowest, 3, highest priority"/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="fc062009-283a-4972-ad36-9fd49719cb36"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=3"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiJobEndNotification" type="FUNCTION-NAME">
+                      <a:a name="DESC"
+                           value="EN: This parameter is a reference to a notification function. Called when Job end."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <!--a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/-->
+                      <a:a name="OPTIONAL" value="true"/>
+                      <a:da name="DEFAULT" value="NULL_PTR"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="da76122d-68e8-4800-b098-ebdcc7cc79c6"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="INVALID" type="XPath">
+                        <a:tst expr="((.='NULL') or (.='Null') or (.='false') or (.='FALSE') or (.='null') or (.='null_ptr') or (.='Null_Ptr'))"
+                          true="Invalid name of the SpiJobEndNotification. Must be valid C function name or NULL_PTR (i.e. an arbitrarily long sequence of digits, underscores, lowercase and uppercase Latin letters, that must begin with a non-digit character)."/>
+                        <a:tst expr="text:match(normalize-space(.),'^[_a-zA-Z]+[_0-9a-zA-Z]*$')"
+                          false="Invalid name of the SpiJobEndNotification. Must be valid C function name or NULL_PTR (i.e. an arbitrarily long sequence of digits, underscores, lowercase and uppercase Latin letters, that must begin with a non-digit character)."/>
+                      </a:da>
+                      <a:da name="EDITABLE" type="XPath">
+                        <a:tst expr="((../../../../SpiGeneral/SpiLevelDelivered ='1') or (../../../../SpiGeneral/SpiLevelDelivered ='2'))"/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiJobStartNotification" type="FUNCTION-NAME">
+                      <a:a name="DESC"
+                           value="EN: This parameter is a reference to a notification function. Called when Job start."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <!--a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/-->
+                      <a:a name="OPTIONAL" value="true"/>
+                      <a:da name="DEFAULT" value="NULL_PTR"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="da76122d-68e8-4800-b098-ebdcc7cc79c6"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="INVALID" type="XPath">
+                        <a:tst expr="((.='NULL') or (.='Null') or (.='false') or (.='FALSE') or (.='null') or (.='null_ptr') or (.='Null_Ptr'))"
+                          true="Invalid name of the SpiJobStartNotification. Must be valid C function name or NULL_PTR (i.e. an arbitrarily long sequence of digits, underscores, lowercase and uppercase Latin letters, that must begin with a non-digit character)."/>
+                        <a:tst expr="text:match(normalize-space(.),'^[_a-zA-Z]+[_0-9a-zA-Z]*$')"
+                          false="Invalid name of the SpiJobStartNotification. Must be valid C function name or NULL_PTR (i.e. an arbitrarily long sequence of digits, underscores, lowercase and uppercase Latin letters, that must begin with a non-digit character)."/>
+                      </a:da>
+                      <a:da name="EDITABLE" type="XPath">
+                        <a:tst expr="((../../../../SpiGeneral/SpiLevelDelivered ='1') or (../../../../SpiGeneral/SpiLevelDelivered ='2'))"/>
+                      </a:da>
+                    </v:var>
+                    <v:ref name="SpiDeviceAssignment" type="REFERENCE">
+                      <a:a name="DESC"
+                           value="EN: Reference to the external device used by this job"/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="UUID"
+                           value="d508de36-65fe-46ab-9d27-c62c71a40d7b"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="REF"
+                            value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiExternalDevice"/>
+                      <a:da name="INVALID" type="XPath">
+                         <a:tst expr="node:refvalid(.)" false="Invalid or empty reference."/>
+                      </a:da>
+                    </v:ref>
+                    <v:lst name="SpiChannelList" type="MAP">
+                      <a:da name="MIN" value="1"/>
+                      <v:ctr name="SpiChannelList" type="IDENTIFIABLE">
+                        <a:a name="DESC"
+                             value="EN: References to SPI channels and their order within the Job."/>
+                        <a:a name="UUID"
+                             value="fb3859d5-7287-4df0-aec7-97e9419d3016"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <v:var name="SpiChannelIndex" type="INTEGER">
+                          <a:a name="DESC"
+                               value="EN: This parameter specifies the order of Channels within the Job."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="Link">VariantLinkTime</icc:v>
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="98c14190-6443-4bc6-98b3-142a2efb1bc4"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+						  <a:da name="DEFAULT" type="XPath" expr="node:fallback(node:current()/../@index,'0')"/>
+                          <a:da name="INVALID" type="Range">
+                            <a:tst expr="&lt;=255"/>
+                            <a:tst expr="&gt;=0"/>
+                          </a:da>
+                          <a:da name="RANGE" type="XPath">
+                            <a:tst expr="(node:fallback( ., 0 ) &gt;= 0) and (node:fallback( ., 0 ) &lt; num:i(count(node:fallback( node:current()/../../../../../SpiChannel/*, 1 ))))"
+                             false="Value of SpiChannelIndex is out of range: must be in range 0 to N-1 (N is number of configured channels). Use the Calc button to calculate correct default value"/>
+                            <a:tst expr="text:uniq(node:fallback( ../../*/SpiChannelIndex, text:split('0') ), node:fallback( ., 1 ))"
+                             false="Duplicated value, SpiChannelIndex must be unique across all Spi channels. Use the Calc button to calculate correct default value."/>
+                          </a:da>
+                        </v:var>
+                        <v:ref name="SpiChannelAssignment" type="REFERENCE">
+                          <a:a name="DESC"
+                               value="EN: A job reference to a SPI channel."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="Link">VariantLinkTime</icc:v>
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="LOCAL"/>
+                          <a:a name="UUID"
+                               value="60b71b18-f376-4847-94d3-257f7644161c"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="REF"
+                                value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiChannel"/>
+                          <a:da name="INVALID" type="XPath">
+                             <a:tst expr="node:refvalid(.)" false="Invalid or empty reference."/>
+                          </a:da>
+                        </v:ref>
+                      </v:ctr>
+                    </v:lst>
+                  </v:ctr>
+                </v:lst>
+                <v:lst name="SpiSequence" type="MAP">
+                  <a:da name="MIN" value="1"/>
+                  <v:ctr name="SpiSequence" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: All data needed to configure one SPI-sequence"/>
+                    <a:a name="UUID"
+                         value="f684d6b4-23c7-4887-85b2-fda917d09d3b"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:var name="SpiInterruptibleSequence" type="BOOLEAN">
+                      <a:a name="DESC"
+                           value="EN: This parameter allows or not this Sequence to be suspended by another one."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="84887782-7690-4cee-86c5-4cd369ae35a4"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:a name="DEFAULT" value="false"/>
+                      <a:da name="INVALID" type="XPath">
+                        <a:tst expr="((. ='true') and (//SpiInterruptibleSeqAllowed ='false'))"
+                          true="SpiInterruptibleSequence error. Can't enable SpiInterruptibleSequence when SpiInterruptibleSeqAllowed is false."/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiSequenceId" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: SPI Sequence ID, used as parameter in SPI API functions."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="SCOPE" value="ECU"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                      <a:a name="UUID"
+                           value="7923b990-2536-468d-8104-3c5bcb23bd8a"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+					  <a:da name="DEFAULT" type="XPath" expr="node:fallback(node:current()/../@index,'0')"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=255"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                      <a:da name="RANGE" type="XPath">
+                        <a:tst expr="(node:fallback( ., 0 ) &gt;= 0) and (node:fallback( ., 0 ) &lt; num:i(count(node:fallback( node:current()/../../*, 1 ))))"
+                         false="Value of SpiSequenceId is out of range: must be in range 0 to N-1 (N is number of configured Sequences). Use the Calc button to calculate correct default value"/>
+                        <a:tst expr="text:uniq(node:fallback( ../../*/SpiSequenceId, text:split('0') ), node:fallback( ., 1 ))"
+                         false="Duplicated value, SpiSequenceId must be unique across all Spi Sequences. Use the Calc button to calculate correct default value."/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="SpiSeqEndNotification" type="FUNCTION-NAME">
+                      <a:a name="DESC"
+                           value="EN: This parameter is a reference to a notification function."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <!--a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/-->
+                      <a:a name="OPTIONAL" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="c879f8c8-3a10-4be7-9778-9b3cbecf0931"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="DEFAULT" value="NULL_PTR"/>
+                      <a:da name="INVALID" type="XPath">
+                        <a:tst expr="((.='NULL') or (.='Null') or (.='false') or (.='FALSE') or (.='null') or                 (.='null_ptr') or (.='Null_Ptr'))"
+                          true="Invalid name of the SpiSeqEndNotification. Must be valid C function name or NULL_PTR (i.e. an arbitrarily long sequence of digits, underscores, lowercase and uppercase Latin letters, that must begin with a non-digit character)."/>
+                        <a:tst expr="text:match(normalize-space(.),'^[_a-zA-Z]+[_0-9a-zA-Z]*$')"
+                          false="Invalid name of the SpiSeqEndNotification. Must be valid C function name or NULL_PTR (i.e. an arbitrarily long sequence of digits, underscores, lowercase and uppercase Latin letters, that must begin with a non-digit character)."/>
+                      </a:da>
+                      <a:da name="EDITABLE" type="XPath">
+                        <a:tst expr="((../../../../SpiGeneral/SpiLevelDelivered ='1') or (../../../../SpiGeneral/SpiLevelDelivered ='2'))"/>
+                      </a:da>
+                    </v:var>
+                    <v:lst name="SpiJobAssignment">
+                      <a:da name="MIN" value="1"/>
+                      <v:ref name="SpiJobAssignment" type="REFERENCE">
+                        <a:a name="DESC"
+                             value="EN: A sequence references several jobs, which are executed during a communication sequence"/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v mclass="Link">VariantLinkTime</icc:v>
+                          <icc:v mclass="PostBuild">VariantPostBuild</icc:v>
+                          <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                          <icc:v vclass="Link">VariantLinkTime</icc:v>
+                          <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="POSTBUILDVARIANTMULTIPLICITY" value="true"/>
+                        <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="UUID"
+                             value="618ba2c8-0e38-4a7f-bd5f-d7ade9f3c05e"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="REF"
+                              value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiJob"/>
+                        <a:da name="INVALID" type="XPath">
+                           <a:tst expr="node:refvalid(.)" false="Invalid or empty reference."/>
+                        </a:da>
+                      </v:ref>
+                    </v:lst>
+                  </v:ctr>
+                </v:lst>
+                <v:lst name="SpiPhyUnit" type="MAP">
+                  <a:da name="MIN" value="1"/>
+                  <a:da name="MAX" value="6"/>
+                  <v:ctr name="SpiPhyUnit" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: Config about hardware SPI unit"/>
+                    <a:a name="UUID"
+                         value="b8bc84e7-3db6-4304-b46f-2f1f6103560f"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:var name="SpiPhyUnitIndex" type="ENUMERATION">
+                      <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                            EN: Selects Which SPI hardware unit used.<br>
+                            <h1>Note</h1> <br>
+                            SPIPHY0 : SPI-M1 Master SPI<br>
+                            SPIPHY1 : SPI-M2 Master SPI<br>
+                            SPIPHY2 : SPI-M3 Master SPI<br>
+                            SPIPHY3 : SPI-M4 Master SPI<br>
+                            SPIPHY4 : SPI-M6 Master SPI<br>
+                            SPIPHY5 : SPI-S0 Slave SPI</h1>
+                          </html>]]>
+                        </a:v>
+                      </a:a>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="795cc003-4c45-4bea-a792-45155bb1b70c"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="RANGE">
+                        <a:v>SPIPhy0</a:v>
+                        <a:v>SPIPhy1</a:v>
+                        <a:v>SPIPhy2</a:v>
+                        <a:v>SPIPhy3</a:v>
+                        <a:v>SPIPhy4</a:v>
+                        <a:v>SPIPhy5</a:v>
+                      </a:da>
+                      <a:da name="INVALID" type="XPath">
+                        <a:tst expr="text:uniq(../../*/SpiPhyUnitIndex, .)" false="Duplicate physical SPI unit, Value of SpiPhyUnitIndex must be unique across all SpiPhyUnitIndex."/>
+                      </a:da>
+                    </v:var>
+					<v:var name="SpiEnableLoopback" type="BOOLEAN">
+                      <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                            EN: This parameter enable the SPI data loopback mode.<br>
+                            <h1>Note</h1> <br>
+                            The SPI master unit support loopback mode only. <br>
+                          </html>]]>
+                        </a:v>
+                      </a:a>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:da name="EDITABLE" value="true"/>
+                      <a:a name="UUID"
+                           value="5164346f-f6ef-4555-95ab-cefb3aafffa7"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:a name="DEFAULT" value="false"/>
+                    </v:var>
+                    <v:var name="SpiEnableHwDma" type="BOOLEAN">
+                      <a:a name="DESC"
+                           value="EN: Enable or disenable SPI hardware DMA."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:da name="EDITABLE" value="true"/>
+                      <a:a name="UUID"
+                           value="5164346f-f6ef-4555-95ab-cefb3aafffa7"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:a name="DEFAULT" value="false"/>
+                    </v:var>
+                    <v:var name="SpiEnableForIpc" type="BOOLEAN">
+                      <a:a name="DESC"
+                           value="EN: Enable or disenable SPI for IPC, used for communication A core with R5f. Please configure this item with caution, only one spi-phy can be used for IPC at the same time."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="Link">VariantLinkTime</icc:v>
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:da name="EDITABLE" value="true"/>
+                      <a:a name="UUID"
+                           value="5164346f-f6ef-4555-95ab-cefb3aafffa7"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:a name="DEFAULT" value="false"/>
+                      <a:da name="INVALID" type="XPath">
+                        <a:tst expr="(. ='false') or ((. ='true') and (text:uniq(../../*/SpiEnableForIpc, .)))" false="SpiEnableForIpc error: only one spi-phy can be used for IPC at the same time."/>
+                      </a:da>
+                    </v:var>
+                  </v:ctr>
+                </v:lst>
+              </v:ctr>
+              <v:ctr name="SpiGeneral" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: General configuration settings for SPI-Handler"/>
+                <a:a name="UUID" value="0b7d8235-997c-4fe7-9823-d8ecabd9c25e"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="READONLY" value="TRUE"/>
+                <v:var name="SpiCancelApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Switches the Spi_Cancel function ON or OFF."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="722f8c6d-fa88-42c9-9111-96299ce3e349"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="SpiChannelBuffersAllowed" type="INTEGER">
+                  <a:a name="DESC">
+                    <a:v>
+                      <![CDATA[EN:<html>
+                        EN: Selects the SPI Handler/Driver Channel Buffers usage allowed<br>
+                        <h1>Note</h1> <br>
+                        When SpiChannelBuffersAllowed = 0; SpiChannelType should be IB <br>
+                        When SpiChannelBuffersAllowed = 1; SpiChannelType should be EB <br>
+                        When SpiChannelBuffersAllowed = 2; SpiChannelType can be IB or EB </h1>
+                      </html>]]>
+                    </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="39fc940b-02c5-4cfe-8993-d11e0736e617"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=2"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:a name="DEFAULT" value="2"/>
+                </v:var>
+                <v:var name="SpiDevErrorDetect" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Switches the development error detection and notification on or off."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="4db6766e-40bc-4ec8-952e-9b4104ac3e00"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="true"/>
+                </v:var>
+                <v:var name="SpiHwStatusApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Switches the Spi_GetHWUnitStatus function ON or OFF."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="6f61fe81-460a-4557-a0c6-54ace384aca2"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="true"/>
+                </v:var>
+                <v:var name="SpiInterruptibleSeqAllowed" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Switches the Interruptible Sequences handling functionality ON or OFF."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="f85ffbd8-40f9-4762-9066-270437c5deb2"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                  <a:da name="INVALID" type="XPath">
+                    <a:tst expr="((. ='true') and (../SpiLevelDelivered ='0'))"
+                      true="SpiInterruptibleSeqAllowed error. Can't enable SpiInterruptibleSeqAllowed when SpiLevelDelivered is 0. Because synchronous communication is blocked."/>
+                  </a:da>
+                </v:var>
+                <v:var name="SpiLevelDelivered" type="INTEGER">
+                  <a:a name="DESC">
+                    <a:v>
+                      <![CDATA[EN:<html>
+                        Selects the SPI Handler/Driver level of scalable functionality that is available and delivered.
+                        <h1>Note</h1> <br>
+                        Level 0 Only Simple Synchronous Behavior <br>
+                        Level 1 Basic Asynchronous Behaviour <br>
+                        Level 2 Enhanced Behaviour </h1>
+                      </html>]]>
+                    </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="9e7b4512-14f4-49ba-a6d8-002962a773cb"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=2"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                  <a:a name="DEFAULT" value="2"/>
+                </v:var>
+                <v:var name="SpiSupportConcurrentSyncTransmit" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Specifies whether concurrent Spi_SyncTransmit() calls for different sequences shall be configurable."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="e618cf3e-5156-47f5-8b8d-a29b264d5d23"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:a name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="SpiVersionInfoApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Switches the Spi_GetVersionInfo function ON or OFF."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="6ffbdaf7-5e49-43ce-95de-e438d638b90e"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="true"/>
+                </v:var>
+                <v:var name="SpiMainFunctionPeriod" type="FLOAT">
+                  <a:a name="DESC"
+                       value="EN: This parameter defines the cycle time of the function Spi_MainFunction_Handling in seconds. The parameter is not used by the driver it self, but it is used by upper layer."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantLinkTime</icc:v>
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="OPTIONAL" value="true"/>
+                  <a:a name="UUID"
+                       value="184e737e-64f7-4179-a945-0a90eeecbb72"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="0.01"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;Infinity"/>
+                    <a:tst expr="&gt;0.0"/>
+                  </a:da>
+                </v:var>
+                <v:ref name="SpiClkSrcRef" type="REFERENCE">
+                  <a:a name="DESC"
+                       value="EN: Spi hardware module clk source(defined in module MCU). Please select ClkRefPnt_SafeSer_Clk, Such as /Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/ClkRefPnt_SafeSer_Clk"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="Link">VariantLinkTime</icc:v>
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID"
+                       value="fccbd023-68e8-4788-9a63-55736b3fe3f2"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="REF"
+                        value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint"/>
+                  <a:da name="INVALID" type="XPath">
+                     <a:tst expr="node:refvalid(.)" false="Invalid or empty reference."/>
+                  </a:da>
+                </v:ref>
+              </v:ctr>
+              <v:ctr name="SpiPublishedInformation" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: Container holding all SPI specific published information parameters"/>
+                <a:a name="UUID" value="c5ceeacc-d7d6-4147-a047-e89afbb87aa6"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="READONLY" value="TRUE"/>
+                <v:var name="SpiMaxHwUnit" type="INTEGER_LABEL">
+                  <a:a name="DESC"
+                       value="EN: Number of different SPI hardware microcontroller peripherals (units/busses) available and handled by this SPI Handler/Driver module."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PublishedInformation">VariantLinkTime</icc:v>
+                    <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                    <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="732ef4a7-d91e-4b5c-b9f2-51fb7900c375"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="6"/>
+                </v:var>
+              </v:ctr>
+                        <!-- /** @implements CommonPublishedInformation_Object */ -->
+          <v:ctr name="CommonPublishedInformation" type="IDENTIFIABLE">
+              <a:a name="DESC">
+                  <a:v>
+                      <![CDATA[EN:<html>
+                          Common container, aggregated by all modules.
+                          It contains published information about vendor and versions.
+                      </html>]]>
+                  </a:v>
+              </a:a>
+              <a:a name="UUID" value="ECUC:7ce530a5-c167-4b47-bf15-e7c9ea78565b"/>
+
+              <!-- /** @implements ArReleaseMajorVersion_Object */ -->
+              <v:var name="ArReleaseMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Major Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c1f007ac-a12d-49fd-80c2-eb8328b59357"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ArReleaseMinorVersion_Object */ -->
+              <v:var name="ArReleaseMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Minor Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e698d771-96d1-41e8-ba9c-0f4341dd8f64"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+
+              <!-- /** @implements ArReleaseRevisionVersion_Object */ -->
+              <v:var name="ArReleaseRevisionVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Revision Version" />
+                  <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                              Revision version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:0892af18-ceff-45c9-a5fb-7999b22f52de"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ModuleId_Object */ -->
+              <v:var name="ModuleId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Module ID of this module from Module List.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:81cd2ad7-7c67-4262-be5f-517ce13c8516"/>
+                  <a:da name="DEFAULT" value="104"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=104"/>
+                      <a:tst expr="&lt;=104"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwMajorVersion_Object */ -->
+              <v:var name="SwMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c14bc4bf-ebe3-4489-9108-91e28380b5b1"/>
+                  <a:da name="DEFAULT" value="1"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=1"/>
+                      <a:tst expr="&lt;=1"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwMinorVersion_Object */ -->
+              <v:var name="SwMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:eb2c4547-d471-4378-b998-6cc14ffcf3ec"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwPatchVersion_Object */ -->
+              <v:var name="SwPatchVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Patch level version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e31d8850-337e-40cb-8008-f452d065ab45"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements VendorApiInfix_Object */ -->
+              <v:var name="VendorApiInfix" type="STRING_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                            In driver modules which can be instantiated several times on a single ECU, BSW00347 requires that the name of APIs is extended by the VendorId and a vendor specific name.
+                              This parameter is used to specify the vendor specific name. In total, the Implementation specific name is generated as follows:
+                              &lt;ModuleName&gt;_&gt;VendorId&gt;_&lt;VendorApiInfix&gt;&lt;Api name from SWS&gt;.
+                              E.g. assuming that the VendorId of the implementor is 123 and the implementer chose a VendorApiInfix of "v11r456" a api name
+                              Can_Write defined in the SWS will translate to Can_123_v11r456Write.
+                              This parameter is mandatory for all modules with upper multiplicity &gt;
+                              1. It shall not be used for modules with upper multiplicity =1.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:5ee47667-23be-4e7e-af43-68392fc22b7f"/>
+                  <a:da name="DEFAULT" value=""/>
+              </v:var>
+              <!-- /** @implements VendorId_Object */ -->
+              <v:var name="VendorId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Vendor ID of the dedicated implementation of this module according to the AUTOSAR vendor list.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:f83f88e6-bee6-4d6e-8589-6c3de27564de"/>
+                  <a:da name="DEFAULT" value="212"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=212"/>
+                      <a:tst expr="&lt;=212"/>
+                  </a:da>
+              </v:var>
+          </v:ctr>
+              <d:ref type="REFINED_MODULE_DEF"
+                     value="ASPath:/AUTOSAR/EcucDefs/Spi"/>
+            </v:ctr>
+          </d:chc>
+          <d:chc name="myEcuParameterDefinition" type="AR-ELEMENT"
+                 value="ECU_PARAMETER_DEFINITION">
+            <d:ctr type="AR-ELEMENT">
+              <a:a name="DEF"
+                   value="ASPath:/AR_PACKAGE_SCHEMA/ECU_PARAMETER_DEFINITION"/>
+              <d:lst name="MODULE_REF">
+                <d:ref type="MODULE_REF" value="ASPath:/EcucDefs/Spi"/>
+              </d:lst>
+            </d:ctr>
+          </d:chc>
+        </d:lst>
+      </d:ctr>
+    </d:lst>
+  </d:ctr>
+
+</datamodel>

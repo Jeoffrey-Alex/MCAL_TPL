@@ -1,0 +1,106 @@
+
+Name: generate/include/Dwmac_Ip_PBcfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421941448413883407420072065181241817065161493063825
+ 5457749352607526170347523780185862251755348683520531
+
+Name: generate/include/Eth_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423171029727634156923937730499493067429338507238914
+ 8622593402980262154066080975965060252977878432788277
+
+Name: generate/include/Dwmac_Ip_Device_Registers.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425575633535778762897285762426301548242593424721230
+ 4348552804206537923104171710186795358875986914196237
+
+Name: generate/src/Dwmac_Ip_PBcfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594748355155561301115299525568353923139814333722041180
+ 415998983394658453016320814977562436580754217511179583
+
+Name: config/Eth.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422789495231483048120150461500455587890764859509875
+ 2184402864323842044272621691275829026638756095658728
+
+Name: generate_swcd/swcd/Eth_Bswmd.arxml
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425352112793930125277060546641889551238843149229100
+ 8109576881685421194037485523201495233978904328213528
+
+Name: generate/src/Dwmac_Ip_Cfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377423749531757618261377520259367671244037595750328562
+ 0764063824781675749563858775733514125291412941697247
+
+Name: generate/include/Eth_PBcfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426473466537727282740421611334775584491108646683046
+ 4855058681325206221797832276161608662607816189334137
+
+Name: generate/include/Dwmac_Ip_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426843654996780019390229320105496250055632968451424
+ 7216692711504464225064426188733913365009984376684026
+
+Name: generate/src/Eth_Ipw_PBcfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594773963207664344224079269318310088521206650437696720
+ 352230989139287023862360002494733530517004367411228225
+
+Name: generate/include/Eth_Ipw_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377421946452119888947506950189289969160869518344805911
+ 2519040518168586336737567762633724701183954744885590
+
+Name: generate/include/Eth_Ipw_PBcfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377424605472271426589557865947966475191616398871579396
+ 0393137751034290457394662207004192527197287890308293
+
+Name: autosar/Eth.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422638617344828603774805659263171791201355141143167
+ 5138444401412990006991423262455157264082241264329465
+
+Name: generate/include/Dwmac_Ip_Features.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377420775738876742890490977761194110933365734748575369
+ 6779982268126141795588454115102485249132243391793669
+
+Name: generate/src/Eth_PBcfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 74155374890368522552371241390467202246875856613381788425990
+ 04091617624807262431801393108328567897797038247066581477
+

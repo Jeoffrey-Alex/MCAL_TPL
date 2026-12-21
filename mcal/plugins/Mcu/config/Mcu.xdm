@@ -1,0 +1,2408 @@
+<?xml version='1.0'?>
+<datamodel version="8.0"
+           xmlns="http://www.tresos.de/_projects/DataModel2/18/root.xsd"
+           xmlns:a="http://www.tresos.de/_projects/DataModel2/18/attribute.xsd"
+           xmlns:v="http://www.tresos.de/_projects/DataModel2/06/schema.xsd"
+           xmlns:d="http://www.tresos.de/_projects/DataModel2/06/data.xsd">
+
+  <d:ctr type="AUTOSAR" factory="autosar"
+         xmlns:ad="http://www.tresos.de/_projects/DataModel2/08/admindata.xsd"
+         xmlns:ce="http://www.tresos.de/_projects/DataModel2/18/childenable.xsd"
+         xmlns:cd="http://www.tresos.de/_projects/DataModel2/08/customdata.xsd"
+         xmlns:f="http://www.tresos.de/_projects/DataModel2/14/formulaexpr.xsd"
+         xmlns:icc="http://www.tresos.de/_projects/DataModel2/08/implconfigclass.xsd"
+         xmlns:mt="http://www.tresos.de/_projects/DataModel2/11/multitest.xsd"
+         xmlns:variant="http://www.tresos.de/_projects/DataModel2/11/variant.xsd">
+    <d:lst type="TOP-LEVEL-PACKAGES">
+      <d:ctr name="EcucDefs" type="AR-PACKAGE">
+        <d:lst type="ELEMENTS">
+          <d:chc name="Mcu" type="AR-ELEMENT" value="MODULE-DEF">
+            <v:ctr type="MODULE-DEF">
+              <a:a name="ADMIN-DATA" type="ADMIN-DATA">
+                <ad:ADMIN-DATA>
+                  <ad:DOC-REVISIONS>
+                    <ad:DOC-REVISION>
+                      <ad:REVISION-LABEL>4.4.0</ad:REVISION-LABEL>
+                      <ad:ISSUED-BY>AUTOSAR</ad:ISSUED-BY>
+                    </ad:DOC-REVISION>
+                  </ad:DOC-REVISIONS>
+                </ad:ADMIN-DATA>
+              </a:a>
+              <a:a name="DESC"
+                   value="EN: Configuration of the Mcu (Microcontroller Unit) module."/>
+              <a:a name="LOWER-MULTIPLICITY" value="1"/>
+              <a:a name="POSTBUILDVARIANTSUPPORT" value="true"/>
+              <a:a name="RELEASE" value="asc:4.4.0"/>
+              <a:a name="UPPER-MULTIPLICITY" value="1"/>
+              <a:a name="UUID" value="edfc7dfc-5b4c-415f-a01b-0f5122d5a637"/>
+              <v:var name="POST_BUILD_VARIANT_USED" type="BOOLEAN">
+                <a:a name="DESC"
+                     value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+                <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                     type="IMPLEMENTATIONCONFIGCLASS">
+                  <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                  <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                </a:a>
+                <a:a name="LABEL" value="Post Build Variant Used"/>
+                <a:a name="ORIGIN" value="EB"/>
+                <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                <a:a name="UUID" value="c543e958-a1c4-4432-8222-1968e39e326a"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="false"/>
+                <a:da name="READONLY" value="FALSE"/>
+                <a:da name="TOOLTIP"
+                      value="Indicates whether a module implementation has or plans to have (i.e., introduced at link or post-build time) new post-build variation points."/>
+              </v:var>
+              <v:var name="IMPLEMENTATION_CONFIG_VARIANT" type="ENUMERATION">
+                <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                     type="IMPLEMENTATIONCONFIGCLASS">
+                  <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                  <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                </a:a>
+                <a:a name="LABEL" value="Config Variant"/>
+                <a:a name="UUID" value="0b96da97-23fb-4bc7-8ea8-a0721cb98a9a"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <a:da name="DEFAULT" value="VariantPostBuild"/>
+                <a:da name="RANGE">
+                  <a:v>VariantPostBuild</a:v>
+                  <a:v>VariantPreCompile</a:v>
+                </a:da>
+              </v:var>
+              <v:ctr name="McuGeneralConfiguration" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: This container contains the configuration (parameters) of the MCU driver."/>
+                <a:a name="UUID" value="a767039a-b385-4bdc-b848-ca4d9d405a42"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:var name="McuDevErrorDetect" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Switches the development error detection and notification on or off."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="302315a4-cce5-46dc-bfd9-7a8f1778c441"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="McuGetRamStateApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Pre-processor switch to enable/disable the API Mcu_GetRamState."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="7fe749e3-2496-4c03-9cda-25a70b069383"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+		  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+                <v:var name="McuInitClock" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: If this parameter is set to FALSE, the clock initialization has to be disabled from the MCU driver. This concept applies when there are some write once clock registers and a bootloader is present. If this parameter is set to TRUE, the MCU driver is responsible of the clock initialization."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="89aacdf9-5fe5-47dd-8e96-3767726d329a"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="true"/>
+                </v:var>
+                <v:var name="McuNoPll" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: This parameter shall be set True, if the H/W does not have a PLL or the PLL circuitry is enabled after the power on without S/W intervention. In this case MCU_DistributePllClock has to be disabled and  MCU_GetPllStatus has to return MCU_PLL_STATUS_UNDEFINED. Otherwise this parameters has to be set False"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="951461a9-b8aa-4341-932b-af2097bc9bf9"/>
+                  <a:da name="DEFAULT" value="false"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                </v:var>
+                <v:var name="McuPerformResetApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Pre-processor switch to enable / disable the use of the function Mcu_PerformReset()"/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+		  <a:da name="DEFAULT" value="false"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                </v:var>
+                <v:var name="McuVersionInfoApi" type="BOOLEAN">
+                  <a:a name="DESC"
+                       value="EN: Pre-processor switch to enable / disable the API to read out the modules version information."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="2c14ad3c-c66b-464f-b547-3a5e63756b20"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="false"/>
+                </v:var>
+              </v:ctr>
+              <v:ctr name="McuModuleConfiguration" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: This container contains the configuration (parameters) of the MCU driver"/>
+                <a:a name="UUID" value="60d71623-675c-48ac-be8f-14b0f0bfe3e5"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:var name="McuClockSrcFailureNotification" type="ENUMERATION">
+                  <a:a name="DESC"
+                       value="EN: Enables/Disables clock failure notification. In case this feature is not supported by HW the setting should be disabled."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="e1bb0e1a-4fc5-41d4-b857-b1128e2f9aaf"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="DEFAULT" value="DISABLED"/>
+                  <a:da name="RANGE">
+                    <a:v>DISABLED</a:v>
+                    <a:v>ENABLED</a:v>
+                  </a:da>
+				  <a:a name="READONLY" value="true"/>
+                </v:var>
+                <v:var name="McuNumberOfMcuModes" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: This parameter shall represent the number of Modes available for the MCU."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="397fa598-640d-4f71-b26f-4716e233207e"/>
+		  <a:da name="DEFAULT" type="XPath">
+	                <a:tst expr="num:i( count( node:fallback( ../McuModeSettingConf/*, num:i(1) ) ) )"/>
+	          </a:da>
+		  <a:da name="RANGE" type="XPath">
+	                <a:tst expr="node:fallback( ., num:i(1)) = num:i( count( node:fallback( ../McuModeSettingConf/*, num:i(1))) )"
+	                    false="The value for the McuNumberOfMcuModes must match with the McuModeSettingConf. For calculating the correct value use the CALCULATE button"/>
+	          </a:da>
+                  <a:a name="__ORIGIN" value="Axera"/>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=255"/>
+                    <a:tst expr="&gt;=1"/>
+                  </a:da>
+                </v:var>
+                <v:var name="McuRamSectors" type="INTEGER">
+                  <a:a name="DESC"
+                       value="EN: This parameter shall represent the number of RAM sectors available for the MCU."/>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                       type="IMPLEMENTATIONCONFIGCLASS">
+                    <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                    <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="UUID" value="fab64cb2-76f0-482f-9751-6a7878f5404e"/>
+                  <a:a name="__ORIGIN" value="Axera"/>
+		  <a:da name="DEFAULT" type="XPath">
+                        <a:tst expr="num:i( count( node:fallback( ../McuRamSectorSettingConf/*, num:i(1))))"/>
+                  </a:da>
+                  <a:da name="RANGE" type="XPath">
+                        <a:tst expr="node:fallback( ., num:i(1)) = num:i( count( node:fallback( ../McuRamSectorSettingConf/*, num:i(1))) )"
+                            false="The value for the McuRamSector must match with the McuRamSectorSettingConf. For calculating the correct value use the CALCULATE button"/>
+                  </a:da>
+                  <a:da name="INVALID" type="Range">
+                    <a:tst expr="&lt;=4294967295"/>
+                    <a:tst expr="&gt;=0"/>
+                  </a:da>
+                </v:var>
+
+
+                  <v:var name="McuResetSetting" type="INTEGER">
+                    <a:a name="DESC">
+	                <a:v>
+	                    <![CDATA[EN:<html>
+	                        This parameters applies to the function Mcu_PerformReset(), which performs a microcontroller reset using the hardware feature of the microcontroller.
+	                         Note: This parameter is not used by the current Implementation.
+	                        Software Reset occurs when Mcu_PerformReset() function is called.
+	                        This parameter is not used.
+	                    </html>]]>
+	                </a:v>
+	            </a:a>
+	            <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+	                <icc:v class="PreCompile">VariantPreCompile</icc:v>
+	                <icc:v class="PreCompile">VariantPostBuild</icc:v>
+	            </a:a>
+	            <a:a name="OPTIONAL" value="true"/>
+	            <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+	            <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+	            <a:a name="SCOPE" value="LOCAL"/>
+	            <a:a name="LABEL" value="Reset Setting"/>
+	            <a:a name="UUID" value="ECUC:e08ef2cd-2270-4f5f-88ba-a0db83b0c3f2"/>
+	            <a:da name="DEFAULT" value="1"/>
+	            <a:da name="INVALID" type="Range">
+	                <a:tst expr="&lt;=255"/>
+	                <a:tst expr="&gt;=1"/>
+	            </a:da>
+                  </v:var>
+
+                <v:lst name="McuClockSettingConfig" type="MAP">
+                  <a:da name="MIN" value="1"/>
+                  <v:ctr name="McuClockSettingConfig" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: This container contains the configuration (parameters) for the Clock settings of the MCU.  Please see MCU031 for more information on the MCU clock settings."/>
+                    <a:a name="UUID"
+                         value="80aaa798-04af-456f-9b93-b1a38c61badd"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:var name="McuClockSettingId" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: The Id of this McuClockSettingConfig to be used as argument for the API call &quot;Mcu_InitClock&quot;."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+		      <a:a name="POSTBUILDVARIANTVALUE" value="false"/>
+                      <a:da name="DEFAULT" type="XPath"  expr="num:i( node:fallback( node:current()/../@index, num:i(0)))"/>
+                      <a:a name="UUID"
+                           value="edccd30f-50c9-4194-bd63-d9ca30d732da"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=255"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+		      <a:da name="RANGE" type="XPath">
+                        <a:tst expr="text:uniq(node:fallback(../../*/McuClockSettingId, text:split('1 2 3')), node:fallback(., 0))"
+                            false="Duplicated value, McuClockSettingId must be unique across McuClockSettingConf. Use the Calculate button to calculate correct default value."/>
+                        <a:tst expr="node:fallback(., 0) &lt; count(node:fallback(../../*, 1))"
+                            false="Value out of range: must be in range 0 to N-1 (N is number of configured clock setting). Use the Calculate button to calculate correct default value."/>
+                    </a:da>
+                    </v:var>
+
+					<v:var name="ClkSafe24mEn" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the 24M clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland 24M Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafe24mSel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland 24M Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath" expr="ecu:get('MCU.Safe24MClkSource.Default')"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafe24mDiv" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland 24M Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="1"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafe24mFreq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland 24M Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafe24mSel,'0')='SAFE_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafe24mDiv, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafe24mSel,'0')='SAFE_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafe24mDiv, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+					<v:var name="ClkSafe8mEn" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the 8M clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland 8M Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="true"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafe8mSel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland 8M Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath" expr="ecu:get('MCU.Safe8MClkSource.Default')"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafe8mDiv" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland 8M Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="1"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafe8mFreq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland 8M Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafe8mSel,'0')='SAFE_FAB_PLL_8M')) *
+								(
+									8000000 div
+									(node:fallback(../ClkSafe8mDiv, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafe8mSel,'0')='SAFE_FAB_PLL_8M')) *
+								(
+									8000000 div
+									(node:fallback(../ClkSafe8mDiv, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+					<v:var name="ClkSafeR5fEn" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the R5f clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland R5f Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeR5fSel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland R5f Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="SAFE_FAB_PLL_600M"/>
+						  <a:da name="RANGE" type="XPath" expr="ecu:list('MCU.SafeR5fClkSource.List')"/>
+						  <a:da name="EDITABLE" type="XPath" expr="node:exists(../ClkSafeR5fEn) and ../ClkSafeR5fEn = 'true'"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeR5fDiv" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland R5f Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="2"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeR5fFreq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland R5f Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafeR5fSel,'0')='SAFE_FAB_PLL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeR5fDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeR5fSel,'0')='SAFE_FAB_PLL_600M')) *
+								(
+									600000000 div
+									(node:fallback(../ClkSafeR5fDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeR5fSel,'0')='SAFE_FAB_PLL_800M')) *
+								(
+									800000000 div
+									(node:fallback(../ClkSafeR5fDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeR5fSel,'0')='SAFE_RPLL_996M')) *
+								(
+									996000000 div
+									(node:fallback(../ClkSafeR5fDiv, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafeR5fSel,'0')='SAFE_FAB_PLL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeR5fDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeR5fSel,'0')='SAFE_FAB_PLL_600M')) *
+								(
+									600000000 div
+									(node:fallback(../ClkSafeR5fDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeR5fSel,'0')='SAFE_FAB_PLL_800M')) *
+								(
+									800000000 div
+									(node:fallback(../ClkSafeR5fDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeR5fSel,'0')='SAFE_RPLL_996M')) *
+								(
+									996000000 div
+									(node:fallback(../ClkSafeR5fDiv, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+					<v:var name="ClkSafeFosuEn" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the Fosu clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Fosu Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="true"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeFosuSel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Fosu Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="MAIN_XTAL_24M"/>
+						  <a:da name="RANGE" type="XPath" expr="ecu:list('MCU.SafeFosuClkSource.List')"/>
+						  <a:da name="EDITABLE" type="XPath" expr="node:exists(../ClkSafeFosuEn) and ../ClkSafeFosuEn = 'true'"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeFosuDiv" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Fosu Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="1"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeFosuFreq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Fosu Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafeFosuSel,'0')='ROSC_CLK')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeFosuDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeFosuSel,'0')='MAIN_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeFosuDiv, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafeFosuSel,'0')='ROSC_CLK')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeFosuDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeFosuSel,'0')='MAIN_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeFosuDiv, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+					<v:var name="ClkSafeQspiEn" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the Qspi clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Qspi Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="true"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeQspiSel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Qspi Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="SAFE_FAB_PLL_24M"/>
+						  <a:da name="RANGE" type="XPath" expr="ecu:list('MCU.SafeQspiClkSource.List')"/>
+						  <a:da name="EDITABLE" type="XPath" expr="node:exists(../ClkSafeQspiEn) and ../ClkSafeQspiEn = 'true'"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeQspiDiv" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Qspi Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="1"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeQspiFreq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Qspi Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafeQspiSel,'0')='SAFE_FAB_PLL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeQspiDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeQspiSel,'0')='SAFE_FAB_PLL_200M')) *
+								(
+									200000000 div
+									(node:fallback(../ClkSafeQspiDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeQspiSel,'0')='SAFE_FAB_PLL_300M')) *
+								(
+									300000000 div
+									(node:fallback(../ClkSafeQspiDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeQspiSel,'0')='SAFE_FAB_PLL_400M')) *
+								(
+									400000000 div
+									(node:fallback(../ClkSafeQspiDiv, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafeQspiSel,'0')='SAFE_FAB_PLL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeQspiDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeQspiSel,'0')='SAFE_FAB_PLL_200M')) *
+								(
+									200000000 div
+									(node:fallback(../ClkSafeQspiDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeQspiSel,'0')='SAFE_FAB_PLL_300M')) *
+								(
+									300000000 div
+									(node:fallback(../ClkSafeQspiDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeQspiSel,'0')='SAFE_FAB_PLL_400M')) *
+								(
+									400000000 div
+									(node:fallback(../ClkSafeQspiDiv, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+					<v:var name="ClkSafeGpioEn" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the Gpio clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Gpio Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="true"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeGpioSel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Gpio Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="SAFE_XTAL_24M"/>
+						  <a:da name="RANGE" type="XPath" expr="ecu:list('MCU.SafeGpioClkSource.List')"/>
+						  <a:da name="EDITABLE" type="XPath" expr="node:exists(../ClkSafeGpioEn) and ../ClkSafeGpioEn = 'true'"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeGpioDiv" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Gpio Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="1"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeGpioFreq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Gpio Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafeGpioSel,'0')='SAFE_FAKE_32K')) *
+								(
+									32000 div
+									(node:fallback(../ClkSafeGpioDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeGpioSel,'0')='SAFE_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeGpioDiv, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafeGpioSel,'0')='SAFE_FAKE_32K')) *
+								(
+									32000 div
+									(node:fallback(../ClkSafeGpioDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeGpioSel,'0')='SAFE_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeGpioDiv, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+					<v:var name="ClkSafeTmr0En" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the Tmr0 clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Tmr0 Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="true"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeTmr0Sel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Tmr0 Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="SAFE_XTAL_24M"/>
+						  <a:da name="RANGE" type="XPath" expr="ecu:list('MCU.SafeTmr0ClkSource.List')"/>
+						  <a:da name="EDITABLE" type="XPath" expr="node:exists(../ClkSafeTmr0En) and ../ClkSafeTmr0En = 'true'"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeTmr0Div" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Tmr0 Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="1"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeTmr0Freq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Tmr0 Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafeTmr0Sel,'0')='SAFE_FAKE_32K')) *
+								(
+									32000 div
+									(node:fallback(../ClkSafeTmr0Div, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeTmr0Sel,'0')='SAFE_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeTmr0Div, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafeTmr0Sel,'0')='SAFE_FAKE_32K')) *
+								(
+									32000 div
+									(node:fallback(../ClkSafeTmr0Div, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeTmr0Sel,'0')='SAFE_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeTmr0Div, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+					<v:var name="ClkSafeTmr1En" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the Tmr1 clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Tmr1 Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="true"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeTmr1Sel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Tmr1 Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="SAFE_XTAL_24M"/>
+						  <a:da name="RANGE" type="XPath" expr="ecu:list('MCU.SafeTmr1ClkSource.List')"/>
+						  <a:da name="EDITABLE" type="XPath" expr="node:exists(../ClkSafeTmr1En) and ../ClkSafeTmr1En = 'true'"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeTmr1Div" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Tmr1 Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="1"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeTmr1Freq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Tmr1 Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafeTmr1Sel,'0')='SAFE_FAKE_32K')) *
+								(
+									32000 div
+									(node:fallback(../ClkSafeTmr1Div, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeTmr1Sel,'0')='SAFE_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeTmr1Div, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafeTmr1Sel,'0')='SAFE_FAKE_32K')) *
+								(
+									32000 div
+									(node:fallback(../ClkSafeTmr1Div, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeTmr1Sel,'0')='SAFE_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeTmr1Div, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+					<v:var name="ClkSafeWdtEn" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the Wdt clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Wdt Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="true"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeWdtSel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Wdt Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="SAFE_XTAL_24M"/>
+						  <a:da name="RANGE" type="XPath" expr="ecu:list('MCU.SafeWdtClkSource.List')"/>
+						  <a:da name="EDITABLE" type="XPath" expr="node:exists(../ClkSafeWdtEn) and ../ClkSafeWdtEn = 'true'"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeWdtDiv" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Wdt Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="1"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeWdtFreq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Wdt Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafeWdtSel,'0')='SAFE_FAKE_32K')) *
+								(
+									32000 div
+									(node:fallback(../ClkSafeWdtDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeWdtSel,'0')='SAFE_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeWdtDiv, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafeWdtSel,'0')='SAFE_FAKE_32K')) *
+								(
+									32000 div
+									(node:fallback(../ClkSafeWdtDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeWdtSel,'0')='SAFE_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeWdtDiv, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+					<v:var name="ClkSafeSerEn" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the Ser clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Ser Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="true"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeSerSel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Ser Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="SAFE_FAB_PLL_24M"/>
+						  <a:da name="RANGE" type="XPath" expr="ecu:list('MCU.SafeSerClkSource.List')"/>
+						  <a:da name="EDITABLE" type="XPath" expr="node:exists(../ClkSafeSerEn) and ../ClkSafeSerEn = 'true'"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeSerDiv" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Ser Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="1"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeSerFreq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland Ser Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafeSerSel,'0')='SAFE_FAB_PLL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeSerDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeSerSel,'0')='SAFE_FAB_PLL_100M')) *
+								(
+									100000000 div
+									(node:fallback(../ClkSafeSerDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeSerSel,'0')='SAFE_FAB_PLL_200M')) *
+								(
+									200000000 div
+									(node:fallback(../ClkSafeSerDiv, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafeSerSel,'0')='SAFE_FAB_PLL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeSerDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeSerSel,'0')='SAFE_FAB_PLL_100M')) *
+								(
+									100000000 div
+									(node:fallback(../ClkSafeSerDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeSerSel,'0')='SAFE_FAB_PLL_200M')) *
+								(
+									200000000 div
+									(node:fallback(../ClkSafeSerDiv, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+					<v:var name="ClkSafeCanPeEn" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the CanPe clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland CanPe Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="true"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeCanPeSel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland CanPe Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="SAFE_FAB_PLL_80M"/>
+						  <a:da name="RANGE" type="XPath" expr="ecu:list('MCU.SafeCanPeClkSource.List')"/>
+						  <a:da name="EDITABLE" type="XPath" expr="node:exists(../ClkSafeCanPeEn) and ../ClkSafeCanPeEn = 'true'"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeCanPeDiv" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland CanPe Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="1"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeCanPeFreq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland CanPe Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafeCanPeSel,'0')='SAFE_FAB_PLL_20M')) *
+								(
+									20000000 div
+									(node:fallback(../ClkSafeCanPeDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeCanPeSel,'0')='SAFE_FAB_PLL_40M')) *
+								(
+									40000000 div
+									(node:fallback(../ClkSafeCanPeDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeCanPeSel,'0')='SAFE_FAB_PLL_80M')) *
+								(
+									80000000 div
+									(node:fallback(../ClkSafeCanPeDiv, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafeCanPeSel,'0')='SAFE_FAB_PLL_20M')) *
+								(
+									20000000 div
+									(node:fallback(../ClkSafeCanPeDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeCanPeSel,'0')='SAFE_FAB_PLL_40M')) *
+								(
+									40000000 div
+									(node:fallback(../ClkSafeCanPeDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeCanPeSel,'0')='SAFE_FAB_PLL_80M')) *
+								(
+									80000000 div
+									(node:fallback(../ClkSafeCanPeDiv, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+					<v:var name="ClkSafeEphyRefEn" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the EphyRef clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland EphyRef Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="true"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeEphyRefSel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland EphyRef Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="SAFE_EPLL_125M"/>
+						  <a:da name="RANGE" type="XPath" expr="ecu:list('MCU.SafeEphyRefClkSource.List')"/>
+						  <a:da name="EDITABLE" type="XPath" expr="node:exists(../ClkSafeEphyRefEn) and ../ClkSafeEphyRefEn = 'true'"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeEphyRefDiv" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland EphyRef Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="1"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeEphyRefFreq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland EphyRef Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafeEphyRefSel,'0')='SAFE_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeEphyRefDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeEphyRefSel,'0')='SAFE_EPLL_25M')) *
+								(
+									25000000 div
+									(node:fallback(../ClkSafeEphyRefDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeEphyRefSel,'0')='SAFE_EPLL_50M')) *
+								(
+									50000000 div
+									(node:fallback(../ClkSafeEphyRefDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeEphyRefSel,'0')='SAFE_EPLL_125M')) *
+								(
+									125000000 div
+									(node:fallback(../ClkSafeEphyRefDiv, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafeEphyRefSel,'0')='SAFE_XTAL_24M')) *
+								(
+									24000000 div
+									(node:fallback(../ClkSafeEphyRefDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeEphyRefSel,'0')='SAFE_EPLL_25M')) *
+								(
+									25000000 div
+									(node:fallback(../ClkSafeEphyRefDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeEphyRefSel,'0')='SAFE_EPLL_50M')) *
+								(
+									50000000 div
+									(node:fallback(../ClkSafeEphyRefDiv, 1 ))
+								)
+								+
+								( number( node:fallback(../ClkSafeEphyRefSel,'0')='SAFE_EPLL_125M')) *
+								(
+									125000000 div
+									(node:fallback(../ClkSafeEphyRefDiv, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+					<v:var name="ClkSafeEmacPtpEn" type="BOOLEAN">
+						  <a:a name="DESC"
+							   value="EN: switch to enable / disable the EmacPtp clock"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland EmacPtp Clock Enable"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="true"/>
+						  <a:da name="EDITABLE" value="true"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeEmacPtpSel" type="ENUMERATION">
+						  <a:a name="DESC"
+							   value="EN: Clock source select"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland EmacPtp Clock Source"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath" expr="ecu:get('MCU.SafeEmacPtpClkSource.Default')"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeEmacPtpDiv" type="INTEGER">
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland EmacPtp Clock divider"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" value="2"/>
+						  <a:da name="EDITABLE" value="false"/>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+					<v:var name="ClkSafeEmacPtpFreq" type="FLOAT">
+						  <a:a name="DESC"
+							   value="EN: Clock frequency"/>
+						  <a:a name="IMPLEMENTATIONCONFIGCLASS"
+							   type="IMPLEMENTATIONCONFIGCLASS">
+							<icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+							<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+						  </a:a>
+						  <a:a name="LABEL" value="SafetyIsland EmacPtp Clock Frequency"/>
+						  <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+						  <a:a name="SCOPE" value="LOCAL"/>
+						  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+						  <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+						  <a:a name="UUID" value="be6ad092-27d0-443e-8e47-829fca9085b9"/>
+						  <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								( number( node:fallback(../ClkSafeEmacPtpSel,'0')='SAFE_FAB_PLL_100M')) *
+								(
+									100000000 div
+									(node:fallback(../ClkSafeEmacPtpDiv, 1 ))
+								)
+							)
+							"/>
+						  </a:da>
+						  <a:a name="RANGE" type="XPath">
+							<a:tst expr="
+							( . =
+								( number( node:fallback(../ClkSafeEmacPtpSel,'0')='SAFE_FAB_PLL_100M')) *
+								(
+									100000000 div
+									(node:fallback(../ClkSafeEmacPtpDiv, 1 ))
+								)
+							)
+							"
+							false="Please press the button to calculate the value automatically."/>
+						</a:a>
+						  <a:a name="__ORIGIN" value="Axera"/>
+					</v:var>
+
+                    <v:lst name="McuClockReferencePoint" type="MAP">
+                      <a:da name="MIN" value="1"/>
+                      <v:ctr name="McuClockReferencePoint" type="IDENTIFIABLE">
+                        <a:a name="DESC"
+                             value="EN: This container defines a reference point in the Mcu Clock tree. It defines the frequency which then can be used by other modules as an input value. Lower multiplicity is 1, as even in the simplest case (only one frequency is used), there is one frequency to be defined."/>
+                        <a:a name="UUID"
+                             value="1cc56461-2592-44ba-9a02-c5f47794b3db"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+
+						<v:var name="McuClockFrequencySelect" type="ENUMERATION">
+							<a:a name="LABEL" value="Mcu Clock Frequency Select" />
+							<a:a name="DESC">
+								<a:v>
+									<![CDATA[EN:<html>
+										List containing the available clock refference points.<p/>
+									</html>]]>
+								</a:v>
+							</a:a>
+							<a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+								<icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+								<icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+							</a:a>
+							<a:a name="__ORIGIN" value="Axera"/>
+							<a:a name="SYMBOLICNAMEVALUE" value="false"/>
+							<a:a name="SCOPE" value="LOCAL"/>
+							<a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+							<a:a name="UUID" value="ECUC:4914debe-4457-4e20-b6ed-651aeb13cc42"/>
+							<a:da name="DEFAULT" value="Safe24M"/>
+							<a:da name="RANGE">
+								<a:v>Safe24M</a:v>
+								<a:v>Safe8M</a:v>
+								<a:v>SafeFosu</a:v>
+								<a:v>SafeQspi</a:v>
+								<a:v>SafeGpio</a:v>
+								<a:v>SafeTmr0</a:v>
+								<a:v>SafeTmr1</a:v>
+								<a:v>SafeWdt</a:v>
+								<a:v>SafeSer</a:v>
+								<a:v>SafeCanPe</a:v>
+								<a:v>SafeEphyRef</a:v>
+								<a:v>SafeEmacPtp</a:v>
+								<a:v>SafeR5f</a:v>
+							</a:da>
+						</v:var>
+
+						<v:var name="McuClockReferencePointFrequency"
+                               type="FLOAT">
+                          <a:a name="DESC"
+                               value="EN: This is the frequency for the specific instance of the McuClockReferencePoint container. It shall be given in Hz."/>
+                          <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                               type="IMPLEMENTATIONCONFIGCLASS">
+                            <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                            <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                          </a:a>
+						  <a:a name="LABEL" value="Mcu Clock Reference Point Frequency"/>
+                          <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                          <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                          <a:a name="SCOPE" value="ECU"/>
+                          <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                          <a:a name="UUID"
+                               value="78d3e52e-a1bb-4273-9fc6-74a2f10c8c62"/>
+                          <a:a name="__ORIGIN" value="Axera"/>
+                          <a:da name="DEFAULT" type="XPath">
+							<a:tst expr="
+							(
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'Safe24M') ) ) *
+									( ( node:fallback(../../../ClkSafe24mFreq, 0 ) ) )
+								) +
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'Safe8M') ) ) *
+									( ( node:fallback(../../../ClkSafe8mFreq, 0) ) )
+								) +
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeFosu') ) ) *
+									( ( node:fallback(../../../ClkSafeFosuFreq, 0) ) )
+								) +
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeQspi') ) ) *
+									( ( node:fallback(../../../ClkSafeQspiFreq, 0) ) )
+								) +
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeGpio') ) ) *
+									( ( node:fallback(../../../ClkSafeGpioFreq, 0) ) )
+								) +
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeTmr0') ) ) *
+									( ( node:fallback(../../../ClkSafeTmr0Freq, 0) ) )
+								) +
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeTmr1') ) ) *
+									( ( node:fallback(../../../ClkSafeTmr1Freq, 0) ) )
+								) +
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeWdt') ) ) *
+									( ( node:fallback(../../../ClkSafeWdtFreq, 0) ) )
+								) +
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeSer') ) ) *
+									( ( node:fallback(../../../ClkSafeSerFreq, 0) ) )
+								) +
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeCanPe') ) ) *
+									( ( node:fallback(../../../ClkSafeCanPeFreq, 0) ) )
+								) +
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeEphyRef') ) ) *
+									( ( node:fallback(../../../ClkSafeEphyRefFreq, 0) ) )
+								)+
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeEmacPtp') ) ) *
+									( ( node:fallback(../../../ClkSafeEmacPtpFreq, 0) ) )
+								) +
+								(
+									( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeR5f') ) ) *
+									( ( node:fallback(../../../ClkSafeR5fFreq, 0) ) )
+								)
+							)
+							"/>
+						</a:da>
+						<a:a name="RANGE" type="XPath">
+							<a:tst expr="
+								(
+									. =
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'Safe24M') ) ) *
+										( ( node:fallback(../../../ClkSafe24mFreq, 0 ) ) )
+									) +
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'Safe8M') ) ) *
+										( ( node:fallback(../../../ClkSafe8mFreq, 0) ) )
+									) +
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeFosu') ) ) *
+										( ( node:fallback(../../../ClkSafeFosuFreq, 0) ) )
+									) +
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeQspi') ) ) *
+										( ( node:fallback(../../../ClkSafeQspiFreq, 0) ) )
+									) +
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeGpio') ) ) *
+										( ( node:fallback(../../../ClkSafeGpioFreq, 0) ) )
+									) +
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeTmr0') ) ) *
+										( ( node:fallback(../../../ClkSafeTmr0Freq, 0) ) )
+									) +
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeTmr1') ) ) *
+										( ( node:fallback(../../../ClkSafeTmr1Freq, 0) ) )
+									) +
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeWdt') ) ) *
+										( ( node:fallback(../../../ClkSafeWdtFreq, 0) ) )
+									) +
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeSer') ) ) *
+										( ( node:fallback(../../../ClkSafeSerFreq, 0) ) )
+									) +
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeCanPe') ) ) *
+										( ( node:fallback(../../../ClkSafeCanPeFreq, 0) ) )
+									) +
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeEphyRef') ) ) *
+										( ( node:fallback(../../../ClkSafeEphyRefFreq, 0) ) )
+									) +
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeEmacPtp') ) ) *
+										( ( node:fallback(../../../ClkSafeEmacPtpFreq, 0) ) )
+									) +
+									(
+										( ( number( node:fallback( ../McuClockFrequencySelect, 'Safe24M') = 'SafeR5f') ) ) *
+										( ( node:fallback(../../../ClkSafeR5fFreq, 0) ) )
+									)
+								)
+							"
+						false="Please press the button to calculate the value automatically."/>
+						</a:a>
+                        </v:var>
+                      </v:ctr>
+                    </v:lst>
+                  </v:ctr>
+                </v:lst>
+                <v:lst name="McuDemEventParameterRefs" type="MAP">
+                  <a:da name="MAX" value="0"/>
+                  <v:ctr name="McuDemEventParameterRefs" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter&apos;s DemEventId symbolic value. The MCU not spuuort this configuration."/>
+                    <a:a name="UUID"
+                         value="16024941-6933-4a02-8c83-f90a9c0a61ac"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:lst name="MCU_E_CLOCK_FAILURE">
+                      <a:da name="MAX" value="1"/>
+                      <v:ref name="MCU_E_CLOCK_FAILURE" type="REFERENCE">
+                        <a:a name="DESC"
+                             value="EN: Reference to configured DEM event to report &quot;Clock source failure&quot;."/>
+                        <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                             type="IMPLEMENTATIONCONFIGCLASS">
+                          <icc:v mclass="PreCompile">VariantPostBuild</icc:v>
+                          <icc:v mclass="PreCompile">VariantPreCompile</icc:v>
+                          <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                          <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                        </a:a>
+                        <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                        <a:a name="REQUIRES-SYMBOLIC-NAME-VALUE" value="true"/>
+                        <a:a name="SCOPE" value="LOCAL"/>
+                        <a:a name="UUID"
+                             value="6dca1dab-cf24-4356-b17e-a2e3c1419cc6"/>
+                        <a:a name="__ORIGIN" value="Axera"/>
+                        <a:da name="REF"
+                              value="ASPathDataOfSchema:/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"/>
+                      </v:ref>
+                    </v:lst>
+                  </v:ctr>
+                </v:lst>
+                <v:lst name="McuModeSettingConf" type="MAP">
+                  <a:da name="MIN" value="1"/>
+                  <v:ctr name="McuModeSettingConf" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: This container contains the configuration (parameters) for the Mode setting of the MCU."/>
+                    <a:a name="UUID"
+                         value="5f4af62a-ecd6-4e37-bee1-91a674fecfa6"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:var name="McuMode" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: The parameter represents the MCU Mode settings. Only 'RUN = 0' mode is supported"/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PreCompile">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                      <a:a name="UUID"
+                           value="e987f3ee-fe9e-4077-a2da-901ff4ee4671"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=0"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                    </v:var>
+                  </v:ctr>
+                </v:lst>
+                <v:lst name="McuRamSectorSettingConf" type="MAP">
+                  <v:ctr name="McuRamSectorSettingConf" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: This container contains the configuration (parameters) for the RAM Sector setting. Please see MCU030 for more information on RAM sec-tor settings."/>
+                    <a:a name="UUID"
+                         value="d4c34603-80ac-4acd-88ed-6d7a697c6c71"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+
+		    <v:var name="McuRamSectorId" type="INTEGER">
+	                    <a:a name="DESC">
+	                        <a:v>
+	                            <![CDATA[EN:<html>
+	                                This parameter shall represent the ID of the MCU RAM Sector configuration.
+	                            </html>]]>
+	                        </a:v>
+	                    </a:a>
+	                    <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+	                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+	                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+	                    </a:a>
+	                    <a:a name="LABEL" value="RAM Sector ID"/>
+	                    <a:a name="__ORIGIN" value="Axera"/>
+	                    <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+	                    <a:a name="SCOPE" value="LOCAL"/>
+	                    <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+	                    <a:a name="UUID" value="ECUC:78e8ef0f-9658-4510-be5f-c6ebe8a2f5a5"/>
+	                    <a:da name="DEFAULT" type="XPath" expr="node:fallback(node:current()/../@index, num:i(0))"/>
+	                    <a:da name="RANGE" type="XPath">
+	                        <a:tst expr="text:uniq(node:fallback(../../*/McuRamSectorId, text:split('1 2 3')), node:fallback(., 0))"
+	                            false="Duplicated value, McuRamSectorId ID must be unique across McuRamSectorSettingConf. Use the Calculate button to calculate correct default value."/>
+	                        <a:tst expr="node:fallback(., 0) &lt; count(node:fallback(../../*, 1))"
+	                            false="Value out of range: must be in range 0 to N-1 (N is number of configured RAM Sector setting). Use the Calculate button to calculate correct default value."/>
+	                    </a:da>
+	                    <a:a name="INVALID" type="Range">
+	                        <a:tst expr="&lt;=4294967295"/>
+	                        <a:tst expr="&gt;=0"/>
+	                    </a:a>
+	            </v:var>
+
+                    <v:var name="McuRamDefaultValue" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: This parameter shall represent the Data pre-setting to be initialized"/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="f1aafd04-78ce-4535-bd62-da191f19b883"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+		      <a:a name="LABEL" value="RAM Default Value"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=255"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="McuRamSectionBaseAddress" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: This parameter shall represent the MCU RAM section base address. The address must be aligned to 4 bytes."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+		      <a:a name="LABEL" value="RAM Section Base Address"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="0bfbe59f-e49f-4434-b537-0ae36c6e13ac"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="RANGE" type="XPath">
+                        <a:tst expr="(node:fallback(., 1) mod 4) != 0"
+                            true="The Ram base address must be 4 byte alligned."/>
+                    </a:da>
+                    </v:var>
+                    <v:var name="McuRamSectionSize" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: This parameter represents the MCU RAM Section size in bytes."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                      <a:a name="UUID"
+                           value="0ac9d429-f8a7-4c9f-9f6d-6a9d6ad79144"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+		      <a:da name="DEFAULT" value="1024"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=4294967295"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+		      <a:da name="INVALID" type="XPath">
+                        <a:tst expr="(node:fallback(., 1024) mod 4) !=0" true="The Ram size must be 4 byte alligned."/>
+                      </a:da>
+                    </v:var>
+                    <v:var name="McuRamSectionWriteSize" type="INTEGER">
+                      <a:a name="DESC"
+                           value="EN: This parameter shall define the size in bytes of data which can be written into RAM at once. The ram write size is currently restricted to {1, 2, 4, 8} bytes."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PostBuild">VariantPostBuild</icc:v>
+                        <icc:v vclass="PreCompile">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="POSTBUILDVARIANTVALUE" value="true"/>
+                      <a:a name="SCOPE" value="LOCAL"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+		      <a:a name="LABEL" value="RAM Section Write Size"/>
+                      <a:a name="UUID"
+                           value="0a1600f2-b65c-41d7-8a04-39c1404fb38b"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="DEFAULT" value="4"/>
+                      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=4294967295"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+		      <a:da name="INVALID" type="XPath">
+                        <a:tst expr="( num:i(node:fallback(../McuRamSectionSize, 1024)) mod num:i(node:fallback(., 4)) ) != 0" true="The McuRamSectionWriteSize must divide McuRamSectionSize (i.e. McuRamSectionSize must be a multiple of McuRamSectionWriteSize)."/>
+                        <a:tst expr="
+                            (
+                                ( num:i(node:fallback(., 8)) != 1 ) and
+                                ( num:i(node:fallback(., 8)) != 2 ) and
+                                ( num:i(node:fallback(., 8)) != 4 ) and
+                                ( num:i(node:fallback(., 8)) != 8 )
+                            )"
+                                true="The ram write size is currently restricted to {1, 2, 4, 8} bytes."/>
+                      </a:da>
+                    </v:var>
+                  </v:ctr>
+                </v:lst>
+              </v:ctr>
+              <v:ctr name="McuPublishedInformation" type="IDENTIFIABLE">
+                <a:a name="DESC"
+                     value="EN: Container holding all MCU specific published information parameters"/>
+                <a:a name="UUID" value="7819d6fc-3db3-48b0-8cd3-f20e704da907"/>
+                <a:a name="__ORIGIN" value="Axera"/>
+                <v:lst name="McuResetReasonConf" type="MAP">
+                  <a:da name="MIN" value="9"/>
+				  <a:da name="MAX" value="9"/>
+                  <v:ctr name="McuResetReasonConf" type="IDENTIFIABLE">
+                    <a:a name="DESC"
+                         value="EN: This container contains the configuration for the different type of reset reason that can be retrieved from Mcu_GetResetReason Api."/>
+                    <a:a name="UUID"
+                         value="28dc6314-fad9-4764-a5e8-d0d38f815f56"/>
+                    <a:a name="__ORIGIN" value="Axera"/>
+                    <v:var name="McuResetReason" type="INTEGER_LABEL">
+                      <a:a name="DESC"
+                           value="EN: The parameter represents the different type of reset that a Micro supports. This parameter is referenced by the parameter EcuMResetReason in the ECU State manager module."/>
+                      <a:a name="IMPLEMENTATIONCONFIGCLASS"
+                           type="IMPLEMENTATIONCONFIGCLASS">
+                        <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                        <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                      </a:a>
+                      <a:a name="ORIGIN" value="AUTOSAR_ECUC"/>
+                      <a:a name="SCOPE" value="ECU"/>
+                      <a:a name="SYMBOLICNAMEVALUE" value="true"/>
+                      <a:a name="UUID"
+                           value="ee3631cb-cf18-402d-bc9f-d18a01220e70"/>
+                      <a:a name="__ORIGIN" value="Axera"/>
+                      <a:da name="DEFAULT" type="XPath" expr="string(text:split('0 1 2 3 4 5 6 7 8')[var:set('idx',position()) and normalize-space(text:split('MCU_POWER_ON_RESET MCU_SW_RESET MCU_FOSU_RESET MCU_FCU_RESET MCU_WATCHDOG4_RESET MCU_WATCHDOG5_RESET MCU_THM_RESET MCU_LBIST_RESET MCU_MULTIPLE_RESET_REASON')[position() = $idx]) = name(node:fallback(node:current()/..,''))])"/>
+		      <a:da name="INVALID" type="Range">
+                        <a:tst expr="&lt;=255"/>
+                        <a:tst expr="&gt;=0"/>
+                      </a:da>
+                    </v:var>
+                  </v:ctr>
+                </v:lst>
+              </v:ctr>
+			            <!-- /** @implements CommonPublishedInformation_Object */ -->
+          <v:ctr name="CommonPublishedInformation" type="IDENTIFIABLE">
+              <a:a name="DESC">
+                  <a:v>
+                      <![CDATA[EN:<html>
+                          Common container, aggregated by all modules.
+                          It contains published information about vendor and versions.
+                      </html>]]>
+                  </a:v>
+              </a:a>
+              <a:a name="UUID" value="ECUC:7ce530a5-c167-4b47-bf15-e7c9ea78565b"/>
+
+              <!-- /** @implements ArReleaseMajorVersion_Object */ -->
+              <v:var name="ArReleaseMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Major Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c1f007ac-a12d-49fd-80c2-eb8328b59357"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ArReleaseMinorVersion_Object */ -->
+              <v:var name="ArReleaseMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Minor Version" />
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e698d771-96d1-41e8-ba9c-0f4341dd8f64"/>
+                  <a:da name="DEFAULT" value="4"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=4"/>
+                      <a:tst expr="&lt;=4"/>
+                  </a:da>
+              </v:var>
+
+              <!-- /** @implements ArReleaseRevisionVersion_Object */ -->
+              <v:var name="ArReleaseRevisionVersion" type="INTEGER_LABEL">
+                  <a:a name="LABEL" value="Ar Release Revision Version" />
+                  <a:a name="DESC">
+                        <a:v>
+                          <![CDATA[EN:<html>
+                              Revision version number of AUTOSAR specification on which the appropriate implementation is based on. <p/>
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:0892af18-ceff-45c9-a5fb-7999b22f52de"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements ModuleId_Object */ -->
+              <v:var name="ModuleId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Module ID of this module from Module List.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:81cd2ad7-7c67-4262-be5f-517ce13c8516"/>
+                  <a:da name="DEFAULT" value="101"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=101"/>
+                      <a:tst expr="&lt;=101"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwMajorVersion_Object */ -->
+              <v:var name="SwMajorVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Major version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:c14bc4bf-ebe3-4489-9108-91e28380b5b1"/>
+                  <a:da name="DEFAULT" value="1"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=1"/>
+                      <a:tst expr="&lt;=1"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwMinorVersion_Object */ -->
+              <v:var name="SwMinorVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Minor version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:eb2c4547-d471-4378-b998-6cc14ffcf3ec"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements SwPatchVersion_Object */ -->
+              <v:var name="SwPatchVersion" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Patch level version number of the vendor specific implementation of the module. The numbering is vendor specific.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:e31d8850-337e-40cb-8008-f452d065ab45"/>
+                  <a:da name="DEFAULT" value="0"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=0"/>
+                      <a:tst expr="&lt;=0"/>
+                  </a:da>
+              </v:var>
+              <!-- /** @implements VendorApiInfix_Object */ -->
+              <v:var name="VendorApiInfix" type="STRING_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                            In driver modules which can be instantiated several times on a single ECU, BSW00347 requires that the name of APIs is extended by the VendorId and a vendor specific name.
+                              This parameter is used to specify the vendor specific name. In total, the Implementation specific name is generated as follows:
+                              &lt;ModuleName&gt;_&gt;VendorId&gt;_&lt;VendorApiInfix&gt;&lt;Api name from SWS&gt;.
+                              E.g. assuming that the VendorId of the implementor is 123 and the implementer chose a VendorApiInfix of "v11r456" a api name
+                              Can_Write defined in the SWS will translate to Can_123_v11r456Write.
+                              This parameter is mandatory for all modules with upper multiplicity &gt;
+                              1. It shall not be used for modules with upper multiplicity =1.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:5ee47667-23be-4e7e-af43-68392fc22b7f"/>
+                  <a:da name="DEFAULT" value=""/>
+              </v:var>
+              <!-- /** @implements VendorId_Object */ -->
+              <v:var name="VendorId" type="INTEGER_LABEL">
+                  <a:a name="DESC">
+                      <a:v>
+                          <![CDATA[EN:<html>
+                              Vendor ID of the dedicated implementation of this module according to the AUTOSAR vendor list.
+                              Note: Implementation Specific Parameter
+                          </html>]]>
+                      </a:v>
+                  </a:a>
+                  <a:a name="IMPLEMENTATIONCONFIGCLASS" type="IMPLEMENTATIONCONFIGCLASS">
+                      <icc:v vclass="PublishedInformation">VariantPostBuild</icc:v>
+                      <icc:v vclass="PublishedInformation">VariantPreCompile</icc:v>
+                  </a:a>
+                  <a:a name="ORIGIN" value="Axera"/>
+                  <a:a name="SYMBOLICNAMEVALUE" value="false"/>
+                  <a:a name="SCOPE" value="LOCAL"/>
+                  <a:a name="UUID" value="ECUC:f83f88e6-bee6-4d6e-8589-6c3de27564de"/>
+                  <a:da name="DEFAULT" value="212"/>
+                  <a:da name="INVALID" type="Range">
+                      <a:tst expr="&gt;=212"/>
+                      <a:tst expr="&lt;=212"/>
+                  </a:da>
+              </v:var>
+          </v:ctr>
+              <d:ref type="REFINED_MODULE_DEF"
+                     value="ASPath:/AUTOSAR/EcucDefs/Mcu"/>
+            </v:ctr>
+          </d:chc>
+          <d:chc name="myEcuParameterDefinition" type="AR-ELEMENT"
+                 value="ECU_PARAMETER_DEFINITION">
+            <d:ctr type="AR-ELEMENT">
+              <a:a name="DEF"
+                   value="ASPath:/AR_PACKAGE_SCHEMA/ECU_PARAMETER_DEFINITION"/>
+              <d:lst name="MODULE_REF">
+                <d:ref type="MODULE_REF" value="ASPath:/EcucDefs/Mcu"/>
+              </d:lst>
+            </d:ctr>
+          </d:chc>
+        </d:lst>
+      </d:ctr>
+    </d:lst>
+  </d:ctr>
+
+</datamodel>

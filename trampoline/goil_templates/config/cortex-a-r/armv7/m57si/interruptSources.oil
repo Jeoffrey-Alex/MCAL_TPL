@@ -1,0 +1,8 @@
+/*
+ * Interrupt sources of the M57 Safety Island target.
+ * ARM_TIMER is the OS tick, under the name the generic cortex-a-r config requires.
+ */
+ENUM [
+  ARM_TIMER,     /* 0 : OS tick, TMR32_6 (GIC ID 63) */
+  MAILBOX_CORE0  /* 1 : mailbox interrupt of core 0, IRQ_NUM_SAFETY_MAILBOX1_3 (GIC ID 72) */
+] SOURCE;

@@ -1,0 +1,50 @@
+
+Name: autosar/Crypto.epd
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422750045577976976176766553541234764626803499669488
+ 9316275814957767603256695755826493517419686022807852
+
+Name: generate/src/Crypto_Cfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 28964594753620106531534616867993834856316728426793169704112
+ 015166794183706288465350379888281094438026043330956772
+
+Name: generate/src/Crypto_She_Cfg.c
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377426468764993382008500685253237394710901950619487625
+ 6591886845254779724950310141168863733819657860459589
+
+Name: config/Crypto.xdm
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425696302902757308222227267215616638208372398206909
+ 3694690795511051428667953080257548151709692956408681
+
+Name: generate/include/Crypto_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425587636420487626700048320809987351816522562525653
+ 3467182143134136030780393956873775283953736809267540
+
+Name: generate_swcd/swcd/Crypto_Bswmd.arxml
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377422631729006932579000499189404102220488052649280984
+ 7212208332172424950932199905899196963325620722430088
+
+Name: generate/include/Crypto_She_Cfg.h
+SignatureKeyID: Axera
+SignatureKeyProviderID: dreisoft.tresos.launcher2.CryptoKeyProvider
+SignatureAlgorithmID: DSA
+Signature: 11313377425110370608891223564430862858250953796659932132675
+ 3800652303152969569036713243073448696585251365349534
+
