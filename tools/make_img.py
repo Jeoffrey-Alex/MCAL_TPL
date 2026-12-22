@@ -2,7 +2,10 @@
 Sign the build output of mcal_tpl (MCAL + Trampoline) for flashing on the
 AXERA M57 Safety Island.
 
-    mcal_tbl.bin  ->  mcal_tpl_signed.img   (written next to the .bin by default)
+    mcal_tpl.bin  ->  mcal_tpl_signed.img   (written next to the .bin by default)
+
+With no -i it signs the bin that setup/New-McalTplProject.ps1 + SES build:
+    ../segger/Output/Debug/Exe/mcal_tpl.bin
 
 Self-contained: the SDK files it needs are in ./sdk next to this script, in the same
 layout as the SDK "package/build/build" folder:
@@ -15,17 +18,18 @@ are needed. --sdk <SDK>/package/build/build uses a full SDK instead of ./sdk.
 Same settings as the SDK Demo makefile "install" target (PLAT=demo_nor_nand):
     img_sign.py -i <bin> -o <signed.img> -prv private.pem -pub public.pem
                 -cap 0x0 -pre 0x37000 -flash NOR
-  * Keys: the SDK RSA-2048 keys (tools/imgsign/public.pem + private.pem from the SDK's
-    package/tools.tar.gz). They are NOT in git. Put them in ./keys next to this script
-    (ignored by git), or pass --pub/--prv.
+  * Keys: ./keys/public.pem + private.pem = the Axera SDK sample RSA-2048 keys
+    (tools/imgsign/ in the SDK's tools.tar.gz), kept in the repo like the SDK does.
+    Replace them (or pass --pub/--prv) if the chip uses its own fused key.
   * Capability 0x0: no gzip.
   * No -ddrbin: this image has no DDR part (.ddr_text/.ddr_rodata/.ddr_data are empty).
     The script stops with an error if the .elf next to the .bin ever gets DDR content.
 
 Usage:
-    python make_img.py -i <path>/mcal_tbl.bin
-    python make_img.py -i <path>/mcal_tbl.bin -o <path>/mcal_tpl_signed.img
-    python make_img.py -i <path>/mcal_tbl.bin --pub public.pem --prv private.pem
+    python make_img.py
+    python make_img.py -i <path>/mcal_tpl.bin
+    python make_img.py -i <path>/mcal_tpl.bin -o <path>/mcal_tpl_signed.img
+    python make_img.py -i <path>/mcal_tpl.bin --pub public.pem --prv private.pem
 
 Flash the resulting mcal_tpl_signed.img with AXDL into RTOS_A (and RTOS_B if wanted),
 the partitions where the SDK puts Mcal_Demo_signed.img.
@@ -40,6 +44,7 @@ sys.dont_write_bytecode = True  # no __pycache__ inside sdk/ (keeps the repo cle
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUNDLED_SDK = os.path.join(HERE, "sdk")
 DEFAULT_KEY_DIR = os.path.join(HERE, "keys")
+DEFAULT_BIN = os.path.normpath(os.path.join(HERE, "..", "segger", "Output", "Debug", "Exe", "mcal_tpl.bin"))
 ELF_NAME = "mcal_tpl.elf"      # .elf next to the .bin (SEGGER project output name)
 IMG_NAME = "mcal_tpl_signed"   # signed output name
 
@@ -73,8 +78,8 @@ def ddr_sections_size(elf):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Sign mcal_tbl.bin into a flashable image")
-    ap.add_argument("-i", required=True, help="input .bin (SEGGER output, e.g. Output/Debug/Exe/mcal_tbl.bin)")
+    ap = argparse.ArgumentParser(description="Sign mcal_tpl.bin into a flashable image")
+    ap.add_argument("-i", default=DEFAULT_BIN, help="input .bin (default: %s)" % DEFAULT_BIN)
     ap.add_argument("-o", help="output .img (default: %s.img next to the .bin)" % IMG_NAME)
     ap.add_argument("--elf", help="matching .elf for the DDR check (default: %s next to the .bin)" % ELF_NAME)
     ap.add_argument("--sdk", default=BUNDLED_SDK,
@@ -90,7 +95,7 @@ def main():
     img_path = a.o or os.path.join(os.path.dirname(os.path.abspath(bin_path)), IMG_NAME + ".img")
     elf_path = a.elf or os.path.join(os.path.dirname(os.path.abspath(bin_path)), ELF_NAME)
 
-    for path, what in ((bin_path, "input .bin (build the project first)"),
+    for path, what in ((bin_path, "input .bin (generate with setup/New-McalTplProject.ps1 and build Debug in SES first)"),
                        (os.path.join(imgsign, "img_sign.py"), "img_sign.py"),
                        (a.pub, "public key (SDK tools/imgsign/public.pem)"),
                        (a.prv, "private key (SDK tools/imgsign/private.pem)")):

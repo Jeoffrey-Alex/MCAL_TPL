@@ -1,3 +1,2 @@
-# signing keys: never commit
-keys/
-*.pem
+# The signing keys in keys/ ARE committed (Axera SDK sample keys, like the SDK does).
+__pycache__/
