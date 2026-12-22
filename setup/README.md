@@ -50,10 +50,21 @@ segger\Output\Debug\Exe\mcal_tpl.elf
 segger\Output\Debug\Exe\mcal_tpl.bin
 ```
 
-To flash, sign `mcal_tpl.bin` with `tools\make_img.py` (see `tools\`). The signing keys are not in the repository.
+## Sign and flash
+
+```powershell
+python -m pip install -r tools\requirements.txt   # once
+python tools\make_img.py
+```
+
+`make_img.py` signs `segger\Output\Debug\Exe\mcal_tpl.bin` into
+`segger\Output\Debug\Exe\mcal_tpl_signed.img`, using the Axera SDK sample keys in
+`tools\keys\` (same keys as the SDK's `tools/imgsign/`). Flash `mcal_tpl_signed.img`
+with AXDL into RTOS_A. Use `-i <bin>` to sign another bin, `--pub/--prv` for other keys.
 
 ## Notes
 
 - Only the **Debug** configuration has a link step.
+- The build shows 5 warnings (`variable ... set but not used`) in Trampoline's own kernel files. They are expected: those values are only read when the OIL error hook is enabled.
 - Trampoline's generated files (`app\app\`) are committed, so goil is not needed unless `app\app.oil` changes.
 - If the toolchain moves, run the script again with `-Force`.
