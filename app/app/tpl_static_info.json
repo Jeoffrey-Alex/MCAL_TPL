@@ -6,7 +6,7 @@
     
     {
       "MASK" : 1,
-      "NAME" : "NovCam_RxSem",
+      "NAME" : "cp_RxSem",
       "REF" : 1
     }
   ],
@@ -17,7 +17,7 @@
     {
       "CATEGORY" : 2,
       "KIND" : "ISR",
-      "NAME" : "NovCam_SemPostIsr",
+      "NAME" : "CamPerception_RxIsr",
       "PRIORITY" : 6,
       "SOURCE" : "MAILBOX_CORE0",
       "STACKSIZE" : 2048
@@ -45,7 +45,7 @@
       [
         
         {
-          "VALUE" : "NovCam_RxSem"
+          "VALUE" : "cp_RxSem"
         }
       ],
       "KIND" : "Task",

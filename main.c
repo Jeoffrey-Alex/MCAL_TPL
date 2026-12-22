@@ -48,7 +48,6 @@ int main(void)
     (void)CDD_NovCamPerception_Init();              /* rpmsg/VRING on channel 0, receive callback, mailbox IRQ hooked (on in NovCam_SemPendTask) */
 
     printf("MCAL running\r\n");
-    printf("MCAL reset\r\n");
     printf("Trampoline: StartOS\r\n");
 
     App_StartOS();                                  /* never returns */

@@ -346,7 +346,7 @@ FUNC(StatusType, OS_CODE) WaitEvent(
  */
 DeclareApplicationMode(std);
 DeclareTask(NovCam_SemPendTask);
-DeclareEvent(NovCam_RxSem);
+DeclareEvent(cp_RxSem);
 
 #ifdef __cplusplus
 }
