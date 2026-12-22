@@ -15,4 +15,4 @@
 #undef  SPIPhy5_IPC_MODE
 #define SPIPhy5_IPC_MODE    (STD_OFF)
 
-#include "mcal/mcal_drv/Ipc/src/Ipc.c"
+#include "../mcal/mcal_drv/Ipc/src/Ipc.c"

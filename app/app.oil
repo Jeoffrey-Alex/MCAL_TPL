@@ -19,26 +19,26 @@ CPU m57_safety_island {
   APPMODE std { };
 
   /* novCamPerception: OSEK event used as a binary semaphore for VRING receive.
-     Posted by the mailbox ISR (SetEvent), pended by NovCam_SemPendTask (WaitEvent). */
-  EVENT NovCam_RxSem {
+     Posted by the mailbox ISR CamPerception_RxIsr (SetEvent), pended by NovCam_SemPendTask (WaitEvent). */
+  EVENT cp_RxSem {
     MASK = AUTO;
   };
 
-  /* Pends on NovCam_RxSem; each time it is posted, prints the received VRING message.
+  /* Pends on cp_RxSem; each time it is posted, prints the received VRING message.
      Extended task (has an EVENT), started at boot. */
   TASK NovCam_SemPendTask {
     PRIORITY   = 1;
     AUTOSTART  = TRUE { APPMODE = std; };
     ACTIVATION = 1;
     SCHEDULE   = FULL;
-    EVENT      = NovCam_RxSem;
+    EVENT      = cp_RxSem;
   };
 
   /* Category 2 ISR of the core-0 mailbox interrupt: runs MCAL IpcMboxHandler
-     (VRING -> rpmsg -> receive callback, which posts NovCam_RxSem).
+     (VRING -> rpmsg -> receive callback, which posts cp_RxSem).
      goil generates MAILBOX_CORE0_Handler(), registered with MCAL Irq_Request.
      2048 stack: rpmsg-lite + IpcMboxHandler run on it. */
-  ISR NovCam_SemPostIsr {
+  ISR CamPerception_RxIsr {
     CATEGORY  = 2;
     PRIORITY  = 1;
     STACKSIZE = 2048;

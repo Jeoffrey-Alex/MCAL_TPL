@@ -3,8 +3,8 @@
  *
  * Receive path, after the main island has written data into the VRING and rung the mailbox:
  *   mailbox IRQ (GIC ID 72) -> MAILBOX_CORE0_Handler (goil generated)
- *       -> activates ISR NovCam_SemPostIsr, then MAILBOX_CORE0_ClearFlag (here: mask the IRQ)
- *   ISR NovCam_SemPostIsr (CDD_novCamPerception_irq.c) -> CDD_NovCamPerception_MboxService (here)
+ *       -> activates ISR CamPerception_RxIsr, then MAILBOX_CORE0_ClearFlag (here: mask the IRQ)
+ *   ISR CamPerception_RxIsr (CDD_novCamPerception_irq.c) -> CDD_NovCamPerception_MboxService (here)
  *       -> IpcMboxHandler (MCAL) -> rpmsg-lite / virtqueue takes the buffer out of the VRING
  *       -> CDD_NovCamPerception_RxCallback (here): copy message, post semaphore
  *   NovCam_SemPendTask pends on the semaphore -> CDD_NovCamPerception_RxProcess (here): print
@@ -27,7 +27,7 @@
 /* Mailbox interrupt of safety island core 0 (IRQ_NUM 40 = GIC ID 72) */
 #define CDD_NOVCAM_MBOX_IRQ    IRQ_NUM_SAFETY_MAILBOX1_3
 
-/* goil generated (app/app/tpl_app_config.c): runs ISR NovCam_SemPostIsr, then MAILBOX_CORE0_ClearFlag */
+/* goil generated (app/app/tpl_app_config.c): runs ISR CamPerception_RxIsr, then MAILBOX_CORE0_ClearFlag */
 extern void MAILBOX_CORE0_Handler(void);
 
 /* One-message buffer between receive callback (ISR) and NovCam_SemPendTask */
@@ -36,7 +36,7 @@ static uint32 CddNovCam_RxLen;          /* 0 = empty */
 static uint32 CddNovCam_RxSrc;
 static uint32 CddNovCam_RxDropped;
 
-/* Called by rpmsg (Ipc.c) for every message on CDD_NOVCAM_EPT_IDX, inside ISR NovCam_SemPostIsr.
+/* Called by rpmsg (Ipc.c) for every message on CDD_NOVCAM_EPT_IDX, inside ISR CamPerception_RxIsr.
    Copies the message out of the VRING buffer and posts the semaphore. */
 static int CDD_NovCamPerception_RxCallback(struct IpcEptType* pept, char* pmsg, sint32 data_size, uint32 src_addr)
 {
@@ -57,7 +57,7 @@ static int CDD_NovCamPerception_RxCallback(struct IpcEptType* pept, char* pmsg, 
         CddNovCam_RxDropped++;                      /* task has not taken the previous one yet */
     }
 
-    CDD_NovCamPerception_SemPost();
+    CP_RxSemPost();
     return IPC_PKG_HANDLE;   /* handled here: Ipc.c does not copy it into the endpoint ring buffer */
 }
 
@@ -78,14 +78,17 @@ int CDD_NovCamPerception_Init(void)
         printf("novCam: endpoint callback register failed (%d)\r\n", ret);
         return ret;
     }
-
-    (void)Irq_Request(CDD_NOVCAM_MBOX_IRQ, MAILBOX_CORE0_Handler);   /* enabled later, by NovCam_SemPendTask */
+    /* Install the interrupt function using Irq_Request Service 
+       only service routine is installed 
+       interrupt enabled later 
+     */
+    (void)Irq_Request(CDD_NOVCAM_MBOX_IRQ, MAILBOX_CORE0_Handler);  
 
     printf("novCam: rpmsg ready, endpoint %d\r\n", CDD_NOVCAM_EPT_IDX);
     return CDD_IPC_OK;
 }
 
-void CDD_NovCamPerception_StartRx(void)
+void CDD_NovCamPerception_EnableRx(void)
 {
     Irq_Enable(CDD_NOVCAM_MBOX_IRQ);
 }

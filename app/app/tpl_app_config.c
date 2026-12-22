@@ -63,9 +63,9 @@ CONST(tpl_appmode_mask, OS_CONST) tpl_task_app_mode[TASK_COUNT] = {
  * Declaration of event masks
  */
 
-/* Event NovCam_RxSem */
-#define NovCam_RxSem_mask 1
-CONST(EventMaskType, AUTOMATIC) NovCam_RxSem = NovCam_RxSem_mask;
+/* Event cp_RxSem */
+#define cp_RxSem_mask 1
+CONST(EventMaskType, AUTOMATIC) cp_RxSem = cp_RxSem_mask;
 
 /*=============================================================================
  * Declaration of processes IDs
@@ -75,8 +75,8 @@ CONST(EventMaskType, AUTOMATIC) NovCam_RxSem = NovCam_RxSem_mask;
 #define NovCam_SemPendTask_id 0
 CONST(TaskType, AUTOMATIC) NovCam_SemPendTask = NovCam_SemPendTask_id;
 
-/* ISR NovCam_SemPostIsr identifier */
-#define NovCam_SemPostIsr_id 1
+/* ISR CamPerception_RxIsr identifier */
+#define CamPerception_RxIsr_id 1
 #define API_STOP_SEC_CONST_UNSPECIFIED
 #include "tpl_memmap.h"
 
@@ -390,41 +390,41 @@ VAR(tpl_task_events, OS_VAR) NovCam_SemPendTask_task_evts = {
  * Definition and initialization of ISR2 related defines and structures
  */
 /*-----------------------------------------------------------------------------
- * ISR NovCam_SemPostIsr descriptor
+ * ISR CamPerception_RxIsr descriptor
  */
-#define APP_ISR_NovCam_SemPostIsr_START_SEC_CODE
+#define APP_ISR_CamPerception_RxIsr_START_SEC_CODE
 #include "tpl_memmap.h"
 /*
- * ISR NovCam_SemPostIsr function prototype
+ * ISR CamPerception_RxIsr function prototype
  */
-FUNC(void, OS_APPL_CODE) NovCam_SemPostIsr_function(void);
-#define APP_ISR_NovCam_SemPostIsr_STOP_SEC_CODE
+FUNC(void, OS_APPL_CODE) CamPerception_RxIsr_function(void);
+#define APP_ISR_CamPerception_RxIsr_STOP_SEC_CODE
 #include "tpl_memmap.h"
 
 /*-----------------------------------------------------------------------------
- * Target specific structures of isr NovCam_SemPostIsr
+ * Target specific structures of isr CamPerception_RxIsr
  */
 /*
- * ISR NovCam_SemPostIsr stack
+ * ISR CamPerception_RxIsr stack
  */
-#define APP_ISR_NovCam_SemPostIsr_START_SEC_STACK
+#define APP_ISR_CamPerception_RxIsr_START_SEC_STACK
 
 #include "tpl_memmap.h"
-VAR(tpl_stack_word, OS_APPL_DATA) NovCam_SemPostIsr_stack_zone[2048/sizeof(tpl_stack_word)];
-#define APP_ISR_NovCam_SemPostIsr_STOP_SEC_STACK
+VAR(tpl_stack_word, OS_APPL_DATA) CamPerception_RxIsr_stack_zone[2048/sizeof(tpl_stack_word)];
+#define APP_ISR_CamPerception_RxIsr_STOP_SEC_STACK
 
 #include "tpl_memmap.h"
 
-#define NovCam_SemPostIsr_STACK {NovCam_SemPostIsr_stack_zone, 2048}
+#define CamPerception_RxIsr_STACK {CamPerception_RxIsr_stack_zone, 2048}
 
 /*
- * ISR NovCam_SemPostIsr context
+ * ISR CamPerception_RxIsr context
  */
 #define OS_START_SEC_VAR_NOINIT_32BIT
 #include "tpl_memmap.h"
-VAR(arm_context, OS_VAR) NovCam_SemPostIsr_int_context;
+VAR(arm_context, OS_VAR) CamPerception_RxIsr_int_context;
 
-#define NovCam_SemPostIsr_CONTEXT &NovCam_SemPostIsr_int_context
+#define CamPerception_RxIsr_CONTEXT &CamPerception_RxIsr_int_context
 
 #define OS_STOP_SEC_VAR_NOINIT_32BIT
 #include "tpl_memmap.h"
@@ -448,14 +448,14 @@ VAR(arm_context, OS_VAR) NovCam_SemPostIsr_int_context;
 
 
 /*
- * Static descriptor of ISR NovCam_SemPostIsr
+ * Static descriptor of ISR CamPerception_RxIsr
  */
-CONST(tpl_proc_static, OS_CONST) NovCam_SemPostIsr_isr_stat_desc = {
-  /* context                  */  NovCam_SemPostIsr_CONTEXT,
-  /* stack                    */  NovCam_SemPostIsr_STACK,
-  /* entry point (function)   */  NovCam_SemPostIsr_function,
+CONST(tpl_proc_static, OS_CONST) CamPerception_RxIsr_isr_stat_desc = {
+  /* context                  */  CamPerception_RxIsr_CONTEXT,
+  /* stack                    */  CamPerception_RxIsr_STACK,
+  /* entry point (function)   */  CamPerception_RxIsr_function,
   /* internal ressource       */  NULL,
-  /* ISR id                   */  NovCam_SemPostIsr_id,
+  /* ISR id                   */  CamPerception_RxIsr_id,
 #if WITH_OSAPPLICATION == YES
   /* OS application id        */  
 #endif
@@ -473,10 +473,10 @@ CONST(tpl_proc_static, OS_CONST) NovCam_SemPostIsr_isr_stat_desc = {
 #endif
 };
 
-CONST(tpl_isr_static, OS_CONST) NovCam_SemPostIsr_isr_helper = {
+CONST(tpl_isr_static, OS_CONST) CamPerception_RxIsr_isr_helper = {
   /* helper */ NULL,
   /* next */   NULL,
-  /* id */     NovCam_SemPostIsr_id
+  /* id */     CamPerception_RxIsr_id
 };
 
 #define OS_STOP_SEC_CONST_UNSPECIFIED
@@ -486,9 +486,9 @@ CONST(tpl_isr_static, OS_CONST) NovCam_SemPostIsr_isr_helper = {
 #define OS_START_SEC_VAR_UNSPECIFIED
 #include "tpl_memmap.h"
 /*
- * Dynamic descriptor of ISR NovCam_SemPostIsr
+ * Dynamic descriptor of ISR CamPerception_RxIsr
  */
-VAR(tpl_proc, OS_VAR) NovCam_SemPostIsr_isr_desc = {
+VAR(tpl_proc, OS_VAR) CamPerception_RxIsr_isr_desc = {
   /* resources                      */  NULL,
 #if WITH_OSAPPLICATION == YES
   /* if > 0 the process is trusted  */  0,    
@@ -548,14 +548,14 @@ CONST(tpl_it_vector_entry, OS_CONST) tpl_it_vector[2] = {
 CONSTP2CONST(tpl_proc_static, AUTOMATIC, OS_APPL_DATA)
 tpl_stat_proc_table[TASK_COUNT+ISR_COUNT+1] = {
   &NovCam_SemPendTask_task_stat_desc,
-  &NovCam_SemPostIsr_isr_stat_desc,
+  &CamPerception_RxIsr_isr_stat_desc,
   &IDLE_TASK_task_stat_desc
 };
 
 CONSTP2VAR(tpl_proc, AUTOMATIC, OS_APPL_DATA)
 tpl_dyn_proc_table[TASK_COUNT+ISR_COUNT+1] = {
   &NovCam_SemPendTask_task_desc,
-  &NovCam_SemPostIsr_isr_desc,
+  &CamPerception_RxIsr_isr_desc,
   &IDLE_TASK_task_desc
 };
 
@@ -566,7 +566,7 @@ tpl_task_events_table[EXTENDED_TASK_COUNT] = {
 
 CONSTP2CONST(tpl_isr_static, AUTOMATIC, OS_APPL_DATA)
 tpl_isr_stat_table[ISR_COUNT] = {
-  &NovCam_SemPostIsr_isr_helper
+  &CamPerception_RxIsr_isr_helper
 };
 
 #define OS_STOP_SEC_CONST_UNSPECIFIED
@@ -627,7 +627,7 @@ VAR(tpl_kern_state, OS_VAR) tpl_kern =
 CONSTP2CONST(char, AUTOMATIC, OS_APPL_DATA) proc_name_table[TASK_COUNT + ISR_COUNT + 1] = {
 
   "NovCam_SemPendTask",
-  "NovCam_SemPostIsr",
+  "CamPerception_RxIsr",
   "*idle*"
 };
 #define API_STOP_SEC_CONST_UNSPECIFIED
